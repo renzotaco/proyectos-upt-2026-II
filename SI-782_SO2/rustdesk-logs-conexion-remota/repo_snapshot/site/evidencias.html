@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencias — RustDesk SO II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body data-base="../">
+  <main class="container py-4 pb-5">
+    <div class="section-head">
+      <p class="section-eyebrow">Evidencias de Implementación y Pruebas</p>
+      <h2>Piloto real en VPS Debian 12, 58 pruebas automatizadas y capturas</h2>
+      <p>Mediciones reales en producción sobre WireGuard + Caddy TLS 1.3 (12–15/12/2026), prueba de concepto del agente y verificación automatizada.</p>
+    </div>
+
+    <!-- 1. Piloto Real en VPS -->
+    <section class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <h3 class="h4 fw-bold mb-1">1. Piloto real en producción (VPS Debian 12 · <code>https://10.50.10.1</code>)</h3>
+          <p class="text-secondary mb-0">5 estaciones Windows 11 conectadas desde distintos hogares por túnel WireGuard (<code>UDP 51820</code>).</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-primary" href="ver.html?doc=resultados-piloto">Ver Informe del Piloto</a>
+          <a class="btn btn-sm btn-outline-primary" href="../implementacion/evidencias/sesiones_piloto_reales.csv" download>CSV Sesiones Reales</a>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--green)"><div class="stat">5 / 5</div><p>hogares Windows 11 conectados por WireGuard sobre NAT ISP</p></div></div>
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--teal)"><div class="stat">3 495</div><p>latidos reales ingeridos por HTTPS TLS 1.3 (0 % pérdida)</p></div></div>
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--blue)"><div class="stat">28 / 28</div><p>bloques verificados en la bitácora encadenada SHA-256 + 9 capturas</p></div></div>
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--amber)"><div class="stat">103,7 MiB</div><p>RAM total de los 4 contenedores en Debian 12 tras 72 h</p></div></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <figure class="rd-card">
+            <img src="img/vps_produccion_dashboard.jpg" alt="Consola Forense en producción sobre https://10.50.10.1 con Telegram activo y Sysmon EID 1" loading="lazy">
+            <figcaption><strong>Captura real del VPS en producción (<code>https://10.50.10.1</code>).</strong> Sesión autenticada como <code>supervisor</code> sobre WireGuard + Caddy TLS 1.3 con bot de Telegram activo, verificador SHA-256 y evento real <code>Sysmon EID 1</code>.</figcaption>
+          </figure>
+        </div>
+        <div class="col-lg-4">
+          <figure class="rd-card h-100">
+            <img src="img/rustdesk_config_vpn.png" alt="Configuración real de RustDesk apuntando a 10.50.10.1 con llave pública Ed25519" loading="lazy">
+            <figcaption><strong>Cliente RustDesk configurado contra el VPS.</strong> Servidor de IDs y Relay apuntando a la IP privada WireGuard <code>10.50.10.1</code> con clave pública Ed25519.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PoC del Agente -->
+    <section class="mb-5">
+      <h3 class="h4 fw-bold mb-1">2. Rendimiento y resiliencia del agente Windows</h3>
+      <p class="text-secondary mb-3">Medición controlada de consumo y recuperación ante corte total de conectividad.</p>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--green)"><div class="stat">60 / 60</div><p>paquetes generados y recibidos sin pérdida</p></div></div>
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--teal)"><div class="stat">9 / 9</div><p>paquetes recuperados en orden FIFO tras caída de red de 90 s</p></div></div>
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--blue)"><div class="stat">31,6 MB</div><p>memoria promedio del agente (meta RNF-07 &lt; 35 MB)</p></div></div>
+        <div class="col-6 col-lg-3"><div class="rd-card accent" style="--c:var(--amber)"><div class="stat">0,047 %</div><p>CPU promedio del agente (meta RNF-07 &lt; 1,5 %)</p></div></div>
+      </div>
+    </section>
+
+    <!-- 3. 58 Pruebas Automatizadas -->
+    <section class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <h3 class="h4 fw-bold mb-1">3. Suite de 58 pruebas automatizadas (<a href="codigo.html#server/tests/test_api.py"><code>server/tests/test_api.py</code></a>)</h3>
+          <p class="text-secondary mb-0">Última ejecución verificada (15/12/2026): <strong>58 de 58 pruebas superadas</strong>.</p>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="../implementacion/evidencias/salida_pruebas_automatizadas.txt" target="_blank">Ver salida cruda (.txt) ↗</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Caso de prueba automatizado</th><th>Resultado verificado</th><th>Estado</th></tr></thead>
+          <tbody id="testRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Vistas adicionales del Dashboard -->
+    <section>
+      <h3 class="h4 fw-bold mb-1">4. Vistas de reconstrucción forense del Dashboard</h3>
+      <p class="text-secondary mb-3">Módulos de estados múltiples, historial de sesiones, correlación Sysmon, galería con SHA-256 y timeline.</p>
+      <figure class="rd-card mb-4">
+        <img src="img/dashboard.jpg?v=3" alt="Vista general con cuatro estaciones en estados En línea, Sesión Remota, Inactiva y Sin señal" loading="lazy">
+        <figcaption><strong>Estados simultáneos en consola.</strong> Visualización diferenciada de estaciones En línea, en Sesión Remota Activa, Inactivas y Sin señal (&gt; 60 s).</figcaption>
+      </figure>
+      <div class="row g-4">
+        <div class="col-md-6"><figure class="rd-card"><img src="img/sesiones.jpg" alt="Sesiones remotas" loading="lazy"><figcaption><strong>Historial de sesiones.</strong> Duración exacta, muestras, conteo Sysmon e inactividad máxima.</figcaption></figure></div>
+        <div class="col-md-6"><figure class="rd-card"><img src="img/sesion_eventos.jpg" alt="Correlación de eventos" loading="lazy"><figcaption><strong>Correlación por sesión.</strong> Ventanas y eventos Sysmon acotados estrictamente a la sesión seleccionada.</figcaption></figure></div>
+        <div class="col-md-6"><figure class="rd-card"><img src="img/galeria.jpg" alt="Galería de capturas" loading="lazy"><figcaption><strong>Galería auditada.</strong> Motivo obligatorio, usuario solicitante y estado de integridad SHA-256.</figcaption></figure></div>
+        <div class="col-md-6"><figure class="rd-card"><img src="img/timeline.jpg" alt="Timeline forense" loading="lazy"><figcaption><strong>Timeline forense.</strong> Trazabilidad continua cada 5 segundos con filtros por rango horario.</figcaption></figure></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/site.js?v=3"></script>
+  <script>
+    SITE.chrome("evidencias");
+    const tests = [
+      ["Abrir el dashboard sin credenciales", "Rechazado (401)"],
+      ["Abrir el dashboard con contraseña incorrecta", "Rechazado (401)"],
+      ["Abrir el dashboard con credenciales válidas", "Página servida con escape anti-XSS"],
+      ["Consultar el resumen sin credenciales", "Rechazado (401)"],
+      ["Descargar una captura sin credenciales", "Rechazado (401)"],
+      ["Enviar telemetría con client_id \"../evil\"", "Rechazado (422)"],
+      ["Enviar telemetría con un título de ventana con HTML malicioso", "Aceptado y guardado como texto"],
+      ["Leer ese título desde la API", "Se devuelve sin ejecutar; el navegador lo escapa"],
+      ["Subir captura con client_id \"../../../tmp/pwn\" (recorrido de rutas)", "Rechazado (400)"],
+      ["Pedir captura con motivo de menos de 10 caracteres", "Rechazado (422)"],
+      ["Pedir captura sin credenciales", "Rechazado (401)"],
+      ["Pedir captura con motivo válido", "Orden en cola (200)"],
+      ["El agente consulta órdenes pendientes", "Recibe la orden, el motivo y el supervisor"],
+      ["El agente vuelve a consultar", "La orden ya no se repite"],
+      ["Subir dos capturas en el mismo segundo", "Nombres de archivo distintos"],
+      ["Consultar la galería", "Incluye motivo y supervisor"],
+      ["Descargar una captura con credenciales", "Imagen servida (200)"],
+      ["Descargar con nombre de archivo no válido", "Rechazado (400)"],
+      ["Enviar telemetría con token incorrecto", "Rechazado (403)"],
+      ["Telegram sin configurar", "No se envía nada"],
+      ["Botón «Probar Telegram» sin configurar", "Informa que está desactivado"],
+      ["Primera conexión de una estación", "Aviso de nueva estación"],
+      ["La estación inicia una sesión remota", "Se abre la sesión y se avisa"],
+      ["Telemetría durante la sesión", "Queda vinculada a la sesión"],
+      ["Inactividad de más de 10 min en sesión (dos reportes)", "Un solo aviso"],
+      ["La estación termina la sesión", "Sesión cerrada, aviso con duración (1 min 00 s)"],
+      ["Listar sesiones", "Duración, registros, eventos Sysmon e inactividad máxima correctos"],
+      ["Ver eventos de la sesión", "Solo los registros y eventos Sysmon de ese intervalo"],
+      ["Pedir una sesión de otra estación", "Rechazado (404)"],
+      ["Listar sesiones sin credenciales", "Rechazado (401)"],
+      ["Estación que reporta hace 30 s", "No se marca sin señal"],
+      ["Estación sin reportes por más de 60 s", "«Sin señal», aviso y sesión cerrada por pérdida de señal"],
+      ["Revisión siguiente de la misma estación", "El aviso no se repite"],
+      ["Estado en el dashboard", "«offline» para la estación caída, «online» para la activa"],
+      ["La estación vuelve a reportar", "Aviso de regreso y estado «online»"],
+      ["Pedir captura con HTML en el motivo", "Aviso a Telegram con el motivo escapado"],
+      ["Comando /estado", "Lista las estaciones con su estado"],
+      ["Comando /sesiones", "Lista las sesiones, incluidas las cerradas por pérdida de señal"],
+      ["Comando /ayuda y comando desconocido", "Ayuda y mensaje de comando no reconocido"],
+      ["Mensaje que no es comando", "Se ignora"],
+      ["Almacenamiento de contraseñas", "Hash Argon2id ($argon2id$), nunca en texto plano"],
+      ["Modo de concurrencia de SQLite", "Journal WAL habilitado"],
+      ["Endpoint /me por rol", "Devuelve supervisor, admin y auditor correctamente"],
+      ["RBAC: admin intenta pedir captura", "Rechazado (403 Forbidden)"],
+      ["RBAC: admin intenta ver galería o descargar captura", "Rechazado (403 Forbidden — principio de menor privilegio)"],
+      ["RBAC: auditor intenta pedir captura o probar Telegram", "Rechazado (403 Forbidden — solo lectura)"],
+      ["Fuerza bruta: 5 intentos fallidos seguidos", "4 rechazos (401) y bloqueo en el 5.º intento (429)"],
+      ["Login con clave válida estando bloqueado", "Rechazado (429 Too Many Requests)"],
+      ["Hash SHA-256 de captura JPEG al subir", "64 dígitos hex almacenados y file_intact = true"],
+      ["Alterar 1 byte de una captura en disco", "Detectado al consultar galería (file_intact = false)"],
+      ["Exportación forense CSV y JSON", "Descarga sesiones y bitácora para auditor"],
+      ["Filtro por fechas (since/until)", "Filtra sesiones y timeline correctamente"],
+      ["Inferencia y persistencia de Peer ID de RustDesk", "Extrae Peer ID de ventana activa y lo guarda en remote_sessions"],
+      ["Verificación de bitácora encadenada SHA-256", "Cadena íntegra antes de manipulación"],
+      ["Alterar 1 fila directamente en audit_log", "Ruptura detectada señalando el ID exacto alterado"],
+      ["LocalBuffer del agente Windows", "Orden FIFO estricto y modo WAL"],
+      ["RustDeskSessionDetector ante ruido en logs", "Conserva sesión abierta y detecta cierre real"],
+      ["Bitácora: mover texto de un campo a otro", "El hash cambia (serialización JSON sin ambigüedad)"]
+    ];
+    document.getElementById("testRows").innerHTML = tests.map((t, i) =>
+      `<tr><td>${i + 1}</td><td>${SITE.esc(t[0])}</td><td>${SITE.esc(t[1])}</td><td><span class="badge ok">Superada</span></td></tr>`).join("");
+  </script>
+</body>
+</html>

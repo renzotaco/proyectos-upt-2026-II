@@ -1,0 +1,1 @@
+Migrador: validación, fechas, decimales, referencias históricas, dry-run sin red y errores sin PII: PASS

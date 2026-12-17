@@ -1,0 +1,1 @@
+Cuentas iniciales: sin contraseña, contraseña corta, solo administrador, ambas y base con usuarios: PASS

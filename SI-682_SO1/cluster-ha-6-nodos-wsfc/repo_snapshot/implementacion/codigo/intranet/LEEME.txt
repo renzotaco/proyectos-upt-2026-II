@@ -1,0 +1,85 @@
+INTRANET INSTITUCIONAL - MUNICIPALIDAD X
+Distrito de Tacna, Peru
+Caso de estudio academico. El nombre de la entidad se reserva.
+================================================================================
+
+1. COMO ABRIR LA PAGINA
+--------------------------------------------------------------------------------
+Haga doble clic en index.html. Se abre en cualquier navegador (Chrome, Edge,
+Firefox) sin necesidad de internet ni de un servidor web: todos los archivos
+(estilos, tipografias, imagenes, PDF y scripts) estan dentro de esta carpeta.
+
+No borre ni mueva las subcarpetas: las paginas las llaman con rutas relativas.
+
+
+2. CONTENIDO DE LA CARPETA
+--------------------------------------------------------------------------------
+index.html            Inicio: bienvenida, accesos rapidos y ultimos comunicados.
+comunicados.html      8 comunicados con fecha y area, con buscador y filtro.
+directorio.html       Las 10 areas con responsable, anexo y correo, con buscador.
+servicios.html        http://tramite y las rutas \\ARCHIVOS e \\IMPRESION.
+documentos.html       5 documentos PDF para descargar.
+calendario.html       Calendario del mes, feriados 2027 y horarios.
+mesa-ayuda.html       Contactos de TI, preguntas frecuentes y formato de reporte.
+
+css/estilos.css       Unica hoja de estilos (paleta, componentes y responsive).
+
+js/comun.js           Fecha del encabezado, menu movil, copiar rutas, anio.
+js/buscador.js        Buscador del encabezado con el indice del sitio.
+js/filtros.js         Filtro de directorio, comunicados y documentos.
+js/calendario.js      Dibuja el mes y marca feriados y actividades.
+js/mesa-ayuda.js      Acordeon de preguntas y formato de reporte.
+
+img/escudo.svg        Escudo inventado (SVG, se ve nitido en cualquier tamano).
+img/favicon.svg       Icono de la pestana del navegador.
+
+fonts/                Tipografias Inter y JetBrains Mono (formato .woff2) con sus
+                      licencias. Estan en la carpeta para que la pagina se vea
+                      igual en un equipo sin internet.
+
+documentos/           Los 5 archivos PDF que se descargan desde la intranet.
+
+
+3. QUE HACE EL JAVASCRIPT
+--------------------------------------------------------------------------------
+- Buscador del encabezado: filtra un indice de secciones, areas, comunicados,
+  documentos y preguntas frecuentes. Escriba 2 letras o mas. Ignora tildes y
+  mayusculas ("tramite" encuentra "Tramite").
+- Directorio, comunicados y documentos: busqueda por texto y filtro por area o
+  ubicacion, con contador de resultados.
+- Calendario: dibuja el mes en curso, marca el dia de hoy en verde, los feriados
+  en ambar y pone un punto en los dias con actividad. Tiene botones de mes
+  anterior, siguiente y hoy.
+- Mesa de ayuda: acordeon de preguntas frecuentes y generacion del texto de un
+  reporte de incidencia con un codigo de referencia.
+- Menu lateral: en pantallas menores de 980 px se oculta y se abre con el boton
+  de las tres rayas.
+
+El contenido esta escrito en el HTML, no lo genera el JavaScript: si el
+navegador tuviera el JavaScript desactivado, las paginas se siguen leyendo.
+
+
+4. NOTAS IMPORTANTES
+--------------------------------------------------------------------------------
+- El enlace http://tramite solo abre desde un equipo conectado a la red de la
+  municipalidad, donde el sistema ya esta instalado en el cluster.
+- Las rutas de red se escriben con dos barras invertidas al inicio:
+  \\ARCHIVOS y \\IMPRESION. Las subcarpetas usan una sola barra como separador
+  (\\ARCHIVOS\RENTAS), igual que en el Explorador de Windows.
+- La pagina no tiene login ni base de datos. El formato de reporte de la mesa
+  de ayuda no envia nada: solo arma el texto para dictarlo o pegarlo.
+- Todos los datos (nombres, anexos, correos, comunicados y documentos) son
+  ficticios y fueron creados para este trabajo.
+- El escudo es inventado. No se usan logos, escudos ni nombres de ninguna
+  entidad real.
+
+
+5. COMPROBACIONES REALIZADAS
+--------------------------------------------------------------------------------
+- Las 7 paginas abren con el protocolo file:// sin errores en la consola.
+- Ningun archivo se descarga de internet (no hay enlaces a CDN ni a fuentes en
+  linea).
+- Navegacion con teclado: enlace "Ir al contenido principal", foco visible y
+  etiquetas para lectores de pantalla.
+- Vista responsive probada a 1440 px, 980 px y 390 px de ancho.
+- Version para imprimir: al imprimir se ocultan el menu y los botones.

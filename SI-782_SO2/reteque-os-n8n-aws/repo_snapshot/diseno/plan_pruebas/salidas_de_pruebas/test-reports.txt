@@ -1,0 +1,1 @@
+Reportes: totales, fechas Perú, filtros, combinaciones, cupones y exportación completa: PASS

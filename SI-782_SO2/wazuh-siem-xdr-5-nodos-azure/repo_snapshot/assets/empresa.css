@@ -1,0 +1,22 @@
+#empresa,#simulador{scroll-margin-top:110px;line-height:1.55;overflow-wrap:anywhere}
+#empresa h3{margin:26px 0 10px;font-size:1.25rem}
+#empresa :is(.fgrid,.fplots,form){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px;margin:22px 0}
+#empresa .fplots{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+#empresa article,#empresa details{background:var(--paper);border:1px solid var(--border);padding:17px;border-radius:12px;min-width:0}
+#empresa .fgrid article{background:var(--navy);color:white}
+#empresa article strong{color:#67e2df;font-size:1.45rem;display:block}
+#empresa .flinks{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+#empresa a{color:#075684}
+#empresa .flinks a{padding:10px 15px;background:#075684;color:white;border-radius:7px;text-decoration:none}
+#empresa details{margin:10px 0}
+#empresa summary{cursor:pointer;font-weight:700}
+#empresa :is(input,select){font:inherit;padding:8px;color:var(--ink);background:white;border:1px solid #7792aa;border-radius:6px}
+#empresa input{width:100%;display:block;margin-top:auto}
+#empresa form label{display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+#empresa .fscroll{overflow:auto;margin:16px 0}
+#empresa table{width:100%;min-width:630px;border-collapse:collapse;font-size:.93rem;text-align:left;background:white;overflow-wrap:normal}
+#empresa :is(th,td){padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+#empresa th{background:#143452;color:white}
+#empresa .fbar{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:.91rem}
+#empresa i{display:block;height:7px;border-radius:4px}
+@media(max-width:600px){#empresa h2{font-size:1.7rem}#empresa,#simulador{scroll-margin-top:165px}}

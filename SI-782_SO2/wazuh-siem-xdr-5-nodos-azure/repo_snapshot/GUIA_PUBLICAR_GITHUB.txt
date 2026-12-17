@@ -1,0 +1,26 @@
+GUÍA DE PUBLICACIÓN: GITHUB + GITHUB PAGES
+
+1. Entra a https://github.com/new usando la cuenta GitHub del grupo.
+2. Nombre: wazuh-siem-xdr-5-nodos-upt
+3. Visibilidad: Public (si la universidad acepta los datos incluidos en los archivos).
+4. Puedes crear el repositorio vacío, sin README inicial.
+5. DESCOMPRIME este ZIP en una carpeta del PC.
+6. En esa carpeta, abre PowerShell o Git Bash y copia:
+
+    git init
+    git branch -M main
+    git add .
+    git commit -m "docs: crear portal y expediente inicial de diseno"
+    git remote add origin https://github.com/TU_USUARIO/wazuh-siem-xdr-5-nodos-upt.git
+    git push -u origin main
+
+7. En el repositorio: Settings > Pages > Build and deployment.
+8. Source: Deploy from a branch; Branch: main; Folder: /(root); Save.
+9. URL resultante: https://TU_USUARIO.github.io/wazuh-siem-xdr-5-nodos-upt/
+10. Al realizar una prueba real, agrega evidencia a evidencias/PR-XX y registra el resultado en bitacora.csv; luego crea un nuevo commit.
+
+NOTAS:
+- El repositorio NO ha sido creado ni publicado automaticamente mediante este paquete.
+- Los documentos son iniciales; no hay evidencia experimental ejecutada.
+- El requisito 'PDFs minimo 80' necesita verificar si significa 80 paginas o 80 archivos. No se declara cumplido.
+- Las paginas de GitHub Pages son publicas en Internet: revisa los codigos de estudiantes de la portada si se exige privacidad.

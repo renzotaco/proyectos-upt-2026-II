@@ -1,0 +1,1 @@
+Pedido web: código, idempotencia, validaciones, campos forzados, confirmación de caja, reportes, límites y vencimiento: PASS

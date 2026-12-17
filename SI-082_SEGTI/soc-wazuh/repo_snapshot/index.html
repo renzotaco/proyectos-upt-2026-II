@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proyecto Final — SOC con Wazuh | SI-985</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+  section { padding: 70px 0; }
+  .hero { background: linear-gradient(135deg,#154360,#1b4f72); color: #fff; padding: 110px 0 90px; }
+  .section-title { font-weight: 700; margin-bottom: 1.5rem; border-left: 6px solid #154360; padding-left: 14px; }
+  .badge-pend { background:#fff3cd; color:#664d03; }
+  .badge-done { background:#d1e7dd; color:#0f5132; }
+  .badge-prog { background:#cfe2ff; color:#084298; }
+  .card-ev { transition: transform .15s; }
+  .card-ev:hover { transform: translateY(-4px); }
+  footer { background:#154360; color:#dce6f0; }
+  .navbar-brand { font-weight:700; }
+  #arch-img { max-width:100%; border:1px solid #ddd; border-radius:8px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#inicio">SOC Wazuh — SI-985</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#problema">Problema</a></li>
+        <li class="nav-item"><a class="nav-link" href="#investigacion">Investigación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#diseno">Diseño</a></li>
+        <li class="nav-item"><a class="nav-link" href="#implementacion">Implementación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resultados">Resultados</a></li>
+        <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+        <li class="nav-item"><a class="nav-link" href="#referencias">Referencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="#laboratorios">Laboratorios</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- INICIO -->
+<header id="inicio" class="hero text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Implementación de un SOC con Wazuh</h1>
+    <p class="lead">Monitoreo, integridad de archivos, respuesta ante incidentes y simulación de ataques web</p>
+    <hr class="w-25 mx-auto my-4" style="border-color:#ffffff88">
+    <p class="mb-1"><strong>Proyecto Final — Unidad III: Implementación y Puesta en Producción</strong></p>
+    <p class="mb-1">Curso: Seguridad de Tecnologías de Información</p>
+    <p class="mb-1">Ciclo académico: 2026-II</p>
+    <p class="mb-1">Integrantes:</p>
+    <p class="mb-0">Vargas Gutiérrez, Angel José — Código </p>
+    <p class="mb-0">Anampa Pancca, David Jordan — Código </p>
+    <p class="mb-0">Salas Jimenez, Walter Emmanuel — Código </p>
+    <div class="mt-4">
+      <a href="investigacion/informe.pdf" class="btn btn-light btn-lg me-2">Ver informe (PDF)</a>
+      <a href="https://github.com/AngelVargasGutierrez/wazuh-soc-proyecto-final" class="btn btn-outline-light btn-lg">Repositorio GitHub</a>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEMA -->
+<section id="problema" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Problema</h2>
+    <div class="row">
+      <div class="col-lg-7">
+        <h5>Descripción del problema</h5>
+        <p>Los laboratorios previos de la Unidad III verificaron el monitoreo de integridad de archivos (FIM) y el
+          alertamiento básico de Wazuh, pero de forma aislada por sistema operativo y sin validar la capacidad real
+          de detección frente a ataques activos. El docente del curso solicitó ampliar el alcance del proyecto en
+          tres frentes: (1) simular ataques de inyección SQL y XSS contra los formularios de la aplicación web
+          monitoreada, (2) igualar el nivel de verificación de configuración de seguridad (SCA) entre el agente
+          Windows y los agentes Linux, y (3) transformar el canal de alertas de Telegram en un bot interactivo,
+          sin perder la notificación automática existente.</p>
+      </div>
+      <div class="col-lg-5">
+        <h5>Justificación</h5>
+        <p>Un SOC que solo detecta cambios de archivos, pero nunca ha sido puesto a prueba contra ataques reales,
+          ni ofrece el mismo nivel de visibilidad en todos sus sistemas operativos, no puede considerarse validado.
+          Esta ampliación permite comprobar, con evidencia reproducible, que la plataforma detecta intentos de
+          explotación web y que su cobertura es homogénea entre Windows y Linux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIGACION -->
+<section id="investigacion">
+  <div class="container">
+    <h2 class="section-title">Investigación</h2>
+    <h5>Resumen del estado del arte</h5>
+    <p>Wazuh es una plataforma SIEM/XDR de código abierto (manager, indexer basado en OpenSearch, dashboard) que
+      implementa FIM (syscheck) y SCA como módulos nativos. OWASP clasifica la inyección (A03:2021) entre las
+      vulnerabilidades web más críticas; MITRE la documenta formalmente como CWE-89 (SQLi) y CWE-79 (XSS). La API
+      de Bot de Telegram permite tanto notificaciones push como comandos interactivos vía long polling o webhooks.</p>
+    <h5>Tecnologías analizadas</h5>
+    <ul>
+      <li>Wazuh 4.14.10 (manager / indexer / dashboard)</li>
+      <li>VirtualBox 7.x — virtualización y red host-only de laboratorio</li>
+      <li>Debian 13 (trixie), Windows Server + IIS + SQL Server</li>
+      <li>API de Bot de Telegram</li>
+    </ul>
+    <p>
+      <a href="investigacion/informe.pdf" class="btn btn-outline-primary btn-sm">Informe completo (PDF)</a>
+      <a href="investigacion/matriz_revision.xlsx" class="btn btn-outline-primary btn-sm">Matriz de revisión (XLSX)</a>
+      <a href="investigacion/articulos/README.md" class="btn btn-outline-primary btn-sm">Fuentes revisadas</a>
+    </p>
+  </div>
+</section>
+
+<!-- DISEÑO -->
+<section id="diseno" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Diseño</h2>
+    <div class="row align-items-center mb-4">
+      <div class="col-lg-6">
+        <h5>Arquitectura e infraestructura</h5>
+        <p>Red host-only de VirtualBox (172.30.105.0/24), aislada del equipo anfitrión, con un servidor Wazuh
+          centralizado, dos agentes Linux, un agente Windows y una estación de pruebas de ataque.</p>
+        <table class="table table-sm table-bordered bg-white">
+          <thead><tr><th>Máquina</th><th>Rol</th><th>IP</th></tr></thead>
+          <tbody>
+            <tr><td>SIEM-WAZUH-POC</td><td>Servidor Wazuh</td><td>172.30.105.150</td></tr>
+            <tr><td>ATACANTE-POC</td><td>Pruebas de ataque</td><td>172.30.105.151</td></tr>
+            <tr><td>CLIENTE2-LINUX-WEB</td><td>Agente Linux — app web</td><td>172.30.105.152</td></tr>
+            <tr><td>CLIENTE3-LINUX-ENDPOINT</td><td>Agente Linux — endpoint</td><td>172.30.105.153</td></tr>
+            <tr><td>IIS (Windows)</td><td>Agente Windows — IIS/SQL</td><td>172.30.105.154</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-lg-6">
+        <img id="arch-img" src="diseno/diagramas/diagrama_red.png" alt="Diagrama de red">
+      </div>
+    </div>
+    <h5>Seguridad</h5>
+    <p>Red aislada del host; las simulaciones de ataque se ejecutan únicamente entre máquinas del propio
+      laboratorio (ATACANTE-POC → agentes del laboratorio), nunca contra sistemas externos.</p>
+    <p>
+      <a href="diseno/requerimientos/requerimientos.md" class="btn btn-outline-primary btn-sm">Requerimientos</a>
+      <a href="diseno/plan_pruebas/plan_pruebas.md" class="btn btn-outline-primary btn-sm">Plan de pruebas</a>
+      <a href="diseno/arquitectura/arquitectura.md" class="btn btn-outline-primary btn-sm">Arquitectura (detalle)</a>
+    </p>
+  </div>
+</section>
+
+<!-- IMPLEMENTACION -->
+<section id="implementacion">
+  <div class="container">
+    <h2 class="section-title">Implementación</h2>
+
+    <h5>Entregables del proyecto</h5>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body text-center">
+        <h6 class="card-title">Manual técnico / de despliegue</h6>
+        <p class="small text-muted mb-2">Instalación, registro de agentes, configuración FIM/SCA y solución de problemas conocidos</p>
+        <a href="manuales/tecnico/manual_tecnico.pdf" class="btn btn-sm btn-primary">Ver manual</a>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body text-center">
+        <h6 class="card-title">Manual de usuario</h6>
+        <p class="small text-muted mb-2">Uso del dashboard, consulta de alertas, comandos del bot y qué hacer ante cada alerta</p>
+        <a href="manuales/usuario/manual_usuario.pdf" class="btn btn-sm btn-primary">Ver manual</a>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body text-center">
+        <h6 class="card-title">Presentación</h6>
+        <p class="small text-muted mb-2">10 diapositivas: problema, arquitectura, FIM, SCA, ataques, Telegram y conclusiones</p>
+        <a href="presentacion/presentacion.pptx" class="btn btn-sm btn-primary">Descargar .pptx</a>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body text-center">
+        <h6 class="card-title">Video demostrativo</h6>
+        <p class="small text-muted mb-2">Recorrido narrado por el SOC funcionando: arquitectura, dashboard, FIM, SCA, ataques y Telegram</p>
+        <a href="video/demo_proyecto_siem_wazuh.mp4" class="btn btn-sm btn-primary">Ver video</a>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body text-center">
+        <h6 class="card-title">Manual de ejecución de ataques</h6>
+        <p class="small text-muted mb-2">Script y guía paso a paso para reproducir los payloads SQLi/XSS desde ATACANTE-POC</p>
+        <a href="manuales/ataques/manual_ataques.pdf" class="btn btn-sm btn-primary">Ver manual</a>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body text-center">
+        <h6 class="card-title">Manual de reconexión de agentes</h6>
+        <p class="small text-muted mb-2">Scripts y guía para reconectar IIS y CLIENTE3-LINUX-ENDPOINT a un SIEM en otra computadora</p>
+        <a href="manuales/reconexion/manual_reconexion.pdf" class="btn btn-sm btn-primary">Ver manual</a>
+      </div></div></div>
+    </div>
+
+    <h5>Estado de la ampliación solicitada</h5>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body">
+        <h6 class="card-title">Despliegue Wazuh + FIM</h6>
+        <span class="badge badge-done">Completado</span>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body">
+        <h6 class="card-title">Paridad SCA Windows/Linux</h6>
+        <span class="badge badge-done">Completado</span>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body">
+        <h6 class="card-title">Simulación SQLi / XSS</h6>
+        <span class="badge badge-done">Completado</span>
+      </div></div></div>
+      <div class="col-md-3"><div class="card card-ev h-100"><div class="card-body">
+        <h6 class="card-title">Bot interactivo Telegram</h6>
+        <span class="badge badge-done">Completado</span>
+      </div></div></div>
+    </div>
+    <h5>Capturas y evidencias</h5>
+    <p>48 capturas de la consola del servidor SIEM documentando el despliegue, diagnóstico de inestabilidad
+      (bloqueos del kernel bajo VirtualBox) y su remediación final — incluidas como Anexo A (figuras APA7) del
+      informe principal. El procedimiento paso a paso de despliegue, registro de agentes y solución de problemas
+      conocidos está en <a href="manuales/tecnico/manual_tecnico.pdf">manuales/tecnico</a>.</p>
+    <h5 class="mt-4">Código desplegado vs. en desarrollo</h5>
+    <ul>
+      <li><strong>En producción:</strong> <code>custom-telegram</code> / <code>custom-telegram.py</code> —
+        copiados directamente del servidor <code>/var/ossec/integrations/</code>, sin tokens embebidos (se
+        inyectan desde <code>ossec.conf</code>).</li>
+      <li><strong>En producción:</strong>
+        <code>telegram_bot_interactivo.py</code> — desplegado como servicio <code>systemd</code>
+        (<code>wazuh-telegram-bot.service</code>) en SIEM-WAZUH-POC. Responde a los comandos
+        <code>/estado</code>, <code>/alertas</code>, <code>/fim</code>, <code>/ayuda</code> y a botones
+        inline equivalentes, como proceso independiente del canal automático.</li>
+    </ul>
+    <p>
+      <a href="https://github.com/AngelVargasGutierrez/wazuh-soc-proyecto-final/tree/main/implementacion/evidencias" class="btn btn-outline-primary btn-sm">Carpeta de evidencias</a>
+      <a href="implementacion/codigo/README.md" class="btn btn-outline-primary btn-sm">Código fuente</a>
+      <a href="https://github.com/AngelVargasGutierrez/wazuh-soc-proyecto-final/tree/main/implementacion/scripts" class="btn btn-outline-primary btn-sm">Scripts de despliegue</a>
+      <a href="https://github.com/AngelVargasGutierrez/wazuh-soc-proyecto-final/tree/main/implementacion/configuraciones" class="btn btn-outline-primary btn-sm">Configuraciones</a>
+    </p>
+    <h5 class="mt-4">Video demostrativo</h5>
+    <p>Recorrido narrado (~4:40 min) por el SOC real en funcionamiento: arquitectura de las 5 VM, acceso al
+      dashboard, agentes activos, FIM, evaluación SCA en Linux y Windows, simulación de ataques SQLi/XSS y
+      notificaciones automáticas e interactivas por Telegram.</p>
+    <video controls class="w-100" style="max-width:720px;border-radius:6px;" poster="implementacion/codigo/capturas_manual/sca_windows.png">
+      <source src="video/demo_proyecto_siem_wazuh.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de video HTML5.
+      <a href="video/demo_proyecto_siem_wazuh.mp4">Descargar el video</a>.
+    </video>
+    <p class="mt-2"><a href="video/demo_proyecto_siem_wazuh.mp4" class="btn btn-outline-primary btn-sm">Descargar .mp4</a></p>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="resultados" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Resultados</h2>
+    <h5>Pruebas realizadas</h5>
+    <p>Ver el detalle completo de cada caso de prueba (pasos, payload, resultado esperado y regla de Wazuh
+      asociada) en <a href="diseno/plan_pruebas/plan_pruebas.md">diseno/plan_pruebas</a>.</p>
+    <table class="table table-bordered bg-white w-auto mb-4">
+      <thead><tr><th>Frente</th><th>Casos definidos</th><th>Completados</th><th>Pendientes / en curso</th></tr></thead>
+      <tbody>
+        <tr><td>FIM</td><td>5</td><td>5</td><td>0</td></tr>
+        <tr><td>SCA (paridad Windows/Linux)</td><td>4</td><td>4</td><td>0</td></tr>
+        <tr><td>Inyección SQL / XSS</td><td>6</td><td>6</td><td>0 (3/6 no detectados por el ruleset por defecto — ver hallazgo)</td></tr>
+        <tr><td>Bot interactivo de Telegram</td><td>6</td><td>6</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <h5>Métricas obtenidas</h5>
+    <table class="table table-bordered bg-white w-auto">
+      <thead><tr><th>Métrica</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Sistemas con FIM verificado (manager + agentes)</td><td>4 / 4</td></tr>
+        <tr><td>Criterios de FIM cubiertos (FIM-01 a FIM-05)</td><td>5 / 5</td></tr>
+        <tr><td>Latencia observada entre cambio real y alerta visible</td><td>&lt; 60 s</td></tr>
+        <tr><td>Figuras de evidencia documentadas (Anexo A)</td><td>48</td></tr>
+        <tr><td>Fuentes bibliográficas reales revisadas (matriz de literatura)</td><td>80 / 80</td></tr>
+        <tr><td>Agentes activos tras estabilización</td><td>4 / 4 (3 Linux + 1 Windows)</td></tr>
+        <tr><td>Score SCA — cliente2-linux-web (CIS Debian Linux 13)</td><td>45% (83 passed / 99 failed / 25 no aplica)</td></tr>
+        <tr><td>Score SCA — cliente1-win-iis (CIS Windows Server 2019 v2.0.0)</td><td>21% (76 passed / 271 failed)</td></tr>
+      </tbody>
+    </table>
+    <h5>Hallazgo operativo relevante</h5>
+    <p>El servidor SIEM presentó bloqueos del kernel (rcu_preempt stall, NMI watchdog) al iniciar el indexador
+      bajo VirtualBox, causados por un reloj de hardware inestable y una consola serie lenta sobrecargada de
+      logging. Se resolvió con HPET, <code>io_uring_disabled=1</code> y la eliminación de la consola serie —
+      documentado paso a paso en el Anexo A del informe.</p>
+  </div>
+</section>
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones">
+  <div class="container">
+    <h2 class="section-title">Conclusiones</h2>
+    <ul>
+      <li>La cobertura de FIM con cinco criterios exigidos es alcanzable de forma consistente entre agentes Linux
+        y Windows cuando la configuración se replica explícitamente.</li>
+      <li>La paridad de verificación (SCA) entre sistemas operativos no es automática: el agente Windows requiere
+        habilitación explícita del módulo para igualar a Linux.</li>
+      <li>La estabilidad de la infraestructura de laboratorio es un prerrequisito para evaluar la plataforma de
+        seguridad en sí, no un detalle secundario.</li>
+      <li>Validar un SIEM exige simular ataques reales (SQLi/XSS), no solo confiar en la recolección pasiva de
+        eventos.</li>
+      <li>Ampliar un canal de alertas pasivo a un bot interactivo exige separar explícitamente el flujo de
+        comandos del flujo de alertamiento automático.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section id="referencias" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Referencias</h2>
+    <ol>
+      <li>Wazuh Inc. (2026). <em>Wazuh documentation (v4.14)</em>. https://documentation.wazuh.com/</li>
+      <li>OWASP Foundation. (2021). <em>OWASP Top 10:2021 – A03 Injection</em>. https://owasp.org/Top10/A03_2021-Injection/</li>
+      <li>MITRE Corporation. (2026). <em>CWE-89</em>. https://cwe.mitre.org/data/definitions/89.html</li>
+      <li>MITRE Corporation. (2026). <em>CWE-79</em>. https://cwe.mitre.org/data/definitions/79.html</li>
+      <li>Telegram. (2026). <em>Telegram Bot API documentation</em>. https://core.telegram.org/bots/api</li>
+      <li>Oracle Corporation. (2026). <em>VirtualBox user manual (v7.x)</em>. https://www.virtualbox.org/manual/</li>
+      <li>Vargas Gutiérrez, A. J. (2026b). <em>wazuh-soc-proyecto-final</em> [Repositorio y sitio de GitHub Pages]. GitHub. https://github.com/AngelVargasGutierrez/wazuh-soc-proyecto-final</li>
+    </ol>
+  </div>
+</section>
+
+<!-- LABORATORIOS -->
+<section id="laboratorios">
+  <div class="container">
+    <h2 class="section-title">Laboratorios del curso</h2>
+    <p>Informes de laboratorio entregados a lo largo del semestre, organizados por unidad. Solo se incluyen los
+      informes propios (no las guías ni el material teórico del docente). El proyecto final de esta misma página
+      (Unidad III, Semana 17) tiene su propio repositorio completo: es la raíz de este repositorio.</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h6 class="fw-bold">Unidad I</h6>
+        <ul class="small">
+          <li>LAB01 — Reconocimiento de Windows</li>
+          <li>LAB02 — Hardening de sistemas operativos</li>
+          <li>LAB03 — Gestión de riesgos (Electrosur)</li>
+          <li>LAB04 — Gestión de activos y riesgo (Electrosur)</li>
+          <li>LAB05 — Web Application Security (OWASP)</li>
+          <li>LAB06 — OWASP Juice Shop</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">Unidad II</h6>
+        <ul class="small">
+          <li>LAB07 — Análisis de malware</li>
+          <li>LAB08 — Análisis de riesgo (ISO 27005)</li>
+          <li>LAB09 — NOC con Zabbix</li>
+          <li>LAB10 — Alta disponibilidad</li>
+          <li>LAB11 — Firewalls en entornos empresariales</li>
+          <li>LAB12 — NGFW / pfSense</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">Unidad III</h6>
+        <ul class="small">
+          <li>LAB13 — Certificados digitales (Linux)</li>
+          <li>LAB14 — Ingeniería inversa (Debian / Kali)</li>
+          <li>LAB15 — DRP en Linux</li>
+          <li>LAB16 — Recuperación de contraseñas</li>
+          <li>Semana 17 — Proyecto final SOC Wazuh (esta página)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-3">
+      <a href="laboratorios/README.md" class="btn btn-outline-primary btn-sm">Ver todos los informes</a>
+    </p>
+  </div>
+</section>
+
+<footer class="text-center py-4">
+  <div class="container">
+    <p class="mb-1">Universidad Privada de Tacna — Escuela Profesional de Ingeniería de Sistemas</p>
+    <p class="mb-0">Proyecto Final · Seguridad de Tecnologías de Información · 2026</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

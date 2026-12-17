@@ -1,0 +1,58 @@
+# --- Archivos locales de trabajo: no publicar ---
+_interno/
+
+# --- Máquinas virtuales e imágenes de disco ---
+*.iso
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.qcow2
+*.img
+
+# --- Archivos comprimidos y binarios pesados ---
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.exe
+*.msi
+*.dll
+*.bin
+*.mp4
+*.mkv
+*.mov
+*.avi
+
+# --- Dependencias y entornos ---
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+vendor/
+target/
+dist/
+build/
+
+# --- Secretos ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/

@@ -1,0 +1,47 @@
+[Catalog] Catálogo cargado: 53 productos.
+[DB] Base de datos cargada: 4 pedidos persistidos.
+======================================================
+RETEQUEÑOS OS - SERVIDOR DE PRODUCCIÓN LOCAL
+======================================================
+✓ Servidor activo en:    http://localhost:3098
+✓ Panel Administrador:   http://localhost:3098/admin
+✓ API REST Pedidos:      http://localhost:3098/api/pedidos
+✓ Acceso del equipo:     administrador / caja
+✓ Acceso PIN heredado:   habilitado expresamente
+✓ Persistencia en disco: C:\Users\MANUEL~1\AppData\Local\Temp\rtq-access-test-rc4ye5\data\orders.db.json
+* Modo local estricto. Para abrir a la red WiFi usa: --lan
+======================================================
+
+
+--- INICIANDO BATERÍA DE PRUEBAS INTEGRALES (FASE 1 + FASE 2) ---
+
+  ✓ [PASS] Autenticación Admin: Obtener token con PIN 2026
+  ✓ [PASS] Fuente Única de Verdad: GET /api/config devuelve datos oficiales unificados
+  ✓ [PASS] Fuente Única de Verdad: GET /api/catalog devuelve productos maestros en disco
+  ✓ [PASS] Catálogo: POST /api/catalog guarda producto con token en catalog.db.json
+  ✓ [PASS] Catálogo: PATCH /api/catalog/:id/stock actualiza stock en backend
+  ✓ [PASS] Catálogo: DELETE /api/catalog/:id remueve el producto del archivo en disco
+  ✓ [PASS] Arquitectura: Verificación de eliminación completa de "sniff" en ProductConfiguratorModal.tsx
+  ✓ [PASS] Consistencia: Verificación de teléfono oficial en app/js/mobile/services/order.service.js
+  ✓ [PASS] Seguridad [SEC-02]: GET /api/pedidos sin autenticación es bloqueado con 401 (Anti-PII Leak)
+  ✓ [PASS] Seguridad: GET /api/pedidos con token de admin devuelve comandas completas
+  ✓ [PASS] Seguridad [SEC-01]: PATCH /api/pedidos/:id sin token es bloqueado con 401
+  ✓ [PASS] Seguridad: PATCH /api/pedidos/:id con token actualiza estado de pedido
+[PEDIDO CREADO] RTQ-XSSalert1 - Total: S/ 10.00 (app)
+  ✓ [PASS] Seguridad [SEC-03]: POST /api/pedidos sanitiza ID contra inyección de comillas/etiquetas
+  ✓ [PASS] Red [CORS-01]: Cabecera Access-Control-Allow-Methods incluye DELETE
+  ✓ [PASS] DevOps [DEV-01]: Iniciar app (celular).cmd inicia con @echo off sin erratas
+  ✓ [PASS] Consistencia [CONFIG-01]: Comanda térmica en kanban.module.js imprime el teléfono de la configuración del negocio
+  ✓ [PASS] Seguridad [SEC-06]: promos.module.js contiene escapeHtml y neutralización de CSV
+  ✓ [PASS] Seguridad [SEC-07]: dashboard.module.js sanitiza los nombres de productos de los pedidos reales
+  ✓ [PASS] Seguridad [SEC-08]: surveys.module.js sanitiza tarjetas de encuestas en renderSurveys
+[PEDIDO CREADO] RTQ-TAMPERED-01 - Total: S/ 55.00 (app)
+  ✓ [PASS] Integridad Financiera [FIN-01]: Servidor rechaza totales manipulados y recalcula subtotal/total
+  ✓ [PASS] Precisión Matemática [MATH-01]: Redondeo en web/src/lib/money.ts elimina desbordamiento decimal
+
+======================================================
+RESUMEN: 21/21 pruebas pasaron exitosamente.
+======================================================
+
+
+Acceso y caja: permisos, aislamiento del historial, precios, pagos, altas, bajas, edición de cuentas y persistencia: PASS

@@ -1,0 +1,15 @@
+/* ===================================================
+   RETEQUEÑOS ADMIN - HOJA DE ESTILOS PRINCIPAL MODULAR
+   Arquitectura modular de estilos para Panel Operativo
+   =================================================== */
+
+@import url('admin/variables.css');
+@import url('admin/base.css');
+@import url('admin/layout.css');
+@import url('admin/components.css');
+@import url('admin/dashboard.css');
+@import url('admin/kanban.css');
+@import url('admin/promos.css?v=crud-servidor5');
+@import url('admin/access-history.css?v=20261003d');
+@import url('admin/users-cash.css?v=roles2');
+@import url('admin/reports.css?v=reports2');

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios | Intranet - Municipalidad X</title>
+<meta name="description" content="Servicios internos: tramite documentario, carpetas compartidas e impresion en red.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="comunicados.html">Comunicados</a></li>
+      <li><a href="directorio.html">Directorio</a></li>
+      <li><a href="servicios.html" aria-current="page">Servicios</a></li>
+      <li><a href="documentos.html">Documentos</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="mesa-ayuda.html">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <nav class="migas" aria-label="Ruta">
+      <a href="index.html">Inicio</a> &rsaquo; Servicios
+    </nav>
+
+    <div class="titulo-pagina">
+      <h1>Servicios internos</h1>
+      <p>Sistemas y recursos compartidos de la red municipal. Funcionan dentro de la red
+        institucional; fuera de ella no est&aacute;n disponibles.</p>
+    </div>
+
+    <div class="rejilla rejilla--2" style="margin-bottom: 22px;">
+
+      <!-- Tramite documentario -->
+      <section class="tarjeta" id="tramite" aria-labelledby="s-tramite">
+        <div class="tarjeta__cabecera">
+          <h2 id="s-tramite">Tr&aacute;mite documentario</h2>
+          <span class="etiqueta etiqueta--ambar">Sistema web</span>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <p>Registro y seguimiento de expedientes. Permite consultar en qu&eacute; &aacute;rea se encuentra un
+            documento y qui&eacute;n lo tiene asignado.</p>
+
+          <p style="margin: 14px 0 6px;"><strong>Direcci&oacute;n del sistema</strong></p>
+          <div class="copiar-caja">
+            <a class="ruta ruta--grande" href="http://tramite">http://tramite</a>
+            <button class="boton boton--secundario" type="button" data-copiar="http://tramite">Copiar</button>
+            <span class="aviso-copiado" role="status"></span>
+          </div>
+
+          <div class="nota" style="margin-top: 16px;">
+            <span aria-hidden="true">&#9888;</span>
+            <span>Esta direcci&oacute;n funciona solo cuando el servidor del sistema est&aacute; instalado y el
+              equipo usa el DNS de la municipalidad. Si el navegador no la abre, avise a TI
+              (anexo 110) indicando el mensaje de error.</span>
+          </div>
+        </div>
+        <div class="tarjeta__pie">Responsable: Tr&aacute;mite Documentario, anexo 104.</div>
+      </section>
+
+      <!-- Archivos -->
+      <section class="tarjeta" id="archivos" aria-labelledby="s-archivos">
+        <div class="tarjeta__cabecera">
+          <h2 id="s-archivos">Archivos del &aacute;rea</h2>
+          <span class="etiqueta">Carpeta compartida</span>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <p>Carpetas de red donde cada &aacute;rea guarda sus documentos de trabajo. El acceso depende
+            del usuario con el que inici&oacute; sesi&oacute;n en el equipo.</p>
+
+          <p style="margin: 14px 0 6px;"><strong>Ruta del recurso compartido</strong></p>
+          <div class="copiar-caja">
+            <span class="ruta ruta--grande">\\ARCHIVOS</span>
+            <button class="boton boton--secundario" type="button" data-copiar="\\ARCHIVOS">Copiar</button>
+            <span class="aviso-copiado" role="status"></span>
+          </div>
+
+          <p style="margin: 16px 0 6px;"><strong>Carpetas por &aacute;rea</strong></p>
+          <div class="tabla-caja">
+            <table class="tabla">
+              <caption class="sr-only">Rutas de las carpetas compartidas por &aacute;rea</caption>
+              <thead>
+                <tr><th scope="col">&Aacute;rea</th><th scope="col">Ruta</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Rentas</td><td class="celda-anexo">\\ARCHIVOS\RENTAS</td></tr>
+                <tr><td>Tr&aacute;mite Documentario</td><td class="celda-anexo">\\ARCHIVOS\TRAMITE</td></tr>
+                <tr><td>Log&iacute;stica</td><td class="celda-anexo">\\ARCHIVOS\LOGISTICA</td></tr>
+                <tr><td>Contabilidad</td><td class="celda-anexo">\\ARCHIVOS\CONTABILIDAD</td></tr>
+                <tr><td>Uso com&uacute;n</td><td class="celda-anexo">\\ARCHIVOS\COMPARTIDO</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tarjeta__pie">Responsable: Tecnolog&iacute;as de la Informaci&oacute;n, anexo 110.</div>
+      </section>
+
+    </div>
+
+    <div class="rejilla rejilla--2">
+
+      <!-- Impresion -->
+      <section class="tarjeta" id="impresion" aria-labelledby="s-impresion">
+        <div class="tarjeta__cabecera">
+          <h2 id="s-impresion">Impresi&oacute;n en red</h2>
+          <span class="etiqueta">Cola compartida</span>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <p>Servidor de impresi&oacute;n con una cola por cada &aacute;rea. Antes de reportar una falla,
+            verifique que la impresora est&eacute; encendida y con papel.</p>
+
+          <p style="margin: 14px 0 6px;"><strong>Ruta del servidor de impresi&oacute;n</strong></p>
+          <div class="copiar-caja">
+            <span class="ruta ruta--grande">\\IMPRESION</span>
+            <button class="boton boton--secundario" type="button" data-copiar="\\IMPRESION">Copiar</button>
+            <span class="aviso-copiado" role="status"></span>
+          </div>
+
+          <p style="margin: 16px 0 6px;"><strong>Colas disponibles</strong></p>
+          <div class="tabla-caja">
+            <table class="tabla">
+              <caption class="sr-only">Colas de impresi&oacute;n por &aacute;rea</caption>
+              <thead>
+                <tr><th scope="col">&Aacute;rea</th><th scope="col">Cola</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Alcald&iacute;a</td><td class="celda-anexo">\\IMPRESION\ALCALDIA</td></tr>
+                <tr><td>Gerencia Municipal</td><td class="celda-anexo">\\IMPRESION\GERENCIA</td></tr>
+                <tr><td>Rentas</td><td class="celda-anexo">\\IMPRESION\RENTAS</td></tr>
+                <tr><td>Tr&aacute;mite Documentario</td><td class="celda-anexo">\\IMPRESION\TRAMITE</td></tr>
+                <tr><td>Log&iacute;stica</td><td class="celda-anexo">\\IMPRESION\LOGISTICA</td></tr>
+                <tr><td>Contabilidad</td><td class="celda-anexo">\\IMPRESION\CONTABILIDAD</td></tr>
+                <tr><td>Recursos Humanos</td><td class="celda-anexo">\\IMPRESION\RRHH</td></tr>
+                <tr><td>Desarrollo Urbano</td><td class="celda-anexo">\\IMPRESION\URBANO</td></tr>
+                <tr><td>Registro Civil</td><td class="celda-anexo">\\IMPRESION\REGISTROCIVIL</td></tr>
+                <tr><td>Tecnolog&iacute;as de la Informaci&oacute;n</td><td class="celda-anexo">\\IMPRESION\TI</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tarjeta__pie">Responsable: Tecnolog&iacute;as de la Informaci&oacute;n, anexo 110.</div>
+      </section>
+
+      <!-- Como conectarse -->
+      <section class="tarjeta" aria-labelledby="s-como">
+        <div class="tarjeta__cabecera">
+          <h2 id="s-como">C&oacute;mo abrir una carpeta o una impresora de red</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <ol style="padding-left: 20px; margin: 0 0 14px;">
+            <li style="margin-bottom: 8px;">Abra el <strong>Explorador de archivos</strong> con la
+              tecla de Windows y la letra E.</li>
+            <li style="margin-bottom: 8px;">Escriba la ruta en la barra de direcciones, por ejemplo
+              <span class="ruta">\\ARCHIVOS</span>, y pulse Enter.</li>
+            <li style="margin-bottom: 8px;">Si pide usuario y contrase&ntilde;a, use los de su cuenta de red;
+              no comparta esos datos con otra persona.</li>
+            <li style="margin-bottom: 8px;">Para la impresora, escriba <span class="ruta">\\IMPRESION</span>,
+              haga doble clic en la cola de su &aacute;rea y espere a que se instale.</li>
+            <li>Puede anclar la carpeta a <em>Acceso r&aacute;pido</em> para no escribir la ruta cada vez.</li>
+          </ol>
+
+          <div class="nota nota--info">
+            <span aria-hidden="true">&#9432;</span>
+            <span>Las rutas llevan <strong>dos barras invertidas al inicio</strong>
+              (<span class="ruta">\\ARCHIVOS</span>) porque son recursos compartidos de red; las
+              carpetas del propio equipo empiezan con una letra de unidad, como C:\.</span>
+          </div>
+
+          <p style="margin-top: 16px;">
+            <a class="boton boton--primario" href="mesa-ayuda.html#reportar">Reportar un problema a TI</a>
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+</body>
+</html>

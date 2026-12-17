@@ -1,0 +1,1 @@
+Carta por WhatsApp: las tres frases reciben el PDF, estado y código siguen su ruta, evento repetido una sola vez, respaldo con enlace y flujo de n8n: PASS

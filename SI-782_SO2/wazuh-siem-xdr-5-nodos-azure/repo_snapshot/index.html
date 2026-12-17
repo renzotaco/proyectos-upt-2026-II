@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091a2e"><title>Wazuh SIEM/XDR · 5 Nodos | UPT</title>
+<meta name="description" content="Portal académico de documentación del proyecto Wazuh SIEM/XDR para cinco nodos y evaluación TAM de la Universidad Privada de Tacna."><link rel="stylesheet" href="assets/styles.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/empresa.css"><script defer src="assets/empresa.js"></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><header class="site-head"><div class="shell nav"><a class="brand" href="#inicio"><span class="brand-mark">W</span><span>WAZUH <small>SIEM / XDR · UPT</small></span></a><nav aria-label="Principal"><a href="#empresa">Empresa y costos</a><a href="#laboratorio">Laboratorio</a><a href="#arquitectura">Arquitectura</a><a href="#documentos">Documentos</a><a href="#avance">Resultados</a><a href="#equipo">Equipo</a></nav></div></header>
+<main id="contenido">
+<section id="inicio" class="hero"><div class="shell hero-grid"><div><p class="eyebrow">UNIVERSIDAD PRIVADA DE TACNA · SISTEMAS OPERATIVOS II · 2026</p><h1>Una red.<br><em>Cinco nodos.</em><br>Una visión.</h1><p class="hero-copy">Implementación de una Plataforma SIEM/XDR con Wazuh en un Entorno de 5 Nodos: Aporte, Utilidad y Usabilidad (Modelo TAM) e Impacto Social.</p><div class="cta"><a class="secondary" href="#exposicion">Exposición final</a><a class="primary" href="laboratorio/index.html">Abrir laboratorio</a><a class="secondary" href="docs/pdf/02_Articulo_Cientifico_IMRD.pdf">Ver artículo IMRD</a></div><p class="notice"><strong>Estado verificado al 12 de diciembre de 2026</strong> · Cinco agentes registrados como activos en la consulta histórica del Manager. <a href="https://github.com/oscarsalas11/wazuh-siem-xdr-5-nodos-upt/blob/main/docs/avances/avance-implementacion-wazuh.md">Consultar el avance y las figuras</a></p></div><aside class="hero-side"><div class="crest"><img src="assets/escudo-referencia.png" alt="Escudo institucional referencial UPT"></div><div class="hero-stat"><span>05</span><small>Agentes verificados</small></div><div class="hero-stat"><span>01</span><small>Servidor Wazuh central</small></div><div class="hero-stat"><span>05</span><small>Pruebas ejecutadas</small></div></aside></div></section>
+<section id="empresa" class="shell section"><div class="section-label">DECISIÓN DE INVERSIÓN / 12 DIC 2026</div>
+<h2>APORTE EMPRESARIAL, COSTOS Y RENTABILIDAD</h2>
+<p class="lead">¿Conviene llevar el laboratorio a una pyme? Para 20 equipos existentes, la simulación base apenas recupera la inversión en tres años. El piloto debe demostrar cuánto trabajo ahorra.</p>
+<div class="fgrid"><article><strong>USD 800</strong>Instalación y capacitación</article><article><strong>USD 269.76</strong>Operación mensual</article><article><strong>USD 294</strong>Beneficio mensual supuesto</article><article><strong>Mes 34</strong>Equilibrio del caso base</article></div>
+<p>El equipo integró cinco sistemas y comprobó alertas SSH, RDP e integridad, políticas y paquetes. Para la agencia se reutilizan sus equipos y se presupuesta una central. Reproducir las seis VM del laboratorio durante 730 horas más discos costaría unos USD 647.16 al mes, antes de extras.</p>
+<div class="flinks"><a href="docs/pdf/13_Justificacion_Empresarial_Wazuh.pdf">Justificación y cotización PDF</a><a href="docs/finanzas/Modelo_Costos_Beneficios_Wazuh.xlsx">Modelo editable Excel</a><a href="docs/finanzas/Valor_Empresarial_y_Rentabilidad_Wazuh.md">Análisis Markdown</a><a href="#simulador">Simular inversión ↓</a></div>
+<p><strong>Simulación económica con fines académicos. No representa ahorros efectivamente obtenidos por una empresa.</strong></p>
+<h3>Recomendación de gerencia</h3>
+<p>Autorizaría un piloto de 30 días con medición previa. La agencia necesita saber si alguien intentó entrar a sus servidores o cambió un archivo de reservas. El equipo UPT comprobó que cinco máquinas diferentes enviaron eventos a una central. La agencia aprovecharía sus equipos actuales. Invertiría USD 800 y pagaría USD 269.76 mensuales. Si libera 22 horas al mes y evita en promedio USD 360 anuales de interrupciones, recuperaría la inversión en el mes 34. Sin ese segundo beneficio, la operación costaría más que el tiempo liberado. Antes de contratar, exigiría responsables para las alertas, una prueba de restauración y mediciones de ahorro.</p>
+<h3>Empresa de estudio</h3>
+<p><strong>Rutas del Caplina</strong> es una agencia ficticia de turismo de Tacna con 32 trabajadores, 17 computadoras Windows y tres servidores existentes para reservas, archivos y facturación. Opera dos oficinas con enlace privado y salida a Azure ya disponible. Trabaja con itinerarios, documentos de identidad, comprobantes y datos de contacto. Una caída en horario de venta puede provocar cancelaciones y gastos de reprogramación.</p>
+<p>La gerencia admite hasta USD 1,000 de instalación y USD 300 mensuales, límites hipotéticos de planificación. El presupuesto base cabe en ambos. Son necesarios un técnico responsable y tiempo para investigar los avisos. Una guardia permanente, continuidad geográfica y conectividad privada nueva exigirían otra cotización.</p>
+<h3>Defensa oral en 30 segundos</h3>
+<p>«Una agencia puede perder reservas mientras busca el origen de un fallo en varios equipos. Integramos cinco sistemas con Wazuh y demostramos que se pueden rastrear accesos rechazados y cambios de archivos. La propuesta cuesta 800 dólares al inicio y unos 270 al mes. El retorno depende del tiempo recuperado. Por eso proponemos medirlo antes de contratar».</p>
+<div id="simulador"><h3>Simulador económico</h3><p>Importes en USD. Cálculo local con supuestos editables. Los cambios afectan esta simulación. Las tablas de referencia conservan el caso publicado.</p>
+<label>Escenario <select id="fcase"><option>Conservador</option><option selected>Base</option><option>Optimista</option></select></label>
+<form id="finputs"></form><div id="fresult" aria-live="polite"></div></div>
+<h3>Guía de decisión y defensa académica</h3><details><summary>Del problema operativo a la evidencia</summary><p>Sin una consola común, cada investigación exige reunir registros locales, identificar el equipo y contrastar su reloj. Si falta una fuente, una pantalla sin alertas puede dar una falsa impresión de normalidad. La siguiente matriz distingue las pruebas ejecutadas del uso empresarial propuesto.</p>
+<div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Necesidad empresarial</th>
+<th>Función y prueba</th>
+<th>Evidencia</th>
+<th>Decisión que permite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registros dispersos y equipos sin reportar</td>
+<td>PR-01. Manager y Dashboard, cinco activos</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-01/58-cinco-agentes-activos-en-el-manager.png">Anexo 58</a> y <a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-01/79-identidades-y-versiones-del-grupo.png">Anexo 79</a></td>
+<td>Contrastar inventario y cobertura antes de investigar</td>
+</tr>
+<tr>
+<td>Accesos SSH desconocidos</td>
+<td>PR-02. Regla 5710, nivel 5</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-02/81-clasificacion-ssh-en-threat-hunting.png">Anexo 81</a></td>
+<td>Revisar cuenta y origen. Falta medir el objetivo de menos de 5 s</td>
+</tr>
+<tr>
+<td>Acceso remoto a Windows</td>
+<td>PR-03. Evento 4625, regla 60122 de nivel 5</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-03/82-credenciales-ficticias-rechazadas.png">Anexo 82</a> y <a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-03/84-tipo-de-inicio-de-sesion-y-canal.png">Anexo 84</a></td>
+<td>Cruzar rechazo del cliente y cuenta. El tipo 3 por sí solo indica red</td>
+</tr>
+<tr>
+<td>Alteración de archivos</td>
+<td>PR-04. FIM, regla 550 de nivel 7</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-04/87-cambio-de-integridad-en-tiempo-real.png">Anexo 87</a></td>
+<td>Comparar la ruta modificada con los cambios autorizados</td>
+</tr>
+<tr>
+<td>Directivas débiles</td>
+<td>PR-05. Evaluación SCA</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-05/88-evaluacion-cis-de-ubuntu.png">Anexo 88</a> y <a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-05/39-reevaluacion-del-control-27003.png">Anexo 39</a></td>
+<td>Asignar correcciones y repetir el control</td>
+</tr>
+<tr>
+<td>Paquetes pendientes</td>
+<td>PR-05. Inventario por severidad</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-05/89-distribucion-por-severidad.png">Anexo 89</a> y <a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/pruebas/PR-05/91-identificador-y-paquete-del-kernel.png">Anexo 91</a></td>
+<td>Contrastar versión y aviso del fabricante</td>
+</tr>
+<tr>
+<td>Revisión manual y auditorías</td>
+<td>PR-01 a 05. Filtros y bitácora</td>
+<td><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/bitacora.csv">Registro de pruebas</a></td>
+<td>Preparar un expediente por equipo y reducir búsquedas repetidas</td>
+</tr>
+</tbody>
+</table></div>
+<h3>El aporte diferencial</h3>
+<p>Wazuh aporta el agente, el análisis de reglas, la indexación, el Dashboard, FIM, SCA y la correlación de vulnerabilidades. El equipo eligió cómo conectarlos. Desplegó la central en East US con Windows Server 2022 en la misma región, Ubuntu, AlmaLinux y Windows 11 en Central US, y Debian en Mexico Central. Contrastó el registro por 1515 y la comunicación por 1514 con las identidades 001 a 005 de la versión 4.14.11.</p>
+<p>El valor transferible consiste en seleccionar archivos críticos, resolver la conexión privada, distinguir mensajes sintéticos de ensayos reales y dejar una prueba de aceptación con evidencia. La guía facilita repetir esas decisiones. Faltan la invocación exacta del túnel y la vista final del emparejamiento mexicano. La conectividad posterior consta en el <a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/evidencias/agentes/nodo05-debian/56-instalacion-verificada-en-debian.png">anexo 56</a>. Ninguna de estas alertas acredita bloqueo automático.</p></details><details><summary>Alternativas para una pyme peruana</summary><div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>Licencia y unidad de cobro</th>
+<th>Infraestructura y operación</th>
+<th>Cuándo conviene y qué exige</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wazuh sin adaptar</td>
+<td>Código abierto. Sin pago por agente autogestionado</td>
+<td>Central, almacenamiento, actualizaciones y soporte propios</td>
+<td>Evaluación inicial. Falta seleccionar rutas, comprobar cobertura y asignar responsables</td>
+</tr>
+<tr>
+<td>Implementación UPT</td>
+<td>Mismo software. Se valoran ingeniería y soporte</td>
+<td>Una central Linux y cinco agentes. Complejidad media por redes y SO</td>
+<td>Entorno mixto con técnico local. Control de datos y evidencia reproducible. Central única</td>
+</tr>
+<tr>
+<td>Wazuh Cloud</td>
+<td>SaaS según capacidad, agentes y retención. Cotizar</td>
+<td>Central administrada, menor carga de plataforma. El cliente atiende alertas</td>
+<td>Equipo reducido. Revisar jurisdicción, retención, límites y soporte contratado</td>
+</tr>
+<tr>
+<td>Microsoft Sentinel</td>
+<td>Comercial por GB y niveles de compromiso</td>
+<td>Servicio Azure, conectores y consultas. Retención y automatización pueden sumar cargos</td>
+<td>Empresa con Microsoft 365 y personal KQL. Dimensionar la ingesta antes de contratar</td>
+</tr>
+<tr>
+<td>Splunk Enterprise Security</td>
+<td>Comercial por carga o ingesta. Oferta a medida</td>
+<td>Cloud o infraestructura propia. Requiere normalización, SPL y especialistas</td>
+<td>SOC con muchas fuentes. Amplia correlación, mayor esfuerzo de integración</td>
+</tr>
+<tr>
+<td>Elastic Security</td>
+<td>Autogestión por niveles o servicio por consumo</td>
+<td>Servidor sin gestión directa en Serverless. Configurar agentes, reglas y retención</td>
+<td>Empresa usuaria de Elastic. Escala por datos, funciones según plan</td>
+</tr>
+<tr>
+<td>Security Onion</td>
+<td>Distribución gratuita con componentes ELv2. Pro y soporte opcionales</td>
+<td>Sensores, almacenamiento y visibilidad de red. Instalación exigente</td>
+<td>Equipos que investigan tráfico. Crece por sensores, tráfico y retención</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cómo comparar ofertas</h3>
+<p>Solicitar una oferta para 20 agentes con igual volumen diario, retención, soporte, recuperación y región. Medir primero los GB diarios. Una tarifa por GB y una mensualidad por agente solo son comparables tras normalizar esas variables. Elastic publica precios iniciales por nivel. Splunk solicita cotización. Azure usa región y consumo. Las condiciones definitivas dependen del contrato.</p>
+<p>La complejidad y el perfil recomendado son juicios del análisis académico. El laboratorio solo ensayó Wazuh autogestionado. Las fuentes oficiales de cada alternativa se enumeran al final.</p></details><details><summary>Cobertura técnica y elección de plataforma</summary><div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Fuentes y detección</th>
+<th>Integridad de archivos</th>
+<th>Configuración y vulnerabilidades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wazuh local, UPT y Cloud</td>
+<td>Agentes Windows, Linux y macOS. Reglas del Manager</td>
+<td>FIM configurable por ruta</td>
+<td>SCA e inventario de paquetes. Verificar compatibilidad de cada política</td>
+</tr>
+<tr>
+<td>Sentinel</td>
+<td>Registros Windows y Linux, conectores y analítica</td>
+<td>Incorporar telemetría de integridad</td>
+<td>Integrar Defender u otras fuentes. Revisar licencias</td>
+</tr>
+<tr>
+<td>Splunk ES</td>
+<td>Forwarders, Windows, Linux y correlación</td>
+<td>Ingerir auditoría de archivos</td>
+<td>Normalizar resultados de escáneres y controles externos</td>
+</tr>
+<tr>
+<td>Elastic</td>
+<td>Elastic Agent en sistemas admitidos, reglas y búsquedas</td>
+<td>Integración FIM en Windows, Linux y macOS</td>
+<td>Postura y hallazgos según integración, plataforma y plan</td>
+</tr>
+<tr>
+<td>Security Onion</td>
+<td>Central Linux, sensores de red y telemetría de host</td>
+<td>Validar política del agente de host</td>
+<td>Complementar con evaluaciones del sistema y escáner de paquetes</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Decisión de arquitectura</h3>
+<p>Para una pyme con personal Linux y equipos ya conectados, la opción autogestionada facilita controlar rutas, almacenamiento y costos. El equipo deberá actualizar la central y verificar copias. Si faltan esas horas, cotizar Wazuh Cloud y contrastar la oferta con el costo interno. Un servicio administrado no garantiza atención humana de cada alerta.</p>
+<p>Cuando predomina Microsoft y ya se pagan conectores o servicios complementarios, evaluar Sentinel. Una organización con búsquedas y personal de Splunk o Elastic puede ahorrar formación al conservar ese ecosistema. Si la prioridad es reconstruir tráfico, evaluar sensores de Security Onion. Su referencia para una instalación independiente es 4 núcleos, 24 GB de RAM y 200 GB de disco.</p>
+<h3>Escala y continuidad</h3>
+<p>Wazuh orienta a 4 vCPU, 8 GiB y 50 GB para 1 a 25 agentes en su guía rápida. La central propuesta tiene 4 vCPU y 16 GiB. Antes de ampliar, medir eventos por segundo, crecimiento diario del índice, retención y tiempos de consulta. Más carga puede exigir separar servicios y distribuir índices. Tres regiones de origen no proporcionan alta disponibilidad a una central única.</p></details><details><summary>Modelo A. ¿Cuánto cuesta reproducir el laboratorio?</summary><p>El <a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/docs/pdf/06_Factibilidad_Flujo_Caja.pdf">documento económico anterior</a> plantea rubros sin una oferta definitiva. Este análisis conserva esa planificación y aplica precios públicos a los tamaños observados. No se dispone de factura, tiempo real de encendido ni saldo de créditos.</p>
+<div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Equipo y región</th>
+<th>Tamaño y tarifa de referencia</th>
+<th>USD/h</th>
+<th>730 h USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central, East US</td>
+<td>D4s v4 Linux</td>
+<td>0.1920</td>
+<td>140.16</td>
+</tr>
+<tr>
+<td>01, East US</td>
+<td>D2as v4 Windows</td>
+<td>0.1880</td>
+<td>137.24</td>
+</tr>
+<tr>
+<td>02, Central US</td>
+<td>D2s v4 Linux</td>
+<td>0.1080</td>
+<td>78.84</td>
+</tr>
+<tr>
+<td>03, Central US</td>
+<td>D2s v4 Linux</td>
+<td>0.1080</td>
+<td>78.84</td>
+</tr>
+<tr>
+<td>04, Central US</td>
+<td>D2 v4 Windows de referencia</td>
+<td>0.2000</td>
+<td>146.00</td>
+</tr>
+<tr>
+<td>05, Mexico Central</td>
+<td>B2ats v2 Linux</td>
+<td>0.0103</td>
+<td>7.52</td>
+</tr>
+<tr>
+<td>Cómputo</td>
+<td>Seis máquinas</td>
+<td>0.8063</td>
+<td>588.60</td>
+</tr>
+<tr>
+<td>Discos de referencia</td>
+<td>5 × 9.60 y 1 × 10.56</td>
+<td>Mensual</td>
+<td>58.56</td>
+</tr>
+<tr>
+<td>Subtotal modelado</td>
+<td>Cómputo y discos</td>
+<td>Mensual</td>
+<td>647.16</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Referencia anual de cómputo y discos: USD 7,765.91 o S/ 26,994.30.</strong> Con 80 horas por VM y discos conservados todo el mes, el subtotal baja a USD 123.06. La diferencia potencial requiere desasignar los recursos fuera del horario de práctica.</p>
+<h3>Qué cubre la tarifa</h3>
+<p>Microsoft Azure Retail Prices API, 12 de diciembre de 2026. Se filtró por armRegionName, armSkuName, Virtual Machines y Consumption en USD, excluyendo Spot y Low Priority. Para discos se usó E10 LRS Disk. Se modelan seis discos Standard SSD de 128 GiB por comparabilidad. El asistente de 004 muestra esa capacidad. No se certifica que todos tuvieran ese nivel.</p>
+<p>La tarifa Windows del 004 aproxima el costo de cómputo. Hay que verificar derechos de Windows 11 y precios de la suscripción antes de contratar. Se excluyen IP públicas, transferencias, transacciones de disco, copias, imágenes de pago, impuestos y trabajo académico sin medición. No se restan créditos estudiantiles. El cálculo anual conserva cuatro decimales en las tarifas.</p></details><details><summary>Modelo B. Cotización empresarial indicativa</summary><p>Una central Linux en East US con agentes en 20 equipos existentes. Importes antes de impuestos, sin compra de estaciones ni licencias de sus sistemas actuales. Conversión de referencia de S/ 3.476 por USD, venta interbancaria BCRP del 10/12/2026, redondeada a tres decimales.</p>
+<div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Base de cálculo</th>
+<th>USD / PEN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagnóstico y diseño</td>
+<td>6 h × USD 25</td>
+<td>150.00 / 521.40</td>
+</tr>
+<tr>
+<td>Instalación central y red</td>
+<td>8 h × USD 25</td>
+<td>200.00 / 695.20</td>
+</tr>
+<tr>
+<td>Agentes y pruebas</td>
+<td>12 h × USD 25</td>
+<td>300.00 / 1,042.80</td>
+</tr>
+<tr>
+<td>Capacitación y documentación</td>
+<td>3 h + 3 h a USD 25</td>
+<td>150.00 / 521.40</td>
+</tr>
+<tr>
+<td>Inversión inicial</td>
+<td>32 horas</td>
+<td>800.00 / 2,780.80</td>
+</tr>
+<tr>
+<td>VM central por mes</td>
+<td>730 h × 0.192</td>
+<td>140.16 / 487.20</td>
+</tr>
+<tr>
+<td>Disco E10 LRS</td>
+<td>128 GiB en East US</td>
+<td>9.60 / 33.37</td>
+</tr>
+<tr>
+<td>Copias y restauración</td>
+<td>Reserva mensual</td>
+<td>10.00 / 34.76</td>
+</tr>
+<tr>
+<td>Tráfico y conexión privada</td>
+<td>Reserva sobre enlace existente</td>
+<td>10.00 / 34.76</td>
+</tr>
+<tr>
+<td>Mantenimiento y soporte</td>
+<td>4 h × USD 20</td>
+<td>80.00 / 278.08</td>
+</tr>
+<tr>
+<td>Administración por equipo</td>
+<td>20 × USD 1</td>
+<td>20.00 / 69.52</td>
+</tr>
+<tr>
+<td>Software autogestionado</td>
+<td>Sin suscripción comercial</td>
+<td>0.00 / 0.00</td>
+</tr>
+<tr>
+<td>Operación mensual</td>
+<td>Una central y 20 equipos</td>
+<td>269.76 / 937.69</td>
+</tr>
+<tr>
+<td>Operación anual</td>
+<td>12 meses</td>
+<td>3,237.12 / 11,252.23</td>
+</tr>
+<tr>
+<td>Primer año con instalación</td>
+<td>Inversión + operación</td>
+<td>4,037.12 / 14,033.03</td>
+</tr>
+</tbody>
+</table></div>
+<p>El precio de ingeniería es un supuesto de oferta. Las cuatro horas mensuales se reparten en dos de revisión de alertas, una de actualizaciones y una de soporte y revisión de copias. El cargo por equipo remunera el seguimiento de cobertura. El cliente sigue atendiendo los avisos diarios. El enlace privado ya existe. Las reservas de USD 10 por tráfico y USD 10 por copias deben contrastarse con volumen y retención.</p>
+<p><strong>Extraordinarios.</strong> Una recuperación asistida de 8 h a USD 25 supondría USD 200 (S/ 695.20). Se excluye del TCO ordinario porque no se conoce la frecuencia. Si se produce una vez en tres años, el neto base de ese periodo se vuelve negativo.</p></details><details><summary>De las horas liberadas al retorno económico</summary><h3>Comparación mensual del caso base</h3>
+<div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Actividad</th>
+<th>Sin central</th>
+<th>Con la propuesta</th>
+<th>Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisión de registros</td>
+<td>24 h</td>
+<td>10 h</td>
+<td>14 h</td>
+</tr>
+<tr>
+<td>Preparación de reportes</td>
+<td>8 h</td>
+<td>4 h</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>Investigación rutinaria</td>
+<td>8 h</td>
+<td>4 h</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>Tiempo interno</td>
+<td>40 h</td>
+<td>18 h</td>
+<td>22 h</td>
+</tr>
+<tr>
+<td>Valor a USD 12/h</td>
+<td>480.00</td>
+<td>216.00</td>
+<td>264.00</td>
+</tr>
+<tr>
+<td>Pérdida esperada mensual</td>
+<td>90.00</td>
+<td>60.00</td>
+<td>30.00</td>
+</tr>
+<tr>
+<td>Servicio e infraestructura</td>
+<td>0.00</td>
+<td>269.76</td>
+<td>−269.76</td>
+</tr>
+<tr>
+<td>Costo económico total</td>
+<td>570.00</td>
+<td>545.76</td>
+<td>24.24</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Tiempo.</strong> El supuesto inicial equivale a dos horas diarias en 20 jornadas. Se proyectan 22 horas liberadas al mes, valoradas a USD 12 de costo cargado. Representan capacidad reasignable. Solo liberan efectivo si sustituyen gasto real, por ejemplo horas extraordinarias.</li>
+<li><strong>Interrupción.</strong> Modelo de cero o un incidente relevante por año, con probabilidad hipotética de 50 %. Se perderían USD 360 de contribución por hora (seis reservas irrecuperables de USD 60 de margen). Una parada de seis horas cuesta USD 2,160. Se ensaya una duración de cuatro horas si el técnico responde antes. Valor esperado evitado = 0.5 × 2 × 360 = USD 360 al año. No se incluyen sueldos ni se reduce la frecuencia.</li>
+<li><strong>Beneficio.</strong> USD 264 × 12 + USD 360 = USD 3,528 al año. Otros beneficios monetizados se fijan en cero. La trazabilidad de auditoría y la priorización de parches se dejan sin precio. No hubo ahorro empresarial medido.</li>
+<li><strong>Saldo.</strong> USD 294 − 269.76 = USD 24.24 mensuales antes de la instalación. El primer año arroja USD −509.12. Sin reducción de paradas, faltan USD 5.76 al mes incluso antes de recuperar la inversión.</li>
+</ol></details><details><summary>Escenarios y flujo económico acumulado</summary><div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Inicio USD</th>
+<th>Soporte USD/mes</th>
+<th>Horas liberadas/mes</th>
+<th>Horas de parada evitadas por incidente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conservador</td>
+<td>1,000</td>
+<td>120</td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>800</td>
+<td>80</td>
+<td>22</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>700</td>
+<td>60</td>
+<td>28</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>La complejidad de integración modifica la instalación (40, 32 o 28 h a USD 25) y el soporte (6, 4 o 3 h a USD 20). Más ruido implica más revisión. El extremo favorable presupone procesos estables y personal disponible. Son pruebas de sensibilidad, sin probabilidades asignadas a los escenarios.</p>
+<div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Mes</th>
+<th>TCO USD</th>
+<th>Beneficio USD</th>
+<th>Neto USD</th>
+<th>ROI</th>
+<th>Equilibrio (mes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conservador</td>
+<td>1</td>
+<td>1,309.76</td>
+<td>144.00</td>
+<td>-1,165.76</td>
+<td>-89.0 %</td>
+<td>Sin retorno</td>
+</tr>
+<tr>
+<td>Conservador</td>
+<td>6</td>
+<td>2,858.56</td>
+<td>864.00</td>
+<td>-1,994.56</td>
+<td>-69.8 %</td>
+<td>Sin retorno</td>
+</tr>
+<tr>
+<td>Conservador</td>
+<td>12</td>
+<td>4,717.12</td>
+<td>1,728.00</td>
+<td>-2,989.12</td>
+<td>-63.4 %</td>
+<td>Sin retorno</td>
+</tr>
+<tr>
+<td>Conservador</td>
+<td>24</td>
+<td>8,434.24</td>
+<td>3,456.00</td>
+<td>-4,978.24</td>
+<td>-59.0 %</td>
+<td>Sin retorno</td>
+</tr>
+<tr>
+<td>Conservador</td>
+<td>36</td>
+<td>12,151.36</td>
+<td>5,184.00</td>
+<td>-6,967.36</td>
+<td>-57.3 %</td>
+<td>Sin retorno</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>1</td>
+<td>1,069.76</td>
+<td>294.00</td>
+<td>-775.76</td>
+<td>-72.5 %</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>6</td>
+<td>2,418.56</td>
+<td>1,764.00</td>
+<td>-654.56</td>
+<td>-27.1 %</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>12</td>
+<td>4,037.12</td>
+<td>3,528.00</td>
+<td>-509.12</td>
+<td>-12.6 %</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>24</td>
+<td>7,274.24</td>
+<td>7,056.00</td>
+<td>-218.24</td>
+<td>-3.0 %</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>36</td>
+<td>10,511.36</td>
+<td>10,584.00</td>
+<td>72.64</td>
+<td>0.7 %</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>1</td>
+<td>949.76</td>
+<td>381.00</td>
+<td>-568.76</td>
+<td>-59.9 %</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>6</td>
+<td>2,198.56</td>
+<td>2,286.00</td>
+<td>87.44</td>
+<td>4.0 %</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>12</td>
+<td>3,697.12</td>
+<td>4,572.00</td>
+<td>874.88</td>
+<td>23.7 %</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>24</td>
+<td>6,694.24</td>
+<td>9,144.00</td>
+<td>2,449.76</td>
+<td>36.6 %</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>36</td>
+<td>9,691.36</td>
+<td>13,716.00</td>
+<td>4,024.64</td>
+<td>41.5 %</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>TCO = instalación + meses × operación. Neto = beneficio acumulado − TCO. ROI = 100 × neto / TCO. El equilibrio se redondea al primer mes completo con saldo no negativo. Si el margen mensual es nulo o negativo y hay inversión, no se recupera. Se usan dólares constantes, sin financiación, descuento ni inflación.</p></details><details><summary>Viabilidad, proveedor e indicadores de control</summary><h3>¿Cuándo contratar?</h3>
+<p>En 36 meses se requieren USD 269.76 + 800/36 = USD 291.98 de beneficio mensual. Con USD 30 de riesgo evitado, el mínimo es 21.83 horas liberadas al mes a USD 12. Sin ese beneficio incierto se necesitan 24.34 horas. El margen de seguridad base a tres años es solo USD 72.64. No se recomienda una compra irrevocable con ese margen.</p>
+<h3>Perspectiva independiente del proveedor</h3>
+<p>El cliente paga Azure y reservas directamente. Para el proveedor se suponen USD 15 de costo directo por hora inicial y 32 h de trabajo. Cobrar USD 800 deja USD 320 de margen bruto (40 %). El soporte y la gestión de agentes facturan USD 100 mensuales. Cuatro horas a USD 14 más USD 14 de herramientas y seguimiento cuestan USD 70. El margen bruto mensual sería USD 30 (30 %). Si se asignan USD 15 mensuales de estructura, el resultado anual con instalación sería USD 500 antes de impuestos. No hay contrato real.</p>
+<h3>Plan de medición antes y después</h3>
+<div class="fscroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Evidencia del laboratorio</th>
+<th>Método para el piloto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cobertura</td>
+<td>PR-01, 5/5 activos</td>
+<td>Activos sobre inventario diario. Objetivo 20/20</td>
+</tr>
+<tr>
+<td>Eventos</td>
+<td>PR-02 a 04, reglas 5710, 60122 y 550</td>
+<td>Contar alertas por equipo y separar duplicados</td>
+</tr>
+<tr>
+<td>Tiempo medio de detección</td>
+<td>PR-02, pendiente</td>
+<td>Promediar alerta menos origen en UTC</td>
+</tr>
+<tr>
+<td>Tiempo medio de respuesta</td>
+<td>PR-03 y 04, pendiente</td>
+<td>Primera acción menos alerta, según ticket</td>
+</tr>
+<tr>
+<td>Revisión y reportes</td>
+<td>PR-01 a 05, sin tiempos</td>
+<td>Registrar horas por tarea y minutos por informe</td>
+</tr>
+<tr>
+<td>Cumplimiento</td>
+<td>PR-05, 114/237 aplicables</td>
+<td>Comparar la misma política y versión</td>
+</tr>
+<tr>
+<td>Hallazgos por evaluar</td>
+<td>PR-05, 2,267 pendientes</td>
+<td>Revisar antigüedad y paquetes únicos</td>
+</tr>
+<tr>
+<td>Disponibilidad</td>
+<td>PR-01, solo una lectura</td>
+<td>Minutos operativos sobre minutos previstos</td>
+</tr>
+<tr>
+<td>Costo mensual</td>
+<td>Sin factura</td>
+<td>Sumar factura y soporte sin duplicar horas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Comparar 30 días previos y 30 de piloto con carga similar. El responsable TI documentará falsos positivos, consumo y restauración. Un mes no basta para estimar incidentes infrecuentes.</p></details><details><summary>Defensa académica 1 de 2</summary><p><strong>1. ¿Para qué sirve dentro de una empresa?</strong><br />
+Permite ver qué equipo rechazó un acceso o qué archivo cambió, y asignar su revisión a un responsable.</p>
+<p><strong>2. ¿Qué pasa sin monitorización centralizada?</strong><br />
+La investigación depende de acceder a cada máquina y reconstruir horarios. Podrían faltar registros cuando el equipo quede inaccesible.</p>
+<p><strong>3. ¿Qué hicieron ustedes además de instalar Wazuh?</strong><br />
+Relacionamos cinco identidades con sus redes privadas, ajustamos la vigilancia de archivos y verificamos la recepción de eventos.</p>
+<p><strong>4. ¿Cuál es el aporte técnico?</strong><br />
+Un procedimiento comprobable para contrastar el servicio local, el estado central y la alerta. La plataforma y sus reglas pertenecen a Wazuh.</p>
+<p><strong>5. ¿Por qué elegirlo frente a un producto comercial?</strong><br />
+Puede convenir si ya se administra Linux y se quiere controlar la retención. Con escaso personal conviene comparar una oferta gestionada.</p>
+<p><strong>6. ¿Cuánto cuesta implementarlo?</strong><br />
+El ejemplo reserva USD 800 por 32 horas de trabajo para una central y 20 agentes existentes.</p>
+<p><strong>7. ¿Cuánto cuesta mantenerlo?</strong><br />
+USD 269.76 al mes, incluidos USD 100 de servicio. El monto depende de tráfico, copias, soporte y retención.</p>
+<p><strong>8. ¿Qué obtiene económicamente?</strong><br />
+El supuesto base libera USD 264 mensuales de capacidad laboral y agrega USD 30 de pérdidas esperadas evitadas. No hay ventas atribuibles a Wazuh.</p></details><details><summary>Defensa académica 2 de 2</summary><p><strong>9. ¿Cuándo se recupera la inversión?</strong><br />
+El escenario base alcanza el equilibrio en el mes 34. Sin reducción de interrupciones no recupera la inversión bajo los demás supuestos base.</p>
+<p><strong>10. ¿Qué evidencia respalda los resultados?</strong><br />
+La bitácora y las capturas respaldan las detecciones. Las tarifas provienen de Azure. Los ahorros son hipótesis que debe probar el piloto.</p>
+<p><strong>11. ¿Puede permitírselo una empresa pequeña?</strong><br />
+Depende de su presupuesto y de cuánto trabajo manual sustituye. Con pocas horas de revisión puede convenir limitar el alcance o contratar un servicio compartido.</p>
+<p><strong>12. ¿Cuántos equipos puede vigilar?</strong><br />
+Se verificaron cinco. Veinte es una propuesta de dimensionamiento. El límite depende del volumen, la retención y la capacidad de procesamiento.</p>
+<p><strong>13. ¿Qué limitaciones existen?</strong><br />
+No se midió el tiempo completo de respuesta, no se demostró contención automática y falta validar y corregir los hallazgos.</p>
+<p><strong>14. ¿Qué ocurre si falla la central?</strong><br />
+Se interrumpen el análisis y la consulta centralizados. Puede haber pérdida por límites de cola. Se proponen copias verificadas, pruebas de restauración y redundancia si el negocio lo exige.</p>
+<p><strong>15. ¿Por qué tres regiones de Azure?</strong><br />
+La distribución permitió comprobar rutas entre regiones y equipos heterogéneos. Una pyme puede concentrar la central cerca de sus sistemas y evitar tráfico innecesario.</p>
+<p><strong>16. ¿Cómo protegerían la información?</strong><br />
+Minimizar campos personales, restringir roles, verificar TLS, cifrar copias, definir plazos de retención y revisar accesos y transferencias con el responsable de privacidad.</p></details><details><summary>Fuentes y trazabilidad</summary><p>Consulta del 12 de diciembre de 2026. Las fuentes de precios son dinámicas. La simulación mantiene las tarifas de esta edición.</p>
+<ol>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices">Microsoft, precios minoristas de Azure y filtros OData</a></p>
+</li>
+<li>
+<p><a href="https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27eastus%27%20and%20armSkuName%20eq%20%27Standard_D4s_v4%27">Azure, ejemplo D4s v4 en East US, elegir Linux sin Spot</a></p>
+</li>
+<li>
+<p><a href="https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04638PD/json/2026-12-10/2026-12-10">BCRP, PD04638PD, venta interbancaria del 10 de diciembre</a></p>
+</li>
+<li>
+<p><a href="https://documentation.wazuh.com/current/getting-started/architecture.html">Wazuh, arquitectura de la plataforma</a></p>
+</li>
+<li>
+<p><a href="https://documentation.wazuh.com/current/quickstart.html">Wazuh, guía rápida y dimensionamiento</a></p>
+</li>
+<li>
+<p><a href="https://documentation.wazuh.com/current/cloud-service/getting-started/starting-faq.html">Wazuh Cloud, configuración y precios del servicio</a></p>
+</li>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/azure/sentinel/billing">Microsoft Sentinel, costos y niveles de compromiso</a></p>
+</li>
+<li>
+<p><a href="https://www.splunk.com/en_us/products/pricing/cyber-security.html">Splunk Enterprise Security, opciones de precio</a></p>
+</li>
+<li>
+<p><a href="https://www.elastic.co/pricing/serverless-security">Elastic Security Serverless, ingesta y retención</a></p>
+</li>
+<li>
+<p><a href="https://www.elastic.co/docs/reference/integrations/fim">Elastic, integración de integridad de archivos</a></p>
+</li>
+<li>
+<p><a href="https://docs.securityonion.net/en/3/main/license/">Security Onion, licencias</a></p>
+</li>
+<li>
+<p><a href="https://docs.securityonion.net/en/3/main/hardware/">Security Onion, recursos de instalación</a></p>
+</li>
+<li>
+<p><a href="https://oscarsalas11.github.io/wazuh-siem-xdr-5-nodos-upt/laboratorio/#s13">UPT, laboratorio y matriz de resultados</a></p>
+</li>
+</ol>
+<h3>Reproducción de la estimación</h3>
+<p>En la API usar las regiones eastus, centralus y mexicocentral y los tamaños Standard_ seguidos de la referencia de la tabla del modelo A. Verificar producto Windows o Linux, unidad horaria y USD. Para el SSD seleccionar meterName igual a E10 LRS Disk en cada región. Reemplazar las reservas y tiempos de trabajo por valores de factura y partes de horas. El tipo de cambio es una referencia histórica, no una cotización bancaria de compra.</p></details></section><section id="proyecto" class="shell section"><div class="section-label">01 / CONTEXTO</div><div class="split"><div><h2>Seguridad centralizada para equipos heterogéneos.</h2><p>Los registros de Windows y Linux pueden permanecer aislados. Cinco agentes enviaron eventos a un único servidor Wazuh para facilitar la observación, el análisis y la respuesta controlada ante incidentes.</p></div><div class="card"><h3>Alcance académico</h3><p>Diseño de una arquitectura 5+1, definición de controles FIM y SCA, protocolo de pruebas SSH/RDP, monitoreo de integridad, vulnerabilidades y futura evaluación TAM.</p></div></div></section>
+<section id="arquitectura" class="section surface"><div class="shell"><div class="section-label">02 / DISEÑO</div><h2>Arquitectura documentada 5 + 1</h2><p class="lead">Los nodos enviaron eventos por red privada al servidor con Manager, Indexer y Dashboard.</p><div class="architecture"><div class="arch-central"><div class="icon-round">W</div><strong>Servidor central Wazuh</strong><small>Ubuntu Server 24.04 LTS</small><div class="chips"><span>Manager</span><span>Indexer</span><span>Dashboard</span></div></div><div class="connector">↓ Flujo de telemetría por red privada ↑</div><div class="endpoint-grid"><div><strong>01</strong><span>Windows Server 2022</span></div><div><strong>02</strong><span>Ubuntu 24.04</span></div><div><strong>03</strong><span>AlmaLinux 9.9</span></div><div><strong>04</strong><span>Windows 11 Pro</span></div><div><strong>05</strong><span>Debian 12</span></div></div></div><p class="footnote">Diagrama de arquitectura conceptual, no captura de máquinas desplegadas.</p></div></section>
+<section class="shell section lablinks" id="infraestructura"><div class="section-label">AZURE / TRES REGIONES</div><h2>Una central y tres redes privadas</h2><p>East US aloja la central y 001. Central US reúne 002, 003 y 004. Mexico Central aloja 005. Las comprobaciones TCP verificaron el alcance privado del Manager en 1514 y 1515.</p><a href="laboratorio/index.html#s8">Revisar la conectividad →</a></section>
+<section class="section surface" id="laboratorio"><div class="shell lablinks"><div class="section-label">GUÍA DE SISTEMAS OPERATIVOS II</div><h2>Laboratorio paso a paso</h2><p>Desde las máquinas virtuales hasta la interpretación de alertas. Cada práctica enlaza el resultado con la captura correspondiente.</p><a href="laboratorio/index.html">Abrir laboratorio →</a> · <a href="https://github.com/oscarsalas11/wazuh-siem-xdr-5-nodos-upt/blob/main/docs/laboratorios/LAB_WAZUH_5_NODOS.md">Versión editable</a></div></section>
+<section id="pruebas" class="shell section"><div class="section-label">VALIDACIÓN / 12 DIC 2026</div><h2>Cinco pruebas ejecutadas</h2><div class="test-grid"><div><a href="laboratorio/index.html#pr1"><b>PR-01</b><strong>Registro de agentes</strong></a><p>5 activos · 0 desconectados</p></div><div><a href="laboratorio/index.html#pr2"><b>PR-02</b><strong>Detección SSH</strong></a><p>5710 · nivel 5. Latencia sin medir.</p></div><div><a href="laboratorio/index.html#pr3"><b>PR-03</b><strong>Rechazo RDP</strong></a><p>4625 · regla 60122 · nivel 5</p></div><div><a href="laboratorio/index.html#pr4"><b>PR-04</b><strong>Integridad de archivos</strong></a><p>Cambio registrado · 550 · nivel 7</p></div><div><a href="laboratorio/index.html#pr5"><b>PR-05</b><strong>SCA e inventario de vulnerabilidades</strong></a><p>Ubuntu · 48 % CIS · 4824 registros</p></div></div></section>
+<section id="galeria" class="section surface"><div class="shell lablinks"><h2>Galería de evidencias</h2><p>Selecciona una captura para ampliarla. <a href="laboratorio/index.html#s20">Ver los 92 anexos</a></p><div class="proof"><a href="evidencias/infraestructura-azure/53-inventario-de-las-seis-maquinas-del-proyecto.png"><img loading="lazy" src="evidencias/infraestructura-azure/53-inventario-de-las-seis-maquinas-del-proyecto.png" alt="Inventario de las seis máquinas del proyecto">infraestructura-azure · Inventario de las seis máquinas del proyecto</a><a href="evidencias/configuracion-redes/44-emparejamiento-con-central-us.png"><img loading="lazy" src="evidencias/configuracion-redes/44-emparejamiento-con-central-us.png" alt="Emparejamiento con Central US">configuracion-redes · Emparejamiento con Central US</a><a href="evidencias/instalacion-wazuh-central/11-servicios-identificados-y-escucha-tcp.png"><img loading="lazy" src="evidencias/instalacion-wazuh-central/11-servicios-identificados-y-escucha-tcp.png" alt="Servicios identificados y escucha TCP">instalacion-wazuh-central · Servicios identificados y escucha TCP</a><a href="evidencias/pruebas/PR-01/79-identidades-y-versiones-del-grupo.png"><img loading="lazy" src="evidencias/pruebas/PR-01/79-identidades-y-versiones-del-grupo.png" alt="Identidades y versiones del grupo">PR-01 · Identidades y versiones del grupo</a><a href="evidencias/pruebas/PR-02/81-clasificacion-ssh-en-threat-hunting.png"><img loading="lazy" src="evidencias/pruebas/PR-02/81-clasificacion-ssh-en-threat-hunting.png" alt="Clasificación SSH en Threat Hunting">PR-02 · Clasificación SSH en Threat Hunting</a><a href="evidencias/pruebas/PR-03/83-eventos-de-red-en-windows.png"><img loading="lazy" src="evidencias/pruebas/PR-03/83-eventos-de-red-en-windows.png" alt="Eventos de red en Windows">PR-03 · Eventos de red en Windows</a><a href="evidencias/pruebas/PR-04/87-cambio-de-integridad-en-tiempo-real.png"><img loading="lazy" src="evidencias/pruebas/PR-04/87-cambio-de-integridad-en-tiempo-real.png" alt="Cambio de integridad en tiempo real">PR-04 · Cambio de integridad en tiempo real</a><a href="evidencias/pruebas/PR-05/88-evaluacion-cis-de-ubuntu.png"><img loading="lazy" src="evidencias/pruebas/PR-05/88-evaluacion-cis-de-ubuntu.png" alt="Evaluación CIS de Ubuntu">PR-05 · Evaluación CIS de Ubuntu</a><a href="evidencias/pruebas/PR-05/92-puntuacion-del-registro-seleccionado.png"><img loading="lazy" src="evidencias/pruebas/PR-05/92-puntuacion-del-registro-seleccionado.png" alt="Puntuación del registro seleccionado">PR-05 · Puntuación del registro seleccionado</a></div></div></section><section class="shell section" id="exposicion" style="scroll-margin-top:140px"><p class="eyebrow" style="color:#075684">Sistemas Operativos II / UPT</p><h2>Exposición final de Wazuh SIEM/XDR</h2><p>Seis integrantes en 20 minutos. Gustavo explica el despliegue en Azure y Oscar presenta las cinco pruebas entre los minutos 7 y 15.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin:24px 0"><a style="padding:14px 18px;background:#103758;color:white;border-radius:8px;text-decoration:none;font-weight:700" download href="presentacion/Exposicion_Final_Wazuh_20_Minutos.pptx">PowerPoint editable</a><a style="padding:14px 18px;background:#103758;color:white;border-radius:8px;text-decoration:none;font-weight:700" download href="presentacion/Exposicion_Final_Wazuh_20_Minutos.pdf">Diapositivas en PDF</a><a style="padding:14px 18px;background:#103758;color:white;border-radius:8px;text-decoration:none;font-weight:700" download href="presentacion/Guion_Exposicion_6_Integrantes.docx">Guion editable en Word</a><a style="padding:14px 18px;background:#103758;color:white;border-radius:8px;text-decoration:none;font-weight:700" download href="presentacion/Guion_Exposicion_6_Integrantes.pdf">Guion en PDF</a></div><h3>Material para ensayar</h3><ul style="line-height:2;color:#075684"><li><a download href="presentacion/Guia_Arquitectura_Gustavo.md">Guía de Gustavo</a> (Markdown)</li><li><a download href="presentacion/Guia_Demostracion_Oscar.md">Demostraciones de Oscar</a> (Markdown)</li><li><a download href="presentacion/Cronograma_Exposicion.md">Cronograma de 20 y 15 minutos</a> (Markdown)</li><li><a download href="presentacion/Preguntas_Docente.md">39 preguntas y respuestas</a> (Markdown)</li><li><a download href="presentacion/Plan_Contingencia.md">Plan de contingencia</a> (Markdown)</li></ul><p>Las capturas corresponden a las pruebas originales. Si una demostración no responde, indica que estás mostrando evidencia histórica.</p></section>
+<section id="documentos" class="shell section"><div class="section-label">03 / BIBLIOTECA</div><h2>Documentación del proyecto</h2><p>Los PDF conservan la planificación y los avances previos. Consulta el laboratorio para los resultados del 12 de diciembre.</p><p class="lead">Archivos existentes y borradores de planificación. Los documentos técnicos distinguen resultados esperados de resultados medidos.</p><label class="search-label" for="filter">Buscar documento</label><input id="filter" type="search" placeholder="Buscar: IMRD, manual, pruebas, presentación…" autocomplete="off"><div class="highlight-docs"><a href="docs/pdf/00_Caratula_Institucional_UPT.pdf" target="_blank" rel="noopener">Carátula institucional (PDF)</a><a href="docs/pdf/10_Expediente_Documental_Consolidado.pdf" target="_blank" rel="noopener">Expediente documental consolidado (PDF)</a></div><div class="docs-grid"><article class="doc-card" data-search="proyecto técnico arquitectura 5+1, objetivo, riesgos, metodología y cronograma."><span class="tag">Diseño</span><h3>Proyecto técnico</h3><p>Arquitectura 5+1, objetivo, riesgos, metodología y cronograma.</p><a href="docs/pdf/01_Proyecto_Wazuh_SIEM_XDR.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="artículo científico imrd introducción, metodología, resultados esperados y discusión."><span class="tag">Borrador</span><h3>Artículo científico IMRD</h3><p>Introducción, metodología, resultados esperados y discusión.</p><a href="docs/pdf/02_Articulo_Cientifico_IMRD.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="manual de despliegue ruta para configurar azure, wazuh, los agentes y la red."><span class="tag">Planificado</span><h3>Manual de despliegue</h3><p>Ruta para configurar Azure, Wazuh, los agentes y la red.</p><a href="docs/pdf/03_Manual_Despliegue_Azure_Wazuh.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="manual de usuario consulta de agentes, alertas, fim, sca y protocolos de actuación."><span class="tag">Planificado</span><h3>Manual de usuario</h3><p>Consulta de agentes, alertas, FIM, SCA y protocolos de actuación.</p><a href="docs/pdf/04_Manual_Usuario_Dashboard_Wazuh.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="matriz de pruebas cinco protocolos con criterios, evidencias y seguimiento."><span class="tag">Protocolo original</span><h3>Matriz de pruebas</h3><p>Cinco protocolos con criterios, evidencias y seguimiento.</p><a href="docs/pdf/05_Matriz_Pruebas_y_Evidencias.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="factibilidad y flujo de caja modelo de ingresos y egresos, costos cloud y análisis posterior."><span class="tag">Borrador</span><h3>Factibilidad y flujo de caja</h3><p>Modelo de ingresos y egresos, costos cloud y análisis posterior.</p><a href="docs/pdf/06_Factibilidad_Flujo_Caja.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="presentación (18 diapositivas) exposición de arquitectura, seguridad, tam y validación."><span class="tag">Disponible</span><h3>Presentación (18 diapositivas)</h3><p>Exposición de arquitectura, seguridad, TAM y validación.</p><a href="docs/pdf/07_Presentacion_Wazuh_18_Diapositivas.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="guion de exposición distribución de turnos y explicaciones del equipo."><span class="tag">Disponible</span><h3>Guion de exposición</h3><p>Distribución de turnos y explicaciones del equipo.</p><a href="docs/pdf/08_Guion_Exposicion_Wazuh.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article>
+<article class="doc-card" data-search="informe de avance registro documental previo de lo planificado."><span class="tag">Disponible</span><h3>Informe de avance</h3><p>Registro documental previo de lo planificado.</p><a href="docs/pdf/09_Informe_Avance_Anterior.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a></article></div><p id="noresults" hidden>Sin resultados para la búsqueda.</p></section>
+<section class="shell section lablinks" id="avance"><h2>Resultados y hallazgos</h2><p>El Dashboard confirmó cinco agentes activos. Ubuntu presentó 123 controles fallidos y 30 registros críticos. El inventario puede repetir identificadores y requiere validación. En Windows Server el control 27003 pasó a aprobado.</p><p>Quedan por verificar la latencia SSH, la cobertura del inventario y la corrección de hallazgos. La evaluación TAM, las encuestas y la actualización final de los documentos siguen pendientes.</p><a href="laboratorio/index.html#s16">Consultar los resultados por nodo</a> · <a href="evidencias/bitacora.csv">Bitácora CSV</a></section><section id="equipo" class="section surface"><div class="shell"><div class="section-label">06 / AUTORES</div><h2>Equipo académico</h2><p class="lead">Universidad Privada de Tacna · Escuela Profesional de Ingeniería de Sistemas<br>Docente: Dr. Renzo Taco Coayla</p><div class="members"><span>Edinson Oscar Luna Peña</span><span>Diego Fabrizio Andia Navarro</span><span>María José Coaguila Cáceres</span><span>Victoria Lavarello Vidaurre</span><span>Oscar Salas Cordero</span><span>Gustavo Vargas Calizaya</span></div></div></section>
+</main><footer><div class="shell footer-inner"><span>Wazuh SIEM/XDR · Universidad Privada de Tacna · 2026</span><span>Proyecto académico · Corte del 12 de diciembre de 2026</span></div></footer>
+<script src="assets/site.js" defer></script></body></html>

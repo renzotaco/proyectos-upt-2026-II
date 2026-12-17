@@ -1,0 +1,1 @@
+Requerimientos: cuentas, direcciones, programación, pagos y constancia, seguimiento, historial, despacho n8n, tolerancia a fallos, montos y sanitización: PASS

@@ -1,0 +1,1 @@
+Backend modular: importación sin efectos, configuración, HTTP, autenticación, caja, reportes, estáticos, admisión de pedidos y datos ilegibles: PASS

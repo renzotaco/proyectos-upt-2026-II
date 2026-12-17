@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · WireGuard, OpenVPN e IPsec</title>
+<style>
+:root{--fondo:#eef2f8;--tarj:#fff;--tinta:#131c31;--suave:#5d6a85;--linea:#e2e7f1;--wireguard:#b3261e;--openvpn:#c25e00;--ipsec:#1d5fb8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,'Segoe UI',sans-serif;background:var(--fondo);color:var(--tinta)}
+a{color:#1d5fb8}
+header{background:radial-gradient(circle at 85% -20%,#3d8fc4 0,transparent 55%),linear-gradient(120deg,#0b1a36,#17385f);color:#fff;padding:1.8rem 1rem 3.2rem}
+.cont,header>div{max-width:1120px;margin:0 auto}header a{color:#bcdcff;font-size:13px;text-decoration:none;margin-right:1rem}
+header h1{margin:.5rem 0 .1rem;font-size:2rem;letter-spacing:-.01em}header p{margin:0;opacity:.85}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}.chips span{background:#ffffff1f;border:1px solid #ffffff2e;border-radius:99px;padding:.15rem .8rem;font-size:13px}
+.cont{padding:0 1rem 4rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:-1.7rem 0 1.4rem;background:var(--tarj);padding:.45rem;border-radius:14px;box-shadow:0 8px 28px #0b1a3626;position:sticky;top:.5rem;z-index:2}
+nav button{font:inherit;font-weight:600;border:0;background:transparent;padding:.65rem;border-radius:10px;cursor:pointer;color:var(--suave)}
+nav button:hover{background:#eef2f9}nav button.on{background:var(--c,#17385f);color:#fff}
+h2{font-size:1.25rem;margin:2rem 0 .3rem}h3{font-size:1rem;margin:0}
+.sub{color:var(--suave);font-size:13.5px;margin:0 0 .9rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:1rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:.9rem}
+@media(max-width:520px){.g2{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr);position:static}}
+.tarj{background:var(--tarj);border:1px solid var(--linea);border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 2px 12px #0b1a360d}
+.vpn{border-top:5px solid var(--c)}.vpn h3{color:var(--c);font-size:1.15rem}
+.grande{font-size:2rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.grande small{font-size:.95rem;font-weight:500;color:var(--suave);margin-left:.25rem}
+.etq{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);margin-top:.7rem}
+.kpi{border-left:5px solid var(--c)}.kpi p{margin:.3rem 0 0;font-size:13px;color:var(--suave)}
+.gana{font-size:13px;color:var(--suave);margin:.3rem 0 .7rem}.gana b{color:#157347}
+.fila{display:grid;grid-template-columns:82px 1fr 72px;align-items:center;gap:.6rem;margin:.35rem 0;font-size:13px}
+.riel{background:#edf0f7;border-radius:99px;height:12px;overflow:hidden}.bar{display:block;height:100%;border-radius:99px}
+.fila .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}
+td,th{padding:.55rem .75rem;text-align:right;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--suave)}td:first-child,th:first-child{text-align:left}
+td.mejor{background:#e3f5e8;font-weight:700}
+svg{width:100%;height:auto;display:block}svg text{font:11px system-ui,sans-serif;fill:var(--suave)}
+.ley{display:flex;gap:1rem;flex-wrap:wrap;font-size:13px;margin:.4rem 0}.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.ev{font-size:13px;margin:.7rem 0 0}ul.archivos{columns:2 280px;padding-left:1.1rem;margin:.4rem 0}
+</style>
+</head>
+<body>
+<header><div><a href="../index.html">← Inicio</a><a href="../evidencias/">Evidencias</a>
+<h1>WireGuard · OpenVPN · IPsec</h1>
+<p>¿Cómo se comporta cada VPN cuando 30 clientes la usan al mismo tiempo?</p>
+<div class="chips"><span>30 contenedores Docker como clientes</span><span>15 s por prueba (+5 s descartados)</span><span>10 rondas por VPN</span><span>Medido el 10/12/2026</span></div></div></header>
+<div class="cont">
+<nav id="nav"></nav>
+<main id="main"><p class="sub">Cargando los datos…</p></main>
+</div>
+<script>
+const VPN = {wireguard:'WireGuard', openvpn:'OpenVPN', ipsec:'IPsec'};
+const COLOR = {wireguard:'#b3261e', openvpn:'#c25e00', ipsec:'#1d5fb8'};
+const ARCH = ['1.1_throughput','1.2_latencia','1.3_jitter','1.4_perdida','2.1_cpu_servidor','2.2_ram_servidor','apoyo_retransmisiones_tcp','apoyo_errores_red'];
+const util = r => r.ronda !== '0' && r.ronda !== 'NA';
+const nums = (rs, c) => rs.map(r => r[c]).filter(v => v !== 'NA' && v !== '').map(Number);
+const agrupa = (rs, clave) => rs.reduce((m, r) => ((m[clave(r)] ||= []).push(r), m), {});
+const cuantil = (a, p) => { const s=[...a].sort((x,y)=>x-y), i=(s.length-1)*p, l=Math.floor(i); return s[l] + (s[Math.ceil(i)]-s[l])*(i-l); };
+const mediana = a => a.length ? cuantil(a,.5) : null;
+const suma = a => a.reduce((x,y)=>x+y,0);
+const f = x => x === null || x === undefined ? 'sin dato' : x >= 1000 ? Math.round(x).toLocaleString('es-PE') : x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
+
+const medidos = rs => rs.filter(r => util(r) && r.omitido === 'NO');
+function porSegundo(rs){      // throughput total: suma de los 30 clientes en el mismo segundo de la misma ronda
+  const g = agrupa(medidos(rs), r => r.ronda+'|'+r.concurrencia+'|'+r.segundo_medido);
+  return Object.keys(g).sort((a,b)=>{const [r1,,s1]=a.split('|'),[r2,,s2]=b.split('|'); return r1-r2 || s1-s2;})
+    .map(k => ({ronda:+k.split('|')[0], v:suma(g[k].map(r => r.bits_por_segundo/1e6))}));
+}
+function bajoCarga(rs){       // segundos con carga TCP: sin la espera (4 s), ni el calentamiento (5 s), ni el cierre
+  return Object.values(agrupa(rs.filter(r => util(r) && r.momento === 'tcp'), r => r.ronda)).flatMap(g => g.slice(9,-2));
+}
+const ping = (rs, m) => rs.filter(r => util(r) && r.sentido === 'servidor_a_cliente' && r.momento === m);
+// [clave, nombre, unidad, archivo, más es mejor (null = sin ganador), muestras(filas), explicación]
+const VARS = [
+ ['thr','Velocidad total (throughput)','Mbps','1.1_throughput',true, rs => porSegundo(rs).map(x=>x.v), 'Lo que envían los 30 clientes juntos en un segundo. Cuanto más alto, mejor.'],
+ ['lat','Latencia con carga TCP','ms','1.2_latencia',false, rs => nums(ping(rs,'tcp'),'rtt_ms'), 'Tiempo de ida y vuelta mientras la VPN está saturada. Es lo que nota una videollamada.'],
+ ['latu','Latencia con carga UDP','ms','1.2_latencia',false, rs => nums(ping(rs,'udp'),'rtt_ms'), 'Tiempo de ida y vuelta con una carga ligera de 200 Mbps.'],
+ ['jit','Jitter','ms','1.3_jitter',false, rs => nums(rs.filter(util),'jitter_ms'), 'Cuánto varía el retardo de un paquete a otro. Menos es más estable.'],
+ ['per','Pérdida de paquetes','%','1.4_perdida',false, rs => nums(rs.filter(util),'perdida_pct'), 'Paquetes UDP que no llegaron, por cliente.'],
+ ['cpu','CPU del servidor','%','2.1_cpu_servidor',null, rs => nums(bajoCarga(rs),'cpu_total_pct'), 'Uso del procesador con carga TCP. No tiene ganador: depende de cuánto tráfico mueve cada VPN.'],
+ ['ram','RAM usada del servidor','MB','2.2_ram_servidor',false, rs => bajoCarga(rs).filter(r=>r.ram_total_kb!=='NA').map(r => (r.ram_total_kb - r.ram_disponible_kb)/1024), 'Memoria ocupada con carga TCP.'],
+];
+const datos = {}, cache = {};
+function csv(t){ const [h,...fs] = t.trim().split(/\r?\n/).map(l=>l.split(',')); return fs.map(v => Object.fromEntries(h.map((k,i)=>[k,v[i]]))); }
+async function cargar(){
+  for (const p in VPN){
+    datos[p] = {};
+    await Promise.all(ARCH.map(async a => { try { const r = await fetch(`../datos/${p}/variables/${a}.csv`); if (r.ok) datos[p][a] = csv(await r.text()); } catch {} }));
+  }
+}
+function res(p, v){
+  const k = p+v[0];
+  if (!(k in cache)){
+    const a = datos[p][v[3]] ? v[5](datos[p][v[3]]) : [];
+    cache[k] = a.length ? {a, n:a.length, min:cuantil(a,0), med:cuantil(a,.5), p95:cuantil(a,.95), max:cuantil(a,1)} : null;
+  }
+  return cache[k];
+}
+const V = k => VARS.find(v => v[0] === k);
+function retransPorRonda(p){
+  const rs = datos[p]['apoyo_retransmisiones_tcp']; if (!rs) return [];
+  const g = agrupa(medidos(rs).filter(r=>r.retransmisiones!=='NA'), r=>r.ronda);
+  return Object.keys(g).sort((a,b)=>a-b).map(k => [k, suma(g[k].map(r=>+r.retransmisiones))]);
+}
+function porCliente(p){
+  const g = agrupa(medidos(datos[p]['1.1_throughput']), r => r.cliente);
+  return Object.keys(g).sort((a,b)=>a-b).map(c => [c, suma(g[c].map(r=>+r.bytes))*8/suma(g[c].map(r=>+r.duracion_s))/1e6]);
+}
+const porRonda = serie => Object.entries(agrupa(serie, x=>x.ronda)).map(([r,g]) => [r, mediana(g.map(x=>x.v))]);
+
+// ---------- gráficos SVG
+const ejes = (tope, alto, W) => [0,.25,.5,.75,1].map(k => { const y = alto - k*(alto-12); return `<line x1="52" x2="${W-8}" y1="${y}" y2="${y}" stroke="#e8ecf5"/><text x="46" y="${y+4}" text-anchor="end">${f(tope*k)}</text>`; }).join('');
+function lineas(series, pie, W=1000){
+  const tope = Math.max(...series.flatMap(s=>s.v)) * 1.05 || 1, alto = 220, n = Math.max(...series.map(s=>s.v.length));
+  return `<svg viewBox="0 0 ${W} ${alto+26}">${ejes(tope,alto,W)}` + series.map(s => `<polyline fill="none" stroke="${s.c}" stroke-width="1.8" points="${s.v.map((v,i)=>(54+i/Math.max(n-1,1)*(W-64)).toFixed(1)+','+(alto-v/tope*(alto-12)).toFixed(1)).join(' ')}"/>`).join('') +
+    `<text x="${W/2}" y="${alto+20}" text-anchor="middle">${pie}</text></svg>`;
+}
+function columnas(etqs, series, pie, W=560){
+  const tope = Math.max(...series.flatMap(s=>s.v)) * 1.1 || 1, alto = 220, paso = (W-62)/etqs.length, an = paso*.78/series.length;
+  return `<svg viewBox="0 0 ${W} ${alto+40}">${ejes(tope,alto,W)}` + etqs.map((e,i) => series.map((s,j) => {
+      const h = (s.v[i]||0)/tope*(alto-12);
+      return `<rect x="${54+i*paso+j*an+paso*.11}" y="${alto-h}" width="${an*.92}" height="${h}" rx="2" fill="${s.c}"><title>${s.n||''} ${e}: ${f(s.v[i])}</title></rect>`; }).join('') +
+      `<text x="${54+i*paso+paso/2}" y="${alto+15}" text-anchor="middle">${e}</text>`).join('') + `<text x="${W/2}" y="${alto+34}" text-anchor="middle">${pie}</text></svg>`;
+}
+const leyenda = items => `<div class="ley">${items.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
+const caja = (titulo, sub, cuerpo) => `<div class="tarj"><h3>${titulo}</h3><p class="sub">${sub}</p>${cuerpo}</div>`;
+const evid = k => `<p class="ev"><a href="../evidencias/#m-${k}">Ver la evidencia de esta métrica →</a></p>`;
+
+function ganadores(v){
+  const ps = Object.keys(VPN).filter(p => res(p,v));
+  if (v[4] === null || ps.length < 2) return [];
+  const m = ps.map(p => res(p,v).med), mejor = v[4] ? Math.max(...m) : Math.min(...m);
+  return ps.filter(p => Math.abs(res(p,v).med - mejor) <= .05*Math.abs(mejor));     // 5 % o menos: empate
+}
+function general(){
+  const resumen = Object.entries(VPN).map(([p,n]) => `<div class="tarj vpn" style="--c:${COLOR[p]}"><h3>${n}</h3>` +
+    [['thr','Velocidad total'],['lat','Latencia con carga'],['cpu','CPU del servidor']].map(([k,e]) => { const r = res(p,V(k));
+      return `<div class="etq">${e}</div><div class="grande">${r?f(r.med):'—'}<small>${V(k)[2]}</small></div>`; }).join('') + '</div>').join('');
+  const tarj = VARS.map(v => {
+    const gan = ganadores(v), tope = Math.max(...Object.keys(VPN).map(p => res(p,v)?.med || 0)) || 1;
+    return `<div class="tarj"><h3>${v[1]}</h3><div class="gana">${v[4]===null ? 'Sin ganador (ver nota)' : gan.length ? `Mejor: <b>${gan.map(p=>VPN[p]).join(' y ')}</b>` : ''} · ${v[2]}</div>` +
+      Object.keys(VPN).map(p => { const r = res(p,v); return `<div class="fila"><span>${VPN[p]}</span><span class="riel"><span class="bar" style="width:${r?100*r.med/tope:0}%;background:${COLOR[p]}"></span></span><span class="v">${r?f(r.med):'—'}</span></div>`; }).join('') +
+      `<p class="sub" style="margin:.7rem 0 0">${v[6]}</p>${evid(v[0])}</div>`; }).join('');
+  const series = fn => Object.keys(VPN).filter(p=>datos[p]['1.1_throughput']).map(p => ({n:VPN[p], c:COLOR[p], v:fn(p)}));
+  const ley = leyenda(Object.entries(VPN).map(([p,n])=>[n,COLOR[p]]));
+  const rondas = porRonda(porSegundo(datos.wireguard['1.1_throughput']||[])).map(x=>x[0]);
+  const clientes = series(p => porCliente(p).map(x=>x[1]).sort((a,b)=>b-a));
+  const tabla = '<div class="tarj t"><table><tr><th>Variable (mediana)' + Object.values(VPN).map(n=>`<th>${n}`).join('') +
+    VARS.map(v => `<tr><td>${v[1]} (${v[2]})` + Object.keys(VPN).map(p => { const r=res(p,v); return `<td class="${ganadores(v).includes(p)?'mejor':''}">${r?f(r.med):'—'}`; }).join('')).join('') + '</table></div>';
+  return `<h2>De un vistazo</h2><p class="sub">Medianas de las 10 rondas.</p><div class="g3">${resumen}</div>
+  <h2>Métrica por métrica</h2><p class="sub">Si dos VPN difieren 5 % o menos de la mejor, se muestran como empate. No es una prueba estadística.</p><div class="g3">${tarj}</div>
+  <h2>Comparación en el tiempo y entre clientes</h2><div class="g2">
+  ${caja('Velocidad total en cada ronda','Mediana de los segundos de cada ronda (Mbps).', ley + columnas(rondas, series(p => porRonda(porSegundo(datos[p]['1.1_throughput'])).map(x=>x[1])), 'ronda'))}
+  ${caja('Reparto entre los 30 clientes','Velocidad media de cada cliente, de mayor a menor (Mbps). Una curva plana es un reparto parejo.', ley + lineas(clientes, 'clientes, del más rápido al más lento', 560))}
+  </div><h2>Tabla resumen</h2>${tabla}`;
+}
+function protocolo(p){
+  if (!datos[p]['1.1_throughput']) return `<h2>${VPN[p]}</h2><p>Esta VPN todavía no tiene datos.</p>`;
+  const c = COLOR[p], thr = porSegundo(datos[p]['1.1_throughput']), lat = datos[p]['1.2_latencia'];
+  const kpis = VARS.map(v => { const r = res(p,v); return `<div class="tarj kpi" style="--c:${c}"><div class="etq" style="margin:0">${v[1]}</div><div class="grande">${r?f(r.med):'—'}<small>${v[2]}</small></div>` +
+    `<p>${r?`entre ${f(r.min)} y ${f(r.max)} · 95 % bajo ${f(r.p95)}`:''}</p></div>`; }).join('');
+  const rt = retransPorRonda(p), rondas = porRonda(thr).map(x=>x[0]);
+  const latRonda = m => rondas.map(r => mediana(nums(ping(lat,m).filter(x=>x.ronda===r),'rtt_ms')));
+  const cli = porCliente(p), cpu = bajoCarga(datos[p]['2.1_cpu_servidor']);
+  const ram = bajoCarga(datos[p]['2.2_ram_servidor']).map(r => (r.ram_total_kb - r.ram_disponible_kb)/1024);
+  const filas = VARS.map(v => { const r=res(p,v); return `<tr><td>${v[1]} (${v[2]})` + (r?`<td>${r.n.toLocaleString('es-PE')}<td>${f(r.min)}<td>${f(r.med)}<td>${f(r.p95)}<td>${f(r.max)}`:'<td colspan="5">sin datos'); }).join('');
+  return `<h2 style="color:${c}">${VPN[p]}</h2><p class="sub">El número grande es la mediana; debajo, el rango y el percentil 95.</p><div class="g4">${kpis}</div>
+  <h2>Velocidad</h2>${caja('Segundo a segundo','Suma de los 30 clientes en cada segundo medido, ronda tras ronda (Mbps).', lineas([{c, v:thr.map(x=>x.v)}], '150 segundos medidos') + evid('thr'))}
+  <div class="g2" style="margin-top:1rem">${caja('Por ronda','Mediana de cada ronda (Mbps).', columnas(rondas, [{c, v:porRonda(thr).map(x=>x[1])}], 'ronda'))}
+  ${caja('Por cliente','Velocidad media de cada uno de los 30 contenedores (Mbps).', columnas(cli.map(x=>x[0]), [{c, v:cli.map(x=>x[1])}], 'número de cliente'))}</div>
+  <h2>Latencia y estabilidad</h2><div class="g2">
+  ${caja('Latencia por ronda','Ping desde el servidor al cliente 1 (ms).', leyenda([['Sin carga','#9aa5bd'],['Carga UDP','#5aa9a0'],['Carga TCP',c]]) + columnas(rondas, [{n:'sin carga',c:'#9aa5bd',v:latRonda('pingbase')},{n:'UDP',c:'#5aa9a0',v:latRonda('udp')},{n:'TCP',c,v:latRonda('tcp')}], 'ronda') + evid('lat'))}
+  ${caja('Retransmisiones TCP por ronda','Segmentos que hubo que volver a enviar, sumando los 30 clientes.', columnas(rt.map(x=>x[0]), [{c, v:rt.map(x=>x[1])}], 'ronda') + evid('ret'))}</div>
+  <h2>Consumo del servidor</h2><div class="g2">
+  ${caja('CPU con carga TCP','Porcentaje de los 2 núcleos, segundo a segundo.', lineas([{c, v:nums(cpu,'cpu_total_pct')}], 'segundos con carga', 560) + evid('cpu'))}
+  ${caja('Memoria con carga TCP','MB ocupados de 3 916, segundo a segundo.', lineas([{c, v:ram}], 'segundos con carga', 560) + evid('ram'))}</div>
+  <h2>Estadística completa</h2><div class="tarj t"><table><tr><th>Variable<th>Muestras<th>Mínimo<th>Mediana<th>P95<th>Máximo${filas}</table></div>
+  <h2>Datos crudos</h2><div class="tarj"><p style="margin:0"><a href="../datos/${p}/sesion_${p}.zip">Descargar la sesión completa</a> (JSON, CSV, registros y scripts usados)</p>
+  <ul class="archivos">${ARCH.filter(a=>datos[p][a]).map(a=>`<li><a href="../datos/${p}/variables/${a}.csv" download>${a}.csv</a> (${datos[p][a].length.toLocaleString('es-PE')} filas)`).join('')}</ul></div>`;
+}
+function ver(k){
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  document.getElementById('main').innerHTML = k === 'general' ? general() : protocolo(k);
+}
+cargar().then(() => {
+  const nav = document.getElementById('nav');
+  for (const [k,n] of [['general','General'], ...Object.entries(VPN)]){
+    const b = document.createElement('button'); b.textContent = n; b.dataset.k = k; if (COLOR[k]) b.style.setProperty('--c', COLOR[k]);
+    b.onclick = () => { history.replaceState(null,'','#'+k); ver(k); window.scrollTo(0,0); }; nav.appendChild(b);
+  }
+  const ini = (globalThis.location?.hash || '').slice(1);
+  ver(ini in VPN ? ini : 'general');
+});
+</script>
+</body>
+</html>

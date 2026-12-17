@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de ayuda | Intranet - Municipalidad X</title>
+<meta name="description" content="Contactos de la oficina de TI y preguntas frecuentes de soporte.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="comunicados.html">Comunicados</a></li>
+      <li><a href="directorio.html">Directorio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="documentos.html">Documentos</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="mesa-ayuda.html" aria-current="page">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <nav class="migas" aria-label="Ruta">
+      <a href="index.html">Inicio</a> &rsaquo; Mesa de ayuda
+    </nav>
+
+    <div class="titulo-pagina">
+      <h1>Mesa de ayuda de TI</h1>
+      <p>Soporte para equipos, impresoras, red y sistemas internos. Antes de llamar, revise las
+        preguntas frecuentes: la mayor&iacute;a de casos se resuelve en pocos pasos.</p>
+    </div>
+
+    <div class="rejilla rejilla--2" style="margin-bottom: 22px;">
+
+      <section class="tarjeta" id="contactos" aria-labelledby="t-contactos">
+        <div class="tarjeta__cabecera">
+          <h2 id="t-contactos">Contactos de la oficina de TI</h2>
+          <span class="etiqueta">Anexo general 110</span>
+        </div>
+        <div class="tarjeta__cuerpo">
+
+          <div class="contacto">
+            <span class="contacto__inicial" aria-hidden="true">SF</span>
+            <div>
+              <div class="contacto__nombre">Sergio Flores Huanca</div>
+              <div class="contacto__rol">Jefe de Tecnolog&iacute;as de la Informaci&oacute;n</div>
+              <div class="contacto__datos">
+                <span>Anexo <strong>110</strong></span>
+                <span><a href="mailto:ti@munix.gob.pe">ti@munix.gob.pe</a></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacto">
+            <span class="contacto__inicial" aria-hidden="true">KC</span>
+            <div>
+              <div class="contacto__nombre">Karina Choque Mendoza</div>
+              <div class="contacto__rol">Soporte t&eacute;cnico: equipos e impresoras</div>
+              <div class="contacto__datos">
+                <span>Anexo <strong>111</strong></span>
+                <span><a href="mailto:soporte@munix.gob.pe">soporte@munix.gob.pe</a></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacto">
+            <span class="contacto__inicial" aria-hidden="true">RT</span>
+            <div>
+              <div class="contacto__nombre">Rub&eacute;n Ticona Alanoca</div>
+              <div class="contacto__rol">Redes, servidores y copias de seguridad</div>
+              <div class="contacto__datos">
+                <span>Anexo <strong>112</strong></span>
+                <span><a href="mailto:redes@munix.gob.pe">redes@munix.gob.pe</a></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="tarjeta__pie">
+          Atenci&oacute;n de lunes a viernes, de 08:00 a 16:30. Oficina en el tercer piso.
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="t-como-reportar">
+        <div class="tarjeta__cabecera">
+          <h2 id="t-como-reportar">C&oacute;mo reportar una incidencia</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <ol style="padding-left: 20px; margin: 0 0 14px;">
+            <li style="margin-bottom: 8px;">Revise las <a href="#faq">preguntas frecuentes</a>; varias
+              fallas se resuelven sin soporte.</li>
+            <li style="margin-bottom: 8px;">Anote el <strong>mensaje de error exacto</strong> y qu&eacute;
+              estaba haciendo cuando ocurri&oacute;.</li>
+            <li style="margin-bottom: 8px;">Llame al anexo 110 o use el
+              <a href="#reportar">formato de reporte</a> de esta p&aacute;gina.</li>
+            <li>Guarde el c&oacute;digo de referencia para hacer seguimiento.</li>
+          </ol>
+
+          <h3 style="font-size: 15px; margin-bottom: 6px;">Prioridades de atenci&oacute;n</h3>
+          <div class="tabla-caja">
+            <table class="tabla">
+              <caption class="sr-only">Prioridad seg&uacute;n el tipo de incidencia</caption>
+              <thead>
+                <tr><th scope="col">Prioridad</th><th scope="col">Ejemplo</th><th scope="col">Atenci&oacute;n</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="etiqueta etiqueta--roja">Alta</span></td><td>Ca&iacute;da de red o del servidor</td><td>Inmediata</td></tr>
+                <tr><td><span class="etiqueta etiqueta--ambar">Media</span></td><td>Impresora o equipo sin funcionar</td><td>Mismo d&iacute;a</td></tr>
+                <tr><td><span class="etiqueta">Baja</span></td><td>Instalaci&oacute;n o consulta</td><td>2 d&iacute;as h&aacute;biles</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Preguntas frecuentes -->
+    <section class="tarjeta" id="faq" style="margin-bottom: 22px;" aria-labelledby="t-faq">
+      <div class="tarjeta__cabecera">
+        <h2 id="t-faq">Preguntas frecuentes</h2>
+        <button class="boton boton--secundario" type="button" id="abrir-todas" data-estado="cerrado">Desplegar todas</button>
+      </div>
+      <div class="tarjeta__cuerpo">
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>Olvid&eacute; mi contrase&ntilde;a de red, &iquest;qu&eacute; hago?</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>Ll&aacute;me al anexo 110 desde su propio anexo. Por seguridad, el restablecimiento se hace
+              presencialmente o con la confirmaci&oacute;n de su jefatura. TI nunca pide la contrase&ntilde;a por
+              correo ni por tel&eacute;fono: si alguien lo hace, rep&oacute;rtelo.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>No puedo imprimir, &iquest;qu&eacute; reviso antes de llamar?</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>Verifique que la impresora est&eacute; encendida, con papel y sin tapa abierta. Luego
+              compruebe que est&eacute; eligiendo la cola de su &aacute;rea en
+              <span class="ruta">\\IMPRESION</span>. Si el documento qued&oacute; en cola, c&aacute;ncelelo y vuelva a
+              enviarlo. Si persiste, reporte la cola exacta y el modelo de impresora.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>No veo la carpeta de mi &aacute;rea en <span class="ruta">\\ARCHIVOS</span></span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>El acceso depende del usuario con el que inici&oacute; sesi&oacute;n. Cierre sesi&oacute;n y vuelva a
+              entrar con su cuenta de red. Si sigue sin verla, es probable que falte el permiso:
+              rep&oacute;rtelo indicando la ruta completa y el nombre de usuario con el que entr&oacute;.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>La direcci&oacute;n <span class="ruta">http://tramite</span> no abre</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>Esa direcci&oacute;n funciona solo dentro de la red municipal y requiere que el equipo use
+              el servidor DNS de la instituci&oacute;n. Revise que tenga conexi&oacute;n de red y pruebe de nuevo.
+              Si el navegador muestra un error de nombre, avise a TI con el texto del error.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>&iquest;C&oacute;mo solicito un equipo o el cambio de un componente?</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>La solicitud la presenta la jefatura del &aacute;rea mediante documento dirigido a Gerencia
+              Municipal, con copia a TI. TI emite el informe t&eacute;cnico y Log&iacute;stica realiza la
+              adquisici&oacute;n o el cambio seg&uacute;n disponibilidad.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>Mi equipo est&aacute; muy lento</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>Cierre los programas que no est&eacute; usando y reinicie el equipo; muchos casos se
+              resuelven as&iacute;. Evite guardar archivos grandes en el escritorio: use la carpeta de su
+              &aacute;rea en <span class="ruta">\\ARCHIVOS</span>. Si contin&uacute;a lento, reporte el problema para
+              una revisi&oacute;n preventiva.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>&iquest;Puedo instalar un programa que descargu&eacute;?</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>No. La instalaci&oacute;n de programas la realiza TI, de acuerdo con la pol&iacute;tica de uso de
+              equipos de c&oacute;mputo. Si necesita una herramienta para su trabajo, solicite la
+              instalaci&oacute;n indicando para qu&eacute; la usar&aacute;.</p>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <button class="pregunta__boton" type="button">
+            <span>Borr&eacute; un archivo de la carpeta compartida, &iquest;se puede recuperar?</span>
+            <span class="pregunta__signo" aria-hidden="true">+</span>
+          </button>
+          <div class="pregunta__respuesta">
+            <p>Es posible si el archivo estaba en la copia de seguridad, que se realiza el primer
+              s&aacute;bado de cada mes. Reporte el caso cuanto antes indicando la ruta exacta, el nombre
+              del archivo y la fecha aproximada en que lo vio por &uacute;ltima vez.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Formato de reporte -->
+    <section class="tarjeta" id="reportar" aria-labelledby="t-reportar">
+      <div class="tarjeta__cabecera">
+        <h2 id="t-reportar">Formato de reporte de incidencias</h2>
+      </div>
+      <div class="tarjeta__cuerpo">
+
+        <div class="nota" style="margin-bottom: 18px;">
+          <span aria-hidden="true">&#9888;</span>
+          <span>Este formato <strong>no env&iacute;a informaci&oacute;n</strong>: la intranet no tiene servidor ni
+            base de datos. Al completarlo se genera el texto del reporte y un c&oacute;digo de referencia
+            para dictarlo al anexo 110 o pegarlo en un correo.</span>
+        </div>
+
+        <form id="formulario-incidencia">
+          <div class="rejilla rejilla--2">
+            <div>
+              <label class="campo">
+                <span class="campo__etiqueta">&Aacute;rea</span>
+                <select name="area" required>
+                  <option value="">Seleccione su &aacute;rea</option>
+                  <option>Alcald&iacute;a</option>
+                  <option>Gerencia Municipal</option>
+                  <option>Rentas</option>
+                  <option>Tr&aacute;mite Documentario</option>
+                  <option>Log&iacute;stica</option>
+                  <option>Contabilidad</option>
+                  <option>Recursos Humanos</option>
+                  <option>Desarrollo Urbano</option>
+                  <option>Registro Civil</option>
+                  <option>Tecnolog&iacute;as de la Informaci&oacute;n</option>
+                </select>
+              </label>
+
+              <label class="campo">
+                <span class="campo__etiqueta">Nombre del trabajador</span>
+                <input type="text" name="persona" placeholder="Apellidos y nombres">
+              </label>
+            </div>
+
+            <div>
+              <label class="campo">
+                <span class="campo__etiqueta">Anexo o c&oacute;digo del equipo</span>
+                <input type="text" name="anexo" placeholder="Ejemplo: 104 o PC-104-02">
+              </label>
+
+              <label class="campo">
+                <span class="campo__etiqueta">Tipo de incidencia</span>
+                <select name="tipo" required>
+                  <option value="">Seleccione el tipo</option>
+                  <option>Equipo de c&oacute;mputo</option>
+                  <option>Impresora o cola de impresi&oacute;n</option>
+                  <option>Red o acceso a carpetas compartidas</option>
+                  <option>Sistema de tr&aacute;mite documentario</option>
+                  <option>Correo institucional</option>
+                  <option>Otro</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <label class="campo">
+            <span class="campo__etiqueta">Descripci&oacute;n del problema</span>
+            <textarea name="detalle" required
+              placeholder="Indique qu&eacute; estaba haciendo, qu&eacute; mensaje apareci&oacute; y desde cu&aacute;ndo ocurre."></textarea>
+            <span class="campo__ayuda">Mientras m&aacute;s preciso sea el mensaje de error, m&aacute;s r&aacute;pida es la atenci&oacute;n.</span>
+          </label>
+
+          <p style="margin-top: 6px;">
+            <button class="boton boton--primario" type="submit">Generar reporte</button>
+            <button class="boton boton--secundario" type="reset">Limpiar</button>
+          </p>
+        </form>
+
+        <div class="nota nota--info oculto" id="resultado-incidencia" tabindex="-1" style="margin-top: 18px;">
+          <div style="width: 100%;">
+            <p style="margin: 0 0 8px;"><strong>Reporte generado.</strong> C&oacute;digo de referencia:
+              <span class="ruta" id="codigo-incidencia">—</span></p>
+            <label class="sr-only" for="texto-incidencia">Texto del reporte</label>
+            <textarea id="texto-incidencia" rows="8" readonly style="background: #fff;"></textarea>
+            <p class="copiar-caja" style="margin: 10px 0 0;">
+              <button class="boton boton--ambar" type="button" id="copiar-incidencia">Copiar el reporte</button>
+              <span class="aviso-copiado" role="status"></span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="tarjeta__pie">
+        Urgencias (ca&iacute;da de red o del sistema de tr&aacute;mite): llame directamente al anexo 110.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/mesa-ayuda.js"></script>
+</body>
+</html>

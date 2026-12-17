@@ -1,0 +1,1 @@
+Archivos estáticos (panel, tienda y enlaces directos): PASS

@@ -1,0 +1,69 @@
+<mxGraphModel pageWidth="1200" pageHeight="675" page="1">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="2" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#FFFFFF;strokeColor=none;strokeWidth=2;rounded=0;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="1200" height="675" as="geometry" />
+    </mxCell>
+    <mxCell id="3" value="Seis VPS para WordPress" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=34;fontStyle=1;fontColor=#153650;fillColor=none;strokeColor=none;strokeWidth=2;align=left;" vertex="1" parent="1">
+      <mxGeometry x="34" y="12" width="1140" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="4" value="Cinco nodos forman el clúster k0s. Cortez2 aloja el respaldo externo." style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=none;strokeColor=none;strokeWidth=2;align=left;" vertex="1" parent="1">
+      <mxGeometry x="34" y="66" width="1140" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="5" value="Huallpa   |   Apache principal&#10;huallpa.sytes.net/wordpress/" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B90;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="35" y="130" width="490" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="6" value="Cortez2   |   Apache secundario&#10;Acceso de prueba por Vilca" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#006D67;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="675" y="130" width="490" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="7" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#587489;strokeColor=none;strokeWidth=2;shape=singleArrow;direction=south;" vertex="1" parent="1">
+      <mxGeometry x="261" y="212" width="36" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="8" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#587489;strokeColor=none;strokeWidth=2;shape=singleArrow;direction=south;" vertex="1" parent="1">
+      <mxGeometry x="900" y="212" width="36" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="9" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#EEF4F9;strokeColor=#245B90;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="35" y="283" width="1130" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="10" value="Kubernetes   /   Una réplica de WordPress por nodo" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=24;fontStyle=1;fontColor=#153650;fillColor=none;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="55" y="292" width="1090" height="41" as="geometry" />
+    </mxCell>
+    <mxCell id="11" value="Huallpa&#10;Control + etcd" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#153650;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="55" y="350" width="209" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="12" value="Vilca&#10;Control + etcd" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#153650;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="275" y="350" width="209" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="13" value="Bedoya&#10;Control + etcd" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#153650;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="495" y="350" width="209" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="14" value="Debian Ivan&#10;Worker" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B90;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="715" y="350" width="209" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="15" value="Debian Shadu&#10;Worker" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B90;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="935" y="350" width="209" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="16" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#587489;strokeColor=none;strokeWidth=2;shape=singleArrow;direction=south;" vertex="1" parent="1">
+      <mxGeometry x="261" y="470" width="36" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="17" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#587489;strokeColor=none;strokeWidth=2;shape=singleArrow;direction=south;" vertex="1" parent="1">
+      <mxGeometry x="900" y="470" width="36" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="18" value="MariaDB en Huallpa&#10;Lectura y escritura" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B90;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="35" y="525" width="415" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="19" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=0;fontColor=#153650;fillColor=#587489;strokeColor=none;strokeWidth=2;shape=singleArrow;direction=east;" vertex="1" parent="1">
+      <mxGeometry x="468" y="550" width="254" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="20" value="Réplica asíncrona" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#153650;fillColor=none;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="453" y="508" width="274" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="21" value="MariaDB en Cortez2&#10;Solo lectura" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fillColor=#006D67;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="740" y="525" width="425" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="22" value="El cambio automático de dirección en No-IP sigue pendiente." style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#945014;fillColor=none;strokeColor=none;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="20" y="620" width="1160" height="40" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

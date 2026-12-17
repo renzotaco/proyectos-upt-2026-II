@@ -1,0 +1,1 @@
+Sesiones del panel: sobreviven al reinicio; cierre, cambio de contraseña y vencimiento también persisten: PASS

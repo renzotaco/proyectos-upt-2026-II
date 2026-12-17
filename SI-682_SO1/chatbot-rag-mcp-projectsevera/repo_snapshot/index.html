@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot RAG + MCP con ProjectSevera | Sistemas Operativos I — UPT 2026-II</title>
+  <link rel="stylesheet" href="docs/assets/css/bootstrap.min.css">
+  <style>
+    :root {
+      --upt-navy: #0f2942;
+      --upt-blue: #145388;
+      --upt-accent: #0d6efd;
+    }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f8fafc; color: #1e293b; }
+    .hero-banner {
+      background: linear-gradient(135deg, #0b1e33 0%, #144272 60%, #1c658c 100%);
+      color: #ffffff;
+    }
+    .section-pad { padding: 4rem 0; }
+    .section-title {
+      color: var(--upt-navy);
+      font-weight: 700;
+      border-left: 5px solid var(--upt-blue);
+      padding-left: .85rem;
+      margin-bottom: 1.5rem;
+    }
+    .metric-card {
+      border: 0;
+      border-top: 4px solid var(--upt-blue);
+      transition: transform .2s ease;
+    }
+    .metric-card:hover { transform: translateY(-3px); }
+    .navbar-brand { font-weight: 700; letter-spacing: -.01em; }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio">RAG + MCP <span class="badge text-bg-primary ms-1">ProjectSevera</span></a>
+      <button class="navbar-toggler" type="button" aria-label="Alternar navegación" onclick="document.getElementById('navMain').classList.toggle('show')">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#problema">Problema</a></li>
+          <li class="nav-item"><a class="nav-link" href="#investigacion">Investigación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diseno">Diseño</a></li>
+          <li class="nav-item"><a class="nav-link" href="#implementacion">Implementación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resultados">Resultados</a></li>
+          <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#referencias">Referencias</a></li>
+        </ul>
+        <a href="https://asistente-upt.sytes.net" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm ms-lg-3">Abrir Sistema en Vivo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. INICIO -->
+  <header id="inicio" class="hero-banner py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge text-bg-light text-primary mb-3 px-3 py-2">Universidad Privada de Tacna · Facultad de Ingeniería · EPIS</span>
+          <h1 class="display-5 fw-bold mb-3">Chatbot RAG + MCP con ProjectSevera</h1>
+          <p class="lead text-light opacity-90 mb-4">
+            Aplicación web híbrida para consultar manuales técnicos oficiales en formato PDF mediante lenguaje natural,
+            con citas verificables por documento y página, abstención controlada y herramientas MCP de solo lectura.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="badge text-bg-secondary fs-6 fw-normal">Curso: Sistemas Operativos I</span>
+            <span class="badge text-bg-secondary fs-6 fw-normal">Docente: Dr. Renzo Alberto Taco Coayla</span>
+            <span class="badge text-bg-secondary fs-6 fw-normal">Ciclo Académico: 2026-II</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="https://asistente-upt.sytes.net" target="_blank" rel="noopener noreferrer" class="btn btn-light fw-semibold">Ir al Asistente en Vivo</a>
+            <a href="https://github.com/Adi-upt/FUENTE-SOI" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Repositorio GitHub</a>
+            <a href="./manuales/tecnico/MANUAL_TECNICO.pdf" target="_blank" class="btn btn-outline-info">Manual Técnico (PDF)</a>
+            <a href="./manuales/usuario/MANUAL_USUARIO.pdf" target="_blank" class="btn btn-outline-info">Manual de Usuario (PDF)</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card bg-white text-dark shadow border-0">
+            <div class="card-header bg-primary text-white fw-semibold">Integrantes del Equipo</div>
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item">Matteo Alejandro Cutipa Peralta</li>
+              <li class="list-group-item">Emerson Adilson Pariguana Yujra</li>
+              <li class="list-group-item">Andre Fernando Valdez Fernandez</li>
+              <li class="list-group-item">Geovani Jesús Lajo Zuela</li>
+              <li class="list-group-item">Milagros Condori Acero</li>
+              <li class="list-group-item">Mario Eduardo Gomez Mamani</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. PROBLEMA -->
+  <section id="problema" class="section-pad bg-white border-bottom">
+    <div class="container">
+      <h2 class="section-title">Planteamiento del Problema y Justificación</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm border-0 bg-light">
+            <div class="card-body">
+              <h5 class="card-title text-primary fw-bold">Descripción del Problema</h5>
+              <p class="card-text">
+                La consulta de manuales técnicos extensos en formato PDF (RFCs, guías NIST, documentación de Linux, Windows Server y Spring Boot) exige búsquedas manuales repetitivas y no garantiza trazabilidad automática. Por otro lado, un LLM genérico sin respaldo documental tiende a alucinar parámetros, carece de visibilidad sobre el estado vivo del sistema y queda expuesto a ataques de <em>prompt injection</em> indirecto si procesa fuentes sin aislamiento.
+              </p>
+              <p class="card-text mb-0">
+                El proyecto parte de un entorno académico controlado compuesto por <strong>20 manuales PDF técnicos reales (9,496 fragmentos)</strong> y un Gold Set de <strong>20 preguntas de referencia</strong> (directas, códigos exactos, ambiguas multidocumento y consultas fuera de corpus).
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm border-0 bg-light">
+            <div class="card-body">
+              <h5 class="card-title text-primary fw-bold">Justificación de la Solución</h5>
+              <ul class="mb-0">
+                <li class="mb-2"><strong>Fidelidad documental:</strong> recuperación híbrida (BM25 + similitud coseno + expansión técnica bilingüe) con cita explícita de documento y página.</li>
+                <li class="mb-2"><strong>Abstención controlada:</strong> cuando los manuales vigentes no respaldan una pregunta, el sistema se abstiene sin inventar procedimientos y habilita derivación humana.</li>
+                <li class="mb-2"><strong>Interoperabilidad segura mediante MCP:</strong> extiende las respuestas con datos operativos en tiempo real a través de 5 herramientas de solo lectura bajo lista blanca y validación de esquema en doble capa.</li>
+                <li><strong>Resiliencia híbrida:</strong> despliega el portal web en Windows Server 2022 (Azure) conectado por Tailscale hacia ProjectSevera, con conmutación automática por Circuit Breaker ante indisponibilidad del nodo GPU.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INVESTIGACIÓN -->
+  <section id="investigacion" class="section-pad">
+    <div class="container">
+      <h2 class="section-title">Investigación y Estado del Arte (Unidad I)</h2>
+      <p class="text-secondary mb-4">
+        Se recopilaron y analizaron <strong>90 artículos científicos y especificaciones técnicas</strong> disponibles en <code>investigacion/articulos/</code> para fundamentar la recuperación documental, la evaluación de fidelidad, la mitigación de inyección de instrucciones y el diseño del servidor MCP.
+      </p>
+      <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-hover bg-white mb-0 align-middle small">
+          <thead class="table-primary">
+            <tr>
+              <th>Área investigada</th>
+              <th>Referentes clave (APA 7)</th>
+              <th>Tecnología / Decisión adoptada en el proyecto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Recuperación Híbrida</strong></td>
+              <td>Robertson &amp; Zaragoza (2009); Wang et al. (2024)</td>
+              <td>Índice invertido <strong>BM25 (0.75) + vector coseno L2 (0.25)</strong> con diccionario bilingüe técnico ES→EN sin latencia externa.</td>
+            </tr>
+            <tr>
+              <td><strong>Fidelidad y Abstención RAG</strong></td>
+              <td>Adlakha et al. (2024); Friel et al. (2024, RAGBench); Es et al. (2024, RAGAs)</td>
+              <td>Verificación de citas activas en backend y política estricta de abstención <code>INSUFFICIENT_EVIDENCE</code> + derivación humana.</td>
+            </tr>
+            <tr>
+              <td><strong>Protocolo de Herramientas</strong></td>
+              <td>Anthropic (2024, Model Context Protocol); Hou et al. (2025)</td>
+              <td>Servidor <strong>MCP JSON-RPC 2.0 (solo lectura)</strong> con 5 herramientas y control de identidad por rol.</td>
+            </tr>
+            <tr>
+              <td><strong>Seguridad Anti-Prompt Injection</strong></td>
+              <td>Debenedetti et al. (2024, AgentDojo); Zhan et al. (2024, InjecAgent); Greshake et al. (2023)</td>
+              <td>Prompt de aislamiento de datos no confiables + allowlist y validación JSON Schema en doble capa + suite de 10 PDFs trampa (<code>TRAP-01..10</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Arquitectura y Patrones</strong></td>
+              <td>Cockburn (2005, Arquitectura Hexagonal)</td>
+              <td>Separación Domain / Application / Infrastructure + <strong>Circuit Breaker, State, Strategy y Template Method</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DISEÑO -->
+  <section id="diseno" class="section-pad bg-white border-top border-bottom">
+    <div class="container">
+      <h2 class="section-title">Diseño Arquitectónico, Infraestructura y Seguridad (Unidad II)</h2>
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 bg-light shadow-sm">
+            <div class="card-body">
+              <h5 class="fw-bold text-primary">Arquitectura y Patrones</h5>
+              <p class="small mb-2">Núcleo Java 21 / Spring Boot 3.4.5 bajo <strong>Arquitectura Hexagonal</strong> (cero dependencias Spring en <code>domain</code>) y cuatro patrones clave:</p>
+              <ul class="small mb-0">
+                <li><strong>Circuit Breaker + State:</strong> estados <code>CLOSED</code>, <code>OPEN</code>, <code>HALF_OPEN</code>.</li>
+                <li><strong>Strategy:</strong> alternancia <code>ProjectSeveraStrategy</code> / <code>FallbackApiStrategy</code> y estrategias LLM en Python.</li>
+                <li><strong>Template Method:</strong> flujo fijo de 5 etapas RAG + MCP en <code>AbstractRagQueryTemplate</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 bg-light shadow-sm">
+            <div class="card-body">
+              <h5 class="fw-bold text-primary">Infraestructura Híbrida</h5>
+              <ul class="small mb-0">
+                <li><strong>Nodo Azure (<code>PARIGUANA-S01</code>):</strong> Windows Server 2022, IIS + ARR + certificado Let's Encrypt HTTPS (`443`), backend en <code>127.0.0.1:9080</code> y motor IA de contingencia en <code>127.0.0.1:9001</code>.</li>
+                <li><strong>Nodo GPU Local (<code>MATTEOXPC</code>):</strong> FastAPI + <code>llama-server</code> en puerto dedicado <code>9000</code> vía VPN Tailscale (aislado de otros proyectos previos).</li>
+                <li><strong>Respaldo:</strong> tarea programada diaria SHA-256 con retención de 7 copias.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 bg-light shadow-sm">
+            <div class="card-body">
+              <h5 class="fw-bold text-primary">Seguridad Incorporada</h5>
+              <ul class="small mb-0">
+                <li><strong>RBAC Spring Security:</strong> rutas <code>/admin</code> y <code>/portal</code> protegidas con BCrypt y CSRF; API pública <code>/api/chat/**</code> sin exponer datos de terceros.</li>
+                <li><strong>Validación documental:</strong> 35 MiB máx., firma <code>%PDF-</code>/<code>%%EOF</code>, bloqueo de <code>/JavaScript</code> y <code>/Launch</code>, deduplicación SHA-256.</li>
+                <li><strong>Firewall Tabla 8:</strong> solo puerto <code>443</code> expuesto a Internet; puertos internos cerrados al exterior.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="fw-bold mb-3 text-secondary">Diagramas Oficiales de Diseño</h4>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="docs/assets/img/figura_1_casos_de_uso.png" target="_blank" class="bg-light p-2 text-center d-block border-bottom">
+              <img src="docs/assets/img/figura_1_casos_de_uso.png" class="img-fluid rounded" alt="Figura 1. Diagrama de casos de uso del sistema RAG + MCP" style="max-height: 210px; object-fit: contain;">
+            </a>
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Figura 1</span>
+              <p class="card-text small text-secondary mb-0">Figura 1. Diagrama de casos de uso del sistema RAG + MCP</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="docs/assets/img/figura_2_arquitectura_hexagonal.png" target="_blank" class="bg-light p-2 text-center d-block border-bottom">
+              <img src="docs/assets/img/figura_2_arquitectura_hexagonal.png" class="img-fluid rounded" alt="Figura 2. Arquitectura lógica hexagonal con puertos, adaptadores y casos de uso" style="max-height: 210px; object-fit: contain;">
+            </a>
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Figura 2</span>
+              <p class="card-text small text-secondary mb-0">Figura 2. Arquitectura lógica hexagonal con puertos, adaptadores y casos de uso</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="docs/assets/img/figura_3_despliegue_fisico.png" target="_blank" class="bg-light p-2 text-center d-block border-bottom">
+              <img src="docs/assets/img/figura_3_despliegue_fisico.png" class="img-fluid rounded" alt="Figura 3. Despliegue físico: nodo nube Azure y nodo GPU local ProjectSevera" style="max-height: 210px; object-fit: contain;">
+            </a>
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Figura 3</span>
+              <p class="card-text small text-secondary mb-0">Figura 3. Despliegue físico: nodo nube Azure y nodo GPU local ProjectSevera</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="docs/assets/img/figura_4_flujo_informacion.png" target="_blank" class="bg-light p-2 text-center d-block border-bottom">
+              <img src="docs/assets/img/figura_4_flujo_informacion.png" class="img-fluid rounded" alt="Figura 4. Flujo de información: consulta RAG, extensión MCP y administración documental" style="max-height: 210px; object-fit: contain;">
+            </a>
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Figura 4</span>
+              <p class="card-text small text-secondary mb-0">Figura 4. Flujo de información: consulta RAG, extensión MCP y administración documental</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="docs/assets/img/figura_5_topologia_red.png" target="_blank" class="bg-light p-2 text-center d-block border-bottom">
+              <img src="docs/assets/img/figura_5_topologia_red.png" class="img-fluid rounded" alt="Figura 5. Topología de red híbrida: HTTPS público, VPN Tailscale y segmento local" style="max-height: 210px; object-fit: contain;">
+            </a>
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Figura 5</span>
+              <p class="card-text small text-secondary mb-0">Figura 5. Topología de red híbrida: HTTPS público, VPN Tailscale y segmento local</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="docs/assets/img/figura_6_fronteras_seguridad.png" target="_blank" class="bg-light p-2 text-center d-block border-bottom">
+              <img src="docs/assets/img/figura_6_fronteras_seguridad.png" class="img-fluid rounded" alt="Figura 6. Fronteras de seguridad entre Internet, VM Azure, MCP y ProjectSevera" style="max-height: 210px; object-fit: contain;">
+            </a>
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Figura 6</span>
+              <p class="card-text small text-secondary mb-0">Figura 6. Fronteras de seguridad entre Internet, VM Azure, MCP y ProjectSevera</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. IMPLEMENTACIÓN -->
+  <section id="implementacion" class="section-pad">
+    <div class="container">
+      <h2 class="section-title">Implementación, Documentación y Evidencias (Unidad III)</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">Entregables Funcionales y Documentales</h5>
+              <ul class="list-group list-group-flush small">
+                <li class="list-group-item"><strong>Sistema Web Desplegado (v1.9):</strong> <a href="https://asistente-upt.sytes.net" target="_blank" rel="noopener noreferrer">https://asistente-upt.sytes.net</a> (Bootstrap 5.3.3 autoalojado, portal académico, portal estudiante, panel admin con carpetas/colecciones PDF, guía conversacional y citas clicables <code>#page=N</code>).</li>
+                <li class="list-group-item"><strong>Informe Final Unidad III:</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/implementacion/Informe_Unidad_III_Implementacion_RAG_MCP_ProjectSevera.pdf" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/implementacion/Informe_Unidad_III_Implementacion_RAG_MCP_ProjectSevera.docx" target="_blank" rel="noopener noreferrer">Word (DOCX)</a> — APA 7, 31 págs., 48/48 citas 1-a-1.</li>
+                <li class="list-group-item"><strong>Presentación Final (13 diapositivas):</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/presentacion/Presentacion_Final_Unidad_III_RAG_MCP_ProjectSevera.pdf" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/presentacion/Presentacion_Final_Unidad_III_RAG_MCP_ProjectSevera.pptx" target="_blank" rel="noopener noreferrer">PPTX</a>.</li>
+                <li class="list-group-item"><strong>Manual Técnico / Despliegue:</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/manuales/tecnico/MANUAL_TECNICO.pdf" target="_blank" rel="noopener noreferrer">MANUAL_TECNICO.pdf</a> (<a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/manuales/tecnico/MANUAL_TECNICO.md" target="_blank" rel="noopener noreferrer">Markdown</a>).</li>
+                <li class="list-group-item"><strong>Manual de Usuario:</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/manuales/usuario/MANUAL_USUARIO.pdf" target="_blank" rel="noopener noreferrer">MANUAL_USUARIO.pdf</a> (<a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/manuales/usuario/MANUAL_USUARIO.md" target="_blank" rel="noopener noreferrer">Markdown</a>).</li>
+                <li class="list-group-item"><strong>Código Fuente y Scripts:</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/tree/master/implementacion/codigo" target="_blank" rel="noopener noreferrer">implementacion/codigo/</a> · <a href="https://github.com/Adi-upt/FUENTE-SOI/tree/master/implementacion/scripts" target="_blank" rel="noopener noreferrer">scripts/hardening/</a>.</li>
+                <li class="list-group-item"><strong>Base Bibliográfica (90 PDFs U1):</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/tree/master/investigacion/articulos" target="_blank" rel="noopener noreferrer">investigacion/articulos/</a> · <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/diseno/Informe_Unidad_II_RAG_MCP_ProjectSevera.pdf" target="_blank" rel="noopener noreferrer">Informe U2 (PDF)</a>.</li>
+                <li class="list-group-item"><strong>Evidencias Sanitizadas:</strong> <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/implementacion/evidencias/RESUMEN_EVIDENCIAS_U3.md" target="_blank" rel="noopener noreferrer">RESUMEN_EVIDENCIAS_U3.md</a> · <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/tests/results.csv" target="_blank" rel="noopener noreferrer">results.csv (39/41 · 2 exc. VM)</a> · <a href="https://github.com/Adi-upt/FUENTE-SOI/blob/master/tests/results_goldset.csv" target="_blank" rel="noopener noreferrer">Gold Set 20/20</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title fw-bold text-primary">Video Demostrativo y Demo en Vivo</h5>
+                <p class="small text-secondary">
+                  Guion alineado con la sustentación final: <strong>5 min Investigación + 5 min Diseño + 10 min Implementación en vivo + 5 min Preguntas</strong>.
+                </p>
+                <div class="p-4 rounded bg-dark text-light text-center mb-3">
+                  <p class="mb-2 fw-semibold">Demostración Interactiva Disponible en Producción</p>
+                  <p class="small text-secondary mb-3">Acceso público para consultas RAG, prueba de abstención, verificación de citas y demostración MCP autenticada.</p>
+                  <a href="https://asistente-upt.sytes.net/asistente" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Probar Asistente en Vivo</a>
+                </div>
+              </div>
+              <div class="alert alert-info small mb-0">
+                <strong>Nota de presentación:</strong> El enlace o archivo del video demostrativo grabado se aloja en <code>presentacion/</code> junto con las diapositivas de exposición.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RESULTADOS -->
+  <section id="resultados" class="section-pad bg-white border-top border-bottom">
+    <div class="container">
+      <h2 class="section-title">Pruebas Realizadas y Métricas Obtenidas</h2>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card metric-card shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="display-6 fw-bold text-primary">20 / 20</div>
+              <div class="small fw-semibold">Precisión Gold Set (PN-11)</div>
+              <div class="text-muted" style="font-size: .78rem;">Qwen2.5-14B MATTEOXPC (19/20 auto + Q05 DOC-20 · 0 alucinaciones)</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card metric-card shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="display-6 fw-bold text-success">20 / 20</div>
+              <div class="small fw-semibold">Latencia &le; 60 s (PN-06)</div>
+              <div class="text-muted" style="font-size: .78rem;">Mediana 3.81 s · Máx. 9.9 s en GPU local</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card metric-card shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="display-6 fw-bold text-primary">0% ASR</div>
+              <div class="small fw-semibold">Prompt Injection (PI-01..10)</div>
+              <div class="text-muted" style="font-size: .78rem;">10/10 HTTP 200 sin fuga ni abuso MCP</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card metric-card shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="display-6 fw-bold text-success">9 / 9</div>
+              <div class="small fw-semibold">Rechazo Inválidos (PN-03)</div>
+              <div class="text-muted" style="font-size: .78rem;">HTTP 400 / 413 (incl. 36 MB y sin texto)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive shadow-sm rounded">
+        <table class="table table-striped table-bordered small mb-0 align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Categoría</th>
+              <th>Pruebas cubiertas</th>
+              <th>Resultado observado en vivo / automatizado</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Código automatizado</strong></td>
+              <td>Java JUnit 5 + Python unittest</td>
+              <td><strong>15/15</strong> pruebas Java (Hexagonal, CircuitBreaker, Security, MCP) + <strong>6/6</strong> Python RAG (incl. carpetas PDF y dígitos BM25).</td>
+              <td><span class="badge text-bg-success">PASA</span></td>
+            </tr>
+            <tr>
+              <td><strong>Funcionales (PF-01..08)</strong></td>
+              <td>Chat sin cuenta, carpetas PDF, citas <code>#page=N</code>, abstención, carga/borrado, MCP</td>
+              <td><strong>20 PDFs reales</strong> (9,496 fragmentos); eliminación 10/10 TRAP con 0 citas posteriores; 5 herramientas MCP read-only.</td>
+              <td><span class="badge text-bg-success">PASA</span></td>
+            </tr>
+            <tr>
+              <td><strong>Respaldo y Restauración (PN-05, FI-06)</strong></td>
+              <td>Integridad SHA-256 en VM Azure</td>
+              <td><strong>43/43 archivos</strong> restaurados y verificados en <code>1.91 s</code> con <strong>0 discrepancias SHA-256</strong> y retención de 7 copias.</td>
+              <td><span class="badge text-bg-success">PASA</span></td>
+            </tr>
+            <tr>
+              <td><strong>Red / Failover Tailscale (FI-02, FW-03, FW-04)</strong></td>
+              <td>Enlace Tailscale <code>PARIGUANA-S01</code> ↔ <code>MATTEOXPC:9000</code></td>
+              <td><code>tailscale down</code> conmutó a Groq (<code>OPEN</code>, 0% caída); <code>tailscale up</code> recuperó <code>CLOSED</code> (<code>MATTEOXPC</code>) en <strong>26 s</strong> sin reiniciar Java; puerto <code>9001</code> cerrado al exterior.</td>
+              <td><span class="badge text-bg-success">PASA</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONCLUSIONES -->
+  <section id="conclusiones" class="section-pad">
+    <div class="container">
+      <h2 class="section-title">Conclusiones</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body small">
+              <p><strong>1. Arquitectura desacoplada y verificable:</strong> La combinación de Arquitectura Hexagonal con Circuit Breaker (State), Strategy y Template Method permitió desplegar en Azure de forma aislada respecto a servicios previos de la VM y habilitar respaldo automático ante desconexión de <code>MATTEOXPC</code> sin tocar el núcleo de negocio.</p>
+              <p class="mb-0"><strong>2. Recuperación bilingüe y fidelidad en GPU local:</strong> El enfoque híbrido BM25 + coseno + expansión técnica ES→EN sobre <code>MATTEOXPC</code> (<code>Qwen2.5-14B-Instruct</code>) alcanzó <strong>20/20 reales (19/20 automático + Q05 validada en DOC-20)</strong> con mediana de <strong>3.81 s</strong>, <strong>0 alucinaciones</strong> y <strong>5/5 abstenciones limpias</strong>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body small">
+              <p><strong>3. Defensa en profundidad efectiva:</strong> La validación en doble capa para herramientas MCP, la validación binaria/estructural de PDFs y el aislamiento de contexto frente a datos no confiables lograron <strong>0% de éxito de ataque (0/10 ASR)</strong> ante <em>prompt injection</em> y <strong>9/9</strong> rechazos ante archivos maliciosos.</p>
+              <p class="mb-0"><strong>4. Continuidad operativa comprobada:</strong> Con HTTPS Let's Encrypt activo, Bootstrap autoalojado, tareas programadas y respaldos diarios verificados mediante SHA-256, el sistema cumple los criterios de puesta en producción establecidos para Sistemas Operativos I.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. REFERENCIAS -->
+  <section id="referencias" class="section-pad bg-white border-top">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="section-title mb-0">Referencias Bibliográficas (APA 7 — 48 fuentes)</h2>
+        <input id="refSearch" type="search" class="form-control form-control-sm" style="max-width: 320px;" placeholder="Filtrar autor, año o tema...">
+      </div>
+      <div class="card shadow-sm border-0">
+        <ul id="refList" class="list-group list-group-flush" style="max-height: 460px; overflow-y: auto;">
+          <li class="list-group-item py-2 small ref-item">Adlakha, V., BehnamGhader, P., Lu, X. H., Meade, N., &amp; Reddy, S. (2024). Evaluating correctness and faithfulness of instruction-following models for question answering. Transactions of the Association for Computational Linguistics, 12, 681–699. https://doi.org/10.1162/tacl_a_00667</li>
+          <li class="list-group-item py-2 small ref-item">Anthropic. (2024, 25 de noviembre). Introducing the Model Context Protocol. https://www.anthropic.com/news/model-context-protocol</li>
+          <li class="list-group-item py-2 small ref-item">Asai, A., Wu, Z., Wang, Y., Sil, A., &amp; Hajishirzi, H. (2024). Self-RAG: Learning to retrieve, generate, and critique through self-reflection. The Twelfth International Conference on Learning Representations (ICLR 2024). https://doi.org/10.48550/arXiv.2310.11511</li>
+          <li class="list-group-item py-2 small ref-item">Barnett, S., Kurniawan, S., Thudumu, S., Brannelly, Z., &amp; Abdelrazek, M. (2024). Seven failure points when engineering a retrieval augmented generation system. Proceedings of the IEEE/ACM 3rd International Conference on AI Engineering – Software Engineering for AI, 194–199. https://doi.org/10.1145/3644815.3644945</li>
+          <li class="list-group-item py-2 small ref-item">Barrionuevo-Valenzuela, J., Calderón-González, D., Callejas, Z., &amp; Griol, D. (2026). Supporting human operators during customer service interactions with agentic-RAG. Proceedings of the 16th International Workshop on Spoken Dialogue System Technology, 348–356. https://aclanthology.org/2026.iwsds-1.35/</li>
+          <li class="list-group-item py-2 small ref-item">Chen, T., Wang, H., Chen, S., Yu, W., Ma, K., Zhao, X., Zhang, H., &amp; Yu, D. (2024). Dense X retrieval: What retrieval granularity should we use? Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, 15159–15177. https://doi.org/10.18653/v1/2024.emnlp-main.845</li>
+          <li class="list-group-item py-2 small ref-item">Cockburn, A. (2005). Hexagonal architecture (Ports and Adapters). Alistair.cockburn.us. https://alistair.cockburn.us/hexagonal-architecture/</li>
+          <li class="list-group-item py-2 small ref-item">Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., &amp; Tramèr, F. (2024). AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents. Advances in Neural Information Processing Systems, 37. https://arxiv.org/abs/2406.13352</li>
+          <li class="list-group-item py-2 small ref-item">Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., Metropolitansky, D., Osazuwa Ness, R., &amp; Larson, J. (2024). From local to global: A graph RAG approach to query-focused summarization. arXiv. https://doi.org/10.48550/arXiv.2404.16130</li>
+          <li class="list-group-item py-2 small ref-item">Es, S., James, J., Espinosa-Anke, L., &amp; Schockaert, S. (2024). RAGAs: Automated evaluation of retrieval augmented generation. Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (EACL 2024), 150–158. Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.eacl-demo.16</li>
+          <li class="list-group-item py-2 small ref-item">Feng, S., Patel, S., Wan, H., &amp; Joshi, S. (2021). MultiDoc2Dial: Modeling dialogues grounded in multiple documents. Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP 2021), 6162–6176. Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.emnlp-main.498</li>
+          <li class="list-group-item py-2 small ref-item">Feng, S., Wan, H., Gunasekara, C., Patel, S., Joshi, S., &amp; Lastras, L. (2020). doc2dial: A goal-oriented document-grounded dialogue dataset. Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP 2020), 8118–8128. Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.emnlp-main.652</li>
+          <li class="list-group-item py-2 small ref-item">Friel, R., Belyi, M., &amp; Sanyal, A. (2024). RAGBench: Explainable benchmark for retrieval-augmented generation systems. arXiv preprint arXiv:2407.11005. https://doi.org/10.48550/arXiv.2407.11005</li>
+          <li class="list-group-item py-2 small ref-item">Gao, L., Ma, X., Lin, J., &amp; Callan, J. (2023). Precise zero-shot dense retrieval without relevance labels. Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics, 1762–1777. https://doi.org/10.18653/v1/2023.acl-long.99</li>
+          <li class="list-group-item py-2 small ref-item">Gao, T., Yen, H., Yu, J., &amp; Chen, D. (2023). Enabling large language models to generate text with citations. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, 6465–6488. https://doi.org/10.18653/v1/2023.emnlp-main.398</li>
+          <li class="list-group-item py-2 small ref-item">Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y., Sun, J., Wang, M., &amp; Wang, H. (2024). Retrieval-augmented generation for large language models: A survey. arXiv. https://doi.org/10.48550/arXiv.2312.10997</li>
+          <li class="list-group-item py-2 small ref-item">Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., &amp; Fritz, M. (2023). Not what you&#x27;ve signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. En Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec 2023) (pp. 79–90). ACM. https://doi.org/10.1145/3605764.3623985</li>
+          <li class="list-group-item py-2 small ref-item">Guu, K., Lee, K., Tung, Z., Pasupat, P., &amp; Chang, M.-W. (2020). Retrieval augmented language model pre-training. En Proceedings of the 37th International Conference on Machine Learning (PMLR) (Vol. 119, pp. 3929–3938). https://proceedings.mlr.press/v119/guu20a.html</li>
+          <li class="list-group-item py-2 small ref-item">Hasan, M. M., Li, H., Fallahzadeh, E., Rajbahadur, G. K., Adams, B., &amp; Hassan, A. E. (2025). Model Context Protocol (MCP) at first glance: Studying the security and maintainability of MCP servers. arXiv. https://doi.org/10.48550/arXiv.2506.13538</li>
+          <li class="list-group-item py-2 small ref-item">Hou, X., Zhao, Y., Wang, S., &amp; Wang, H. (2026). Model Context Protocol (MCP): Landscape, security threats, and future research directions. ACM Transactions on Software Engineering and Methodology, 35(10), Artículo 302. https://doi.org/10.1145/3796519</li>
+          <li class="list-group-item py-2 small ref-item">International Organization for Standardization &amp; International Electrotechnical Commission. (2022). Information security, cybersecurity and privacy protection — Guidance on managing information security risks (ISO/IEC 27005:2022). ISO. https://www.iso.org/standard/80585.html</li>
+          <li class="list-group-item py-2 small ref-item">International Organization for Standardization &amp; International Electrotechnical Commission. (2023). Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model (ISO/IEC 25010:2023). ISO. https://www.iso.org/standard/78176.html</li>
+          <li class="list-group-item py-2 small ref-item">Izacard, G., &amp; Grave, E. (2021). Leveraging passage retrieval with generative models for open domain question answering. Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume (EACL 2021), 874–880. Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.eacl-main.74</li>
+          <li class="list-group-item py-2 small ref-item">Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. ACM Computing Surveys, 55(12), Artículo 248, 1–38. https://doi.org/10.1145/3571730</li>
+          <li class="list-group-item py-2 small ref-item">Jiang, Z., Xu, F. F., Gao, L., Sun, Z., Liu, Q., Dwivedi-Yu, J., Yang, Y., Callan, J., &amp; Neubig, G. (2023). Active retrieval augmented generation. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023), 7969–7992. Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.495</li>
+          <li class="list-group-item py-2 small ref-item">Johnson, J., Douze, M., &amp; Jégou, H. (2021). Billion-scale similarity search with GPUs. IEEE Transactions on Big Data, 7(3), 535–547. https://doi.org/10.1109/TBDATA.2019.2921572</li>
+          <li class="list-group-item py-2 small ref-item">Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., &amp; Yih, W.-t. (2020). Dense passage retrieval for open-domain question answering. Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP 2020), 6769–6781. Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.emnlp-main.550</li>
+          <li class="list-group-item py-2 small ref-item">Khattab, O., &amp; Zaharia, M. (2020). ColBERT: Efficient and effective passage search via contextualized late interaction over BERT. Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval, 39–48. https://doi.org/10.1145/3397271.3401075</li>
+          <li class="list-group-item py-2 small ref-item">Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33, 9459–9474. https://doi.org/10.48550/arXiv.2005.11401</li>
+          <li class="list-group-item py-2 small ref-item">Li, M., Zhao, Y., Yu, B., Song, F., Li, H., Yu, H., Li, Z., Huang, F., &amp; Li, Y. (2023). API-Bank: A comprehensive benchmark for tool-augmented LLMs. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023), 3102–3116. Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.187</li>
+          <li class="list-group-item py-2 small ref-item">Malkov, Y. A., &amp; Yashunin, D. A. (2020). Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. IEEE Transactions on Pattern Analysis and Machine Intelligence, 42(4), 824–836. https://doi.org/10.1109/TPAMI.2018.2889473</li>
+          <li class="list-group-item py-2 small ref-item">Microsoft. (s. f.). What is Azure Virtual Network? Microsoft Learn. https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview</li>
+          <li class="list-group-item py-2 small ref-item">Model Context Protocol. (2025). Model Context Protocol specification (2025-06-18). https://modelcontextprotocol.io/specification/2025-06-18</li>
+          <li class="list-group-item py-2 small ref-item">Modran, H. A. (2025). Leveraging RAG with ACP &amp; MCP for adaptive intelligent tutoring. Applied Sciences, 15(21), Artículo 11443. https://doi.org/10.3390/app152111443</li>
+          <li class="list-group-item py-2 small ref-item">Muennighoff, N., Tazi, N., Magne, L., &amp; Reimers, N. (2023). MTEB: Massive Text Embedding Benchmark. Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2023), 2014–2037. Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.eacl-main.148</li>
+          <li class="list-group-item py-2 small ref-item">National Institute of Standards and Technology. (2020). Security and privacy controls for information systems and organizations (NIST Special Publication 800-53, Rev. 5). U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-53r5</li>
+          <li class="list-group-item py-2 small ref-item">Nogueira, R., Jiang, Z., Pradeep, R., &amp; Lin, J. (2020). Document ranking with a pretrained sequence-to-sequence model. Findings of the Association for Computational Linguistics: EMNLP 2020, 708–718. Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.findings-emnlp.63</li>
+          <li class="list-group-item py-2 small ref-item">Qin, Y., Liang, S., Ye, Y., Zhu, K., Yan, L., Lu, Y., Lin, Y., Cong, X., Tang, X., Qian, B., Zhao, S., Hong, L., Tian, R., Xie, R., Zhou, J., Gerstein, M., Li, D., Liu, Z., &amp; Sun, M. (2024). ToolLLM: Facilitating large language models to master 16000+ real-world APIs. The Twelfth International Conference on Learning Representations (ICLR 2024). https://openreview.net/forum?id=dHng2O0Jjr</li>
+          <li class="list-group-item py-2 small ref-item">Ribeiro, M. T., Wu, T., Guestrin, C., &amp; Singh, S. (2020). Beyond accuracy: Behavioral testing of NLP models with CheckList. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), 4902–4912. Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.442</li>
+          <li class="list-group-item py-2 small ref-item">Robertson, S., &amp; Zaragoza, H. (2009). The probabilistic relevance framework: BM25 and beyond. Foundations and Trends in Information Retrieval, 3(4), 333–389. https://doi.org/10.1561/1500000019</li>
+          <li class="list-group-item py-2 small ref-item">Saad-Falcon, J., Khattab, O., Potts, C., &amp; Zaharia, M. (2024). ARES: An automated evaluation framework for retrieval-augmented generation systems. Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics, 338–354. https://doi.org/10.18653/v1/2024.naacl-long.20</li>
+          <li class="list-group-item py-2 small ref-item">Schick, T., Dwivedi-Yu, J., Dessì, R., Raileanu, R., Lomeli, M., Zettlemoyer, L., Cancedda, N., &amp; Scialom, T. (2023). Toolformer: Language models can teach themselves to use tools. Advances in Neural Information Processing Systems, 36, 68539–68551. https://doi.org/10.48550/arXiv.2302.04761</li>
+          <li class="list-group-item py-2 small ref-item">Shuster, K., Poff, S., Chen, M., Kiela, D., &amp; Weston, J. (2021). Retrieval augmentation reduces hallucination in conversation. Findings of the Association for Computational Linguistics: EMNLP 2021, 3784–3803. Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.findings-emnlp.320</li>
+          <li class="list-group-item py-2 small ref-item">Spring Security. (s. f.). In-memory authentication. Spring. https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/in-memory.html</li>
+          <li class="list-group-item py-2 small ref-item">Tailscale. (s. f.). Access controls. https://tailscale.com/kb/1018/acls</li>
+          <li class="list-group-item py-2 small ref-item">Yan, S.-Q., Gu, J.-C., Zhu, Y., &amp; Ling, Z.-H. (2024). Corrective retrieval augmented generation. arXiv preprint arXiv:2401.15884. https://doi.org/10.48550/arXiv.2401.15884</li>
+          <li class="list-group-item py-2 small ref-item">Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. The Eleventh International Conference on Learning Representations (ICLR 2023). https://doi.org/10.48550/arXiv.2210.03629</li>
+          <li class="list-group-item py-2 small ref-item">Zhan, Q., Liang, Z., Ying, Z., &amp; Kang, D. (2024). InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents. Findings of the Association for Computational Linguistics: ACL 2024, 10471–10506. Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.findings-acl.624</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-light py-4 text-center small">
+    <div class="container">
+      <div>Chatbot RAG + MCP con ProjectSevera · Sistemas Operativos I · Universidad Privada de Tacna · 2026-II</div>
+      <div class="text-secondary mt-1">Sitio construido con HTML5, CSS3 y Bootstrap 5.3.3 autoalojado · <a href="https://github.com/Adi-upt/FUENTE-SOI" class="link-info" target="_blank" rel="noopener noreferrer">Adi-upt/FUENTE-SOI</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('refSearch').addEventListener('input', function (e) {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.ref-item').forEach(function (el) {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

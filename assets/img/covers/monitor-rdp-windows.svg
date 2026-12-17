@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Monitor de conexiones RDP en Windows">
+  <title>Monitor de conexiones RDP en Windows</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="633.5" y="58.0" width="333" height="44" rx="22.0" fill="#DBEAFE"/>
+  <text x="800" y="87.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Monitor de sesiones RDP</text>
+  <rect x="85.0" y="175.0" width="170" height="110" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M144,285.0 L136,311.0 L204,311.0 L196,285.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+  <rect x="101.0" y="191.0" width="138" height="78" rx="6" fill="#EFF6FF"/>
+  <rect x="111.0" y="201.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <rect x="141.0" y="201.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <rect x="171.0" y="201.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <line x1="270" y1="230" x2="470" y2="410" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M454.6,405.5 L470,410 L463.9,395.2" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="85.0" y="375.0" width="170" height="110" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M144,485.0 L136,511.0 L204,511.0 L196,485.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+  <rect x="101.0" y="391.0" width="138" height="78" rx="6" fill="#EFF6FF"/>
+  <rect x="111.0" y="401.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <rect x="141.0" y="401.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <rect x="171.0" y="401.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <line x1="270" y1="430" x2="470" y2="450" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M455.0,455.5 L470,450 L456.4,441.6" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="85.0" y="575.0" width="170" height="110" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M144,685.0 L136,711.0 L204,711.0 L196,685.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+  <rect x="101.0" y="591.0" width="138" height="78" rx="6" fill="#EFF6FF"/>
+  <rect x="111.0" y="601.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <rect x="141.0" y="601.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <rect x="171.0" y="601.0" width="20" height="20" rx="4" fill="#60A5FA"/>
+  <line x1="270" y1="630" x2="470" y2="490" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M462.2,504.0 L470,490 L454.2,492.6" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="370" y="200" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">RDP · 3389</text>
+  <rect x="485.0" y="350.0" width="150" height="200" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="497.0" y="366.0" width="126" height="50.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="513.0" cy="391.3333333333333" r="5" fill="#60A5FA"/>
+  <line x1="529.0" y1="391.3333333333333" x2="611.0" y2="391.3333333333333" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="497.0" y="424.6666666666667" width="126" height="50.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="513.0" cy="450.0" r="5" fill="#60A5FA"/>
+  <line x1="529.0" y1="450.0" x2="611.0" y2="450.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="497.0" y="483.3333333333333" width="126" height="50.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="513.0" cy="508.66666666666663" r="5" fill="#60A5FA"/>
+  <line x1="529.0" y1="508.66666666666663" x2="611.0" y2="508.66666666666663" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="560" y="584.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Windows Server</text>
+  <path d="M740.0,225.0 L830.0,225.0 L860.0,255.0 L860.0,375.0 L740.0,375.0 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="758.0" y1="271.0" x2="842.0" y2="271.0" stroke="#60A5FA" stroke-width="6" stroke-linecap="round" opacity="1"/>
+  <line x1="758.0" y1="293.0" x2="842.0" y2="293.0" stroke="#60A5FA" stroke-width="6" stroke-linecap="round" opacity="1"/>
+  <line x1="758.0" y1="315.0" x2="842.0" y2="315.0" stroke="#60A5FA" stroke-width="6" stroke-linecap="round" opacity="1"/>
+  <line x1="758.0" y1="337.0" x2="818.0" y2="337.0" stroke="#60A5FA" stroke-width="6" stroke-linecap="round" opacity="1"/>
+  <text x="800" y="409.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Eventos 4624 / 4778</text>
+  <path d="M635,420 C687.5,420 687.5,320 740,320" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <polygon points="851.6,553.8 851.6,566.2 839.1,570.9 835.3,579.9 840.9,592.1 832.1,600.9 819.9,595.3 810.9,599.1 806.2,611.6 793.8,611.6 789.1,599.1 780.1,595.3 767.9,600.9 759.1,592.1 764.7,579.9 760.9,570.9 748.4,566.2 748.4,553.8 760.9,549.1 764.7,540.1 759.1,527.9 767.9,519.1 780.1,524.7 789.1,520.9 793.8,508.4 806.2,508.4 810.9,520.9 819.9,524.7 832.1,519.1 840.9,527.9 835.3,540.1 839.1,549.1" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="800" cy="560" r="16.64" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <text x="800" y="650" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Colector</text>
+  <path d="M635,480 C691.5,480 691.5,560 748,560" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M990.2,452.8 L990.2,433.0 A19.8,19.8 0 0 1 1029.8,433.0 L1029.8,452.8" fill="none" stroke="#1D4ED8" stroke-width="6.3"/>
+  <rect x="977.6" y="451.0" width="64.8" height="52.2" rx="9.0" fill="#1D4ED8"/>
+  <circle cx="1010" cy="474.4" r="7.2" fill="#FFFFFF"/>
+  <text x="1010" y="560" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">API · mTLS</text>
+  <path d="M852,560 C910.0,560 910.0,470 968,470" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M860,300 C914.0,300 914.0,450 968,450" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="1140.0" y="335.0" width="300" height="190" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M1264,525.0 L1256,551.0 L1324,551.0 L1316,525.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+  <polyline points="1156,477 1201,438 1245,454 1290,398 1335,422 1379,375 1424,406" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="1156.0" y1="509.0" x2="1424.0" y2="509.0" stroke="#DBEAFE" stroke-width="3"/>
+  <text x="1290" y="585.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Tablero de correlación</text>
+  <line x1="1052" y1="460" x2="1138" y2="440" stroke="#60A5FA" stroke-width="5" stroke-linecap="round" opacity="1"/>
+  <rect x="1183.0" y="669.0" width="214" height="42" rx="21.0" fill="#DBEAFE"/>
+  <text x="1290" y="697.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Acceso con TOTP</text>
+  <rect x="447.5" y="699.0" width="225" height="42" rx="21.0" fill="#DBEAFE"/>
+  <text x="560" y="727.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">4 VLAN filtradas</text>
+</svg>

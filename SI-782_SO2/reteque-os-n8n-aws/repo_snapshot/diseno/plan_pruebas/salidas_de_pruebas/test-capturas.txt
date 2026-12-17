@@ -1,0 +1,1 @@
+Capturas de Yape: asociada al pedido, sin pedido identificable, varios pedidos posibles, evento repetido, archivo inválido, recarga del panel y acceso solo del personal: PASS

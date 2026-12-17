@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N8N_SO2 · RETEQUE-OS (SIMAP-R) · Sistemas Operativos II</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#12101c;--lienzo:#181526;--panel:#211d33;--borde:#37314f;--texto:#eeeaf8;--suave:#a9a2c3;--n8n:#ea4b71;--coral:#ff6d5a;--verde:#2ecc8f}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background-color:var(--fondo);background-image:radial-gradient(rgba(169,162,195,.16) 1px,transparent 1px);background-size:22px 22px;color:var(--texto);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.barra{position:sticky;top:0;z-index:10;background:rgba(18,16,28,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
+.barra .container{display:flex;align-items:center;gap:1rem;padding-block:.7rem;flex-wrap:wrap}
+.marca{font-weight:800;text-decoration:none;color:var(--texto);margin-right:auto}
+.marca i{font-style:normal;color:var(--n8n)}
+.barra nav a{color:var(--suave);text-decoration:none;font-size:.88rem;margin-right:1rem}
+.barra nav a:hover{color:var(--coral)}
+.activo{font-size:.78rem;color:var(--verde);display:flex;align-items:center;gap:.4rem}
+.activo::before{content:"";width:30px;height:16px;border-radius:20px;background:radial-gradient(circle at 22px 8px,#fff 6px,var(--verde) 7px)}
+.btn-n8n{background:var(--coral);border:0;color:#fff;font-weight:700;border-radius:8px;padding:.55rem 1.1rem;display:inline-flex;gap:.5rem;align-items:center;text-decoration:none}
+.btn-n8n:hover{background:var(--n8n);color:#fff}
+.btn-linea{border:1px solid var(--borde);color:var(--texto);border-radius:8px;padding:.55rem 1.1rem;text-decoration:none;background:var(--panel)}
+.btn-linea:hover{border-color:var(--coral);color:#fff}
+.portada{padding:4.5rem 0 2.5rem;text-align:center}
+.portada h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;background:linear-gradient(95deg,#fff 20%,var(--coral),var(--n8n));-webkit-background-clip:text;background-clip:text;color:transparent}
+.portada h2{font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:600}
+.portada p{color:var(--suave)}
+section{padding:3.5rem 0}
+.titulo{font-weight:800;margin-bottom:1.6rem;display:flex;align-items:center;gap:.7rem}
+.titulo::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--n8n);box-shadow:0 0 18px var(--n8n)}
+.lienzo{position:relative;background-color:var(--lienzo);background-image:radial-gradient(rgba(169,162,195,.22) 1px,transparent 1px);background-size:18px 18px;border:1px solid var(--borde);border-radius:18px;padding:2rem;display:grid;grid-template-columns:150px 1fr;gap:5rem;align-items:center}
+.lienzo svg.cables{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cables path{fill:none;stroke:#6b6488;stroke-width:2.2;transition:stroke .3s}
+.cables path.ok{stroke:var(--verde);stroke-dasharray:7 6;animation:corre .8s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-13}}
+.nodo{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--texto);position:relative;z-index:1}
+.cuadro{width:66px;height:66px;display:grid;place-items:center;font-size:1.8rem;color:var(--c,var(--coral));background:var(--panel);border:2px solid #6b6488;border-radius:14px;position:relative;transition:.3s}
+.disparador .cuadro{border-radius:34px 14px 14px 34px}
+.nodo:hover .cuadro{border-color:var(--c,var(--coral));transform:translateY(-3px);box-shadow:0 0 22px color-mix(in srgb,var(--c,#ff6d5a) 55%,transparent)}
+.cuadro::after{content:"✓";position:absolute;right:3px;bottom:0;font-size:.85rem;font-weight:800;color:var(--verde);opacity:0}
+.nodo.ok .cuadro{border-color:var(--verde)}
+.nodo.ok .cuadro::after{opacity:1}
+.nom{font-size:.82rem;font-weight:700;margin-top:.45rem}
+.ramas{display:flex;flex-direction:column;gap:1.4rem}
+.rama{display:grid;grid-template-columns:130px 1fr;gap:3.5rem;align-items:center}
+.hijos{display:flex;flex-wrap:wrap;gap:.5rem}
+.hijo{position:relative;z-index:1;background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--c);border-radius:9px;padding:.45rem .85rem;font:.85rem ui-monospace,Consolas,monospace;color:var(--texto);text-decoration:none;transition:.2s}
+.hijo:hover{transform:translateY(-3px);border-color:var(--c);color:#fff}
+.panel{height:100%;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--borde);border-radius:14px;overflow:hidden;transition:.25s}
+.panel:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.panel header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border-top:4px solid var(--c);border-bottom:1px solid var(--borde)}
+.mini{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-size:1.15rem}
+.panel code{color:var(--texto);font-size:.82rem;overflow-wrap:anywhere}
+.panel p{padding:.9rem 1rem 0;color:var(--suave);font-size:.92rem;flex:1}
+.panel footer{padding:0 1rem 1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.panel footer a{font-size:.8rem;font-weight:700;text-decoration:none;color:#fff;border:1px solid var(--c);border-radius:20px;padding:.25rem .8rem}
+.panel footer a:hover{background:var(--c);color:#14111f}
+.plano header b{font-size:.95rem}
+.zoom{border:0;padding:.5rem;background:#f7f5f2;cursor:zoom-in;flex:1;display:grid;align-items:center}
+.zoom img{width:100%}
+.visor{border:0;padding:0;background:transparent;max-width:97vw;max-height:95vh}
+.visor::backdrop{background:rgba(8,6,16,.93)}
+.visor img{max-width:97vw;max-height:93vh;cursor:zoom-out}
+figure a{display:block;border:1px solid var(--borde);border-radius:14px;overflow:hidden;background:#fff}
+figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;transition:transform .35s}
+figure a:hover img{transform:scale(1.07)}
+figcaption{text-align:center;color:var(--suave);font-size:.85rem;margin-top:.5rem}
+.vivo,.autor{display:flex;align-items:center;gap:.9rem;background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:1rem;text-decoration:none;color:var(--texto);height:100%}
+.vivo{font-size:1rem}
+.vivo>.ico{font-size:1.5rem;color:var(--coral);flex:none}
+.vivo:hover{border-color:var(--coral);color:#fff}
+.vivo small,.autor small{display:block;color:var(--suave)}
+.autores{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem}
+.autor>span{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:800;background:linear-gradient(135deg,var(--coral),var(--n8n))}
+.autor b{font-size:.92rem}
+.js .ver{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s}
+.js .ver.visto{opacity:1;transform:none}
+footer.pie{border-top:1px solid var(--borde);color:var(--suave);padding:1.5rem 0;text-align:center}
+footer.pie a{color:var(--coral)}
+@media(max-width:820px){.barra nav,.activo{display:none}.lienzo{grid-template-columns:1fr;gap:1.5rem;padding:1.2rem}.cables{display:none}.rama{grid-template-columns:100px 1fr;gap:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cables path.ok{animation:none}.js .ver{opacity:1;transform:none;transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-plano" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6"/><rect x="14" y="15" width="7" height="6"/><path d="M6.5 9v9H14"/></symbol><symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol><symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z"/></symbol><symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 21h8M12 16v5"/></symbol><symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol></svg>
+<div class="barra"><div class="container">
+<a class="marca" href="#inicio">N8N<i>_SO2</i></a>
+<nav><a href="#estructura">Estructura</a><a href="#diagramas">Diagramas</a><a href="#cosas">Dónde está cada cosa</a><a href="#flujos">Flujos</a><a href="#linea">En línea</a></nav>
+<span class="activo">Activo</span>
+<a class="btn-linea" href="https://github.com/Yerrytc/N8N_SO2">GitHub</a>
+</div></div>
+
+<header id="inicio" class="portada"><div class="container">
+<h1>N8N_SO2</h1>
+<h2>Proyecto final: RETEQUE-OS (SIMAP-R), Sistemas Operativos II</h2>
+<p>Universidad Privada de Tacna, Ingeniería de Sistemas. Docente: Dr. Renzo Alberto Taco Coayla.</p>
+<div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+<button class="btn-n8n" data-ejecutar><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Ejecutar flujo</button>
+<a class="btn-linea" href="https://github.com/Yerrytc/N8N_SO2">Ver repositorio</a></div>
+</div></header>
+
+<main class="container">
+<section class="pt-2"><h3 class="titulo">Autores</h3><div class="autores"><div class="autor ver"><span>DP</span><div><b>Dongo Palza, Manuel Andree</b><small></small></div></div><div class="autor ver"><span>FC</span><div><b>Flores Chino, Milton H.</b><small></small></div></div><div class="autor ver"><span>HR</span><div><b>Halanocca Rojas, Usher Damiron</b><small></small></div></div><div class="autor ver"><span>HC</span><div><b>Hinojosa Calloapaza, Kevin Elvis</b><small></small></div></div><div class="autor ver"><span>TC</span><div><b>Tarqui Collatupa, Yerry Maycol</b><small></small></div></div></div></section>
+
+<section id="estructura"><h3 class="titulo">Estructura</h3>
+<div class="lienzo" id="lienzo"><svg class="cables" aria-hidden="true"></svg>
+<a class="nodo disparador" href="https://github.com/Yerrytc/N8N_SO2"><span class="cuadro"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="nom">./ proyecto</span></a>
+<div class="ramas"><div class="rama" style="--c:#7c5cff"><a class="nodo principal" href="https://github.com/Yerrytc/N8N_SO2/tree/main/investigacion"><span class="cuadro"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg></span><span class="nom">investigacion/</span></a><div class="hijos"><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/blob/main/investigacion/informe.pdf">informe.pdf</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/investigacion/articulos">articulos/</a></div></div><div class="rama" style="--c:#2bb3ff"><a class="nodo principal" href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno"><span class="cuadro"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><span class="nom">diseno/</span></a><div class="hijos"><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/arquitectura">arquitectura/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/diagramas">diagramas/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/requerimientos">requerimientos/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/plan_pruebas">plan_pruebas/</a></div></div><div class="rama" style="--c:#ff9a3d"><a class="nodo principal" href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion"><span class="cuadro"><svg class="ico" aria-hidden="true"><use href="#i-codigo"/></svg></span><span class="nom">implementacion/</span></a><div class="hijos"><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/codigo">codigo/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/scripts">scripts/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/configuraciones">configuraciones/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/evidencias">evidencias/</a></div></div><div class="rama" style="--c:#2ecc8f"><a class="nodo principal" href="https://github.com/Yerrytc/N8N_SO2/tree/main/manuales"><span class="cuadro"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg></span><span class="nom">manuales/</span></a><div class="hijos"><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/manuales/usuario">usuario/</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/manuales/tecnico">tecnico/</a></div></div><div class="rama" style="--c:#ea4b71"><a class="nodo principal" href="https://github.com/Yerrytc/N8N_SO2/tree/main/presentacion"><span class="cuadro"><svg class="ico" aria-hidden="true"><use href="#i-pantalla"/></svg></span><span class="nom">presentacion/</span></a><div class="hijos"><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/blob/main/presentacion/RETEQUE-OS_Exposicion_Final.pdf">exposición</a><a class="hijo" href="https://github.com/Yerrytc/N8N_SO2/tree/main/presentacion/video">video/</a></div></div></div></div></section>
+
+<section id="diagramas"><h3 class="titulo">Diagramas</h3><div class="row g-3"><div class="col-12 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Arquitectura e infraestructura</b></header><button class="zoom" aria-label="Ampliar Arquitectura e infraestructura"><img src="diseno/diagramas/01-infraestructura.png" alt="Diagrama: Arquitectura e infraestructura" loading="lazy"></button></article></div><div class="col-lg-6 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Red</b></header><button class="zoom" aria-label="Ampliar Red"><img src="diseno/diagramas/06-red.png" alt="Diagrama: Red" loading="lazy"></button></article></div><div class="col-lg-6 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Despliegue</b></header><button class="zoom" aria-label="Ampliar Despliegue"><img src="diseno/diagramas/07-despliegue.png" alt="Diagrama: Despliegue" loading="lazy"></button></article></div><div class="col-lg-6 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Flujo de un pedido</b></header><button class="zoom" aria-label="Ampliar Flujo de un pedido"><img src="diseno/diagramas/02-flujo-de-un-pedido.png" alt="Diagrama: Flujo de un pedido" loading="lazy"></button></article></div><div class="col-lg-6 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Agente de IA y sus límites</b></header><button class="zoom" aria-label="Ampliar Agente de IA y sus límites"><img src="diseno/diagramas/03-agente-ia-y-limites.png" alt="Diagrama: Agente de IA y sus límites" loading="lazy"></button></article></div><div class="col-lg-6 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Flujos de n8n</b></header><button class="zoom" aria-label="Ampliar Flujos de n8n"><img src="diseno/diagramas/04-flujos-de-n8n.png" alt="Diagrama: Flujos de n8n" loading="lazy"></button></article></div><div class="col-lg-6 ver"><article class="panel plano" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><b>Línea de tiempo del despliegue</b></header><button class="zoom" aria-label="Ampliar Línea de tiempo del despliegue"><img src="diseno/diagramas/05-linea-de-tiempo-del-despliegue.png" alt="Diagrama: Línea de tiempo del despliegue" loading="lazy"></button></article></div></div></section>
+
+<section id="cosas"><h3 class="titulo">Dónde está cada cosa</h3><div class="row g-3"><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#7c5cff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg></span><code>investigacion/</code></header><p>Informe del proyecto (81 páginas)</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/investigacion/informe.pdf">PDF</a><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/investigacion/informe.docx">Word</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#7c5cff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg></span><code>investigacion/articulos/</code></header><p>Artículo IMRD (85 páginas) y los 40 artículos de investigación sobre n8n</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.pdf">PDF</a><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.docx">Word</a><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/investigacion/articulos">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><code>diseno/arquitectura/</code></header><p>Arquitectura del sistema y diseño del despliegue de n8n</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/arquitectura">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><code>diseno/diagramas/</code></header><p>7 diagramas: arquitectura, red, despliegue, flujo de un pedido, agente de IA, flujos de n8n y línea de tiempo</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/diagramas">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><code>diseno/requerimientos/</code></header><p>Cumplimiento de requerimientos</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/requerimientos">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#2bb3ff"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-plano"/></svg></span><code>diseno/plan_pruebas/</code></header><p>Pruebas automatizadas y la salida de su ejecución</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/diseno/plan_pruebas">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#ff9a3d"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-codigo"/></svg></span><code>implementacion/codigo/</code></header><p>Código fuente: API, panel, web, app Android y flujos de n8n</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/codigo">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#ff9a3d"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-codigo"/></svg></span><code>implementacion/scripts/</code></header><p>Scripts de instalación y configuración en AWS</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/scripts">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#ff9a3d"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-codigo"/></svg></span><code>implementacion/configuraciones/</code></header><p>Docker Compose, Caddyfile, Dockerfile y Supabase</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/configuraciones">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#ff9a3d"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-codigo"/></svg></span><code>implementacion/evidencias/</code></header><p>Capturas del despliegue, cronograma y enlaces del sistema en línea</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/implementacion/evidencias">Carpeta</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#2ecc8f"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg></span><code>manuales/usuario/</code></header><p>Manual de usuario (83 páginas)</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.pdf">PDF</a><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.docx">Word</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#2ecc8f"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg></span><code>manuales/tecnico/</code></header><p>Manual de despliegue (90 páginas)</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.pdf">PDF</a><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.docx">Word</a></footer></article></div><div class="col-md-6 col-lg-4 ver"><article class="panel" style="--c:#ea4b71"><header><span class="mini"><svg class="ico" aria-hidden="true"><use href="#i-pantalla"/></svg></span><code>presentacion/</code></header><p>Exposición final (20 diapositivas) y video</p><footer><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/presentacion/RETEQUE-OS_Exposicion_Final.pdf">PDF</a><a href="https://github.com/Yerrytc/N8N_SO2/tree/main/presentacion/video">Video</a></footer></article></div></div></section>
+
+<section id="flujos"><h3 class="titulo">Flujos en n8n</h3><div class="row g-3"><div class="col-md-4 ver"><figure><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/implementacion/evidencias/8.4_Capturas_n8n_WAHA/07-n8n-flujo-pedidos-por-whatsapp-22-nodos.jpg"><img src="implementacion/evidencias/8.4_Capturas_n8n_WAHA/07-n8n-flujo-pedidos-por-whatsapp-22-nodos.jpg" alt="Pedidos por WhatsApp · 22 nodos" loading="lazy"></a><figcaption>Pedidos por WhatsApp · 22 nodos</figcaption></figure></div><div class="col-md-4 ver"><figure><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/implementacion/evidencias/8.4_Capturas_n8n_WAHA/10-n8n-flujo-despacho-al-motorizado-15-nodos.jpg"><img src="implementacion/evidencias/8.4_Capturas_n8n_WAHA/10-n8n-flujo-despacho-al-motorizado-15-nodos.jpg" alt="Despacho al motorizado · 15 nodos" loading="lazy"></a><figcaption>Despacho al motorizado · 15 nodos</figcaption></figure></div><div class="col-md-4 ver"><figure><a href="https://github.com/Yerrytc/N8N_SO2/blob/main/implementacion/evidencias/8.4_Capturas_n8n_WAHA/17-n8n-resumen-25-ejecuciones-0-fallidas-y-flujo-de-errores.jpg"><img src="implementacion/evidencias/8.4_Capturas_n8n_WAHA/17-n8n-resumen-25-ejecuciones-0-fallidas-y-flujo-de-errores.jpg" alt="Ejecuciones y flujo de errores" loading="lazy"></a><figcaption>Ejecuciones y flujo de errores</figcaption></figure></div></div></section>
+
+<section id="linea"><h3 class="titulo">En línea</h3><div class="row g-3"><div class="col-sm-6 col-lg-4 ver"><a class="vivo" href="https://api.IP-PUBLICA.sslip.io/"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg><div><b>Tienda web</b><small>Pedidos de los clientes</small></div></a></div><div class="col-sm-6 col-lg-4 ver"><a class="vivo" href="https://api.IP-PUBLICA.sslip.io/admin"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg><div><b>Panel</b><small>Administración y caja (requiere cuenta)</small></div></a></div><div class="col-sm-6 col-lg-4 ver"><a class="vivo" href="https://api.IP-PUBLICA.sslip.io/retequenos.apk"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg><div><b>App Android</b><small>Descarga del APK</small></div></a></div><div class="col-sm-6 col-lg-4 ver"><a class="vivo" href="https://n8n.IP-PUBLICA.sslip.io/"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg><div><b>n8n</b><small>Flujos de automatización (requiere cuenta)</small></div></a></div><div class="col-sm-6 col-lg-4 ver"><a class="vivo" href="https://github.com/miltom123/RETEQUE-OS/tree/despliegue-aws"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg><div><b>Código original</b><small>miltom123/RETEQUE-OS, rama despliegue-aws</small></div></a></div><div class="col-sm-6 col-lg-4 ver"><a class="vivo" href="https://github.com/Yerrytc/N8N_SO2/blob/main/implementacion/evidencias/sistema_en_linea/LINKS.txt"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg><div><b>Todos los enlaces</b><small>LINKS.txt del proyecto</small></div></a></div></div></section>
+</main>
+
+<dialog class="visor" id="visor"><img alt=""></dialog>
+<footer class="pie">UPT · Sistemas Operativos II · 2026 · <a href="https://github.com/Yerrytc/N8N_SO2">github.com/Yerrytc/N8N_SO2</a></footer>
+<script>
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lienzo = document.getElementById('lienzo'), svg = lienzo.querySelector('svg.cables');
+const inicio = lienzo.querySelector('.disparador'), ramas = [...lienzo.querySelectorAll('.rama')];
+let cables = [];
+// Cables curvos entre nodos, como en el editor de n8n
+function dibujar() {
+  const base = lienzo.getBoundingClientRect();
+  const punto = (el, lado) => {
+    const r = el.getBoundingClientRect();
+    return [(lado ? r.right : r.left) - base.left, r.top + r.height / 2 - base.top];
+  };
+  const curva = (a, b) => {
+    const m = (a[0] + b[0]) / 2;
+    return `M${a} C${m},${a[1]} ${m},${b[1]} ${b}`;
+  };
+  const estados = cables.map(c => c.classList.contains('ok'));
+  svg.innerHTML = ramas.map(r => {
+    const caja = r.querySelector('.cuadro'), hijos = r.querySelector('.hijos');
+    return `<path d="${curva(punto(inicio.querySelector('.cuadro'), 1), punto(caja, 0))}"/>` +
+           `<path d="${curva(punto(caja, 1), punto(hijos, 0))}"/>`;
+  }).join('');
+  cables = [...svg.querySelectorAll('path')];
+  cables.forEach((c, i) => c.classList.toggle('ok', !!estados[i]));
+}
+let turnos = [];
+function ejecutar() {
+  turnos.forEach(clearTimeout);
+  turnos = [];
+  lienzo.querySelectorAll('.ok').forEach(e => e.classList.remove('ok'));
+  const paso = quieto ? 0 : 420;
+  inicio.classList.add('ok');
+  ramas.forEach((r, i) => turnos.push(setTimeout(() => {
+    cables[2 * i]?.classList.add('ok');
+    turnos.push(setTimeout(() => {
+      r.querySelector('.nodo').classList.add('ok');
+      cables[2 * i + 1]?.classList.add('ok');
+    }, paso / 2));
+  }, paso * (i + 1))));
+}
+new ResizeObserver(dibujar).observe(lienzo);
+document.fonts.ready.then(dibujar);
+dibujar();
+setTimeout(ejecutar, 600);
+document.querySelectorAll('[data-ejecutar]').forEach(b => b.addEventListener('click', () => {
+  lienzo.scrollIntoView({ block: 'center' });
+  ejecutar();
+}));
+const visor = document.getElementById('visor');
+document.querySelectorAll('.zoom img').forEach(i => i.parentElement.addEventListener('click', () => {
+  visor.firstElementChild.src = i.src;
+  visor.firstElementChild.alt = i.alt;
+  visor.showModal();
+}));
+visor.addEventListener('click', () => visor.close());
+const vista = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visto'); vista.unobserve(e.target); }
+}));
+document.querySelectorAll('.ver').forEach(e => vista.observe(e));
+</script>
+</body>
+</html>

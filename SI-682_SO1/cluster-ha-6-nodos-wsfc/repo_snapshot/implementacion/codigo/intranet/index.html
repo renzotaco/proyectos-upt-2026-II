@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio | Intranet - Municipalidad X</title>
+<meta name="description" content="Intranet institucional de la Municipalidad X, distrito de Tacna. Comunicados, directorio, servicios y documentos para los trabajadores.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="comunicados.html">Comunicados</a></li>
+      <li><a href="directorio.html">Directorio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="documentos.html">Documentos</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="mesa-ayuda.html">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <section class="bienvenida">
+      <h1>Bienvenido a la intranet municipal</h1>
+      <p>Comunicados, servicios y documentos para los trabajadores de las 10 &aacute;reas.</p>
+    </section>
+
+    <!-- Accesos rapidos -->
+    <h2 class="sr-only">Accesos r&aacute;pidos</h2>
+    <div class="rejilla rejilla--4" style="margin-bottom: 22px;">
+      <a class="acceso acceso--destacado" href="servicios.html#tramite">
+        <span class="acceso__titulo">Tr&aacute;mite documentario</span>
+        <span class="acceso__detalle">Registrar y consultar expedientes</span>
+        <span class="acceso__dato">http://tramite</span>
+      </a>
+      <a class="acceso" href="servicios.html#archivos">
+        <span class="acceso__titulo">Archivos del &aacute;rea</span>
+        <span class="acceso__detalle">Carpetas compartidas</span>
+        <span class="acceso__dato">\\ARCHIVOS</span>
+      </a>
+      <a class="acceso" href="servicios.html#impresion">
+        <span class="acceso__titulo">Impresi&oacute;n</span>
+        <span class="acceso__detalle">Colas de impresi&oacute;n por &aacute;rea</span>
+        <span class="acceso__dato">\\IMPRESION</span>
+      </a>
+      <a class="acceso" href="mesa-ayuda.html">
+        <span class="acceso__titulo">Mesa de ayuda</span>
+        <span class="acceso__detalle">Soporte de la oficina de TI</span>
+        <span class="acceso__dato">Anexo 110</span>
+      </a>
+    </div>
+
+    <div class="rejilla rejilla--principal">
+
+      <!-- Columna izquierda -->
+      <div class="pila">
+
+        <section class="tarjeta" aria-labelledby="t-comunicados">
+          <div class="tarjeta__cabecera">
+            <h2 id="t-comunicados">&Uacute;ltimos comunicados</h2>
+            <a class="enlace-ver" href="comunicados.html">Ver todos</a>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <div class="comunicados">
+
+              <article class="comunicado">
+                <div class="comunicado__fecha">
+                  <span class="comunicado__dia">10</span>
+                  <span class="comunicado__mes">dic</span>
+                </div>
+                <div>
+                  <h3 class="comunicado__titulo">Mantenimiento programado de servidores</h3>
+                  <p class="comunicado__texto">
+                    Tecnolog&iacute;as de la Informaci&oacute;n. El s&aacute;bado 12 de diciembre, de 14:00 a 16:00,
+                    habr&aacute; cortes breves de red, impresi&oacute;n y tr&aacute;mite documentario.
+                  </p>
+                </div>
+              </article>
+
+              <article class="comunicado">
+                <div class="comunicado__fecha">
+                  <span class="comunicado__dia">07</span>
+                  <span class="comunicado__mes">dic</span>
+                </div>
+                <div>
+                  <h3 class="comunicado__titulo">Cierre de recepci&oacute;n de expedientes 2026</h3>
+                  <p class="comunicado__texto">
+                    Tr&aacute;mite Documentario. La &uacute;ltima fecha de ingreso de expedientes del ejercicio
+                    2026 es el 30 de diciembre, hasta las 16:00.
+                  </p>
+                </div>
+              </article>
+
+              <article class="comunicado">
+                <div class="comunicado__fecha">
+                  <span class="comunicado__dia">03</span>
+                  <span class="comunicado__mes">dic</span>
+                </div>
+                <div>
+                  <h3 class="comunicado__titulo">Actualizaci&oacute;n de datos del personal</h3>
+                  <p class="comunicado__texto">
+                    Recursos Humanos. Presentar la ficha de actualizaci&oacute;n antes del 18 de diciembre
+                    en la oficina de personal.
+                  </p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="t-directorio">
+          <div class="tarjeta__cabecera">
+            <h2 id="t-directorio">Directorio</h2>
+            <a class="enlace-ver" href="directorio.html">Ver las 10 &aacute;reas</a>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <div class="tabla-caja">
+              <table class="tabla">
+                <caption class="sr-only">Tres &aacute;reas m&aacute;s consultadas del directorio institucional</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">&Aacute;rea</th>
+                    <th scope="col">Responsable</th>
+                    <th scope="col" class="col-derecha">Anexo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="celda-area">Rentas</td>
+                    <td>Luc&iacute;a Paredes Soto</td>
+                    <td class="celda-anexo col-derecha">103</td>
+                  </tr>
+                  <tr>
+                    <td class="celda-area">Tr&aacute;mite Documentario</td>
+                    <td>Marcos Villa R&iacute;os</td>
+                    <td class="celda-anexo col-derecha">104</td>
+                  </tr>
+                  <tr>
+                    <td class="celda-area">Desarrollo Urbano</td>
+                    <td>Elena Quispe Luna</td>
+                    <td class="celda-anexo col-derecha">108</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="t-horarios">
+          <div class="tarjeta__cabecera">
+            <h2 id="t-horarios">Horarios de atenci&oacute;n</h2>
+            <a class="enlace-ver" href="calendario.html">Calendario</a>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <dl class="ficha">
+              <dt>Jornada laboral</dt>
+              <dd>Lunes a viernes, de 08:00 a 16:30</dd>
+              <dt>Atenci&oacute;n al p&uacute;blico</dt>
+              <dd>Lunes a viernes, de 08:00 a 16:00</dd>
+              <dt>Mesa de ayuda de TI</dt>
+              <dd>Lunes a viernes, de 08:00 a 16:30 (anexo 110)</dd>
+            </dl>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="pila">
+
+        <section class="tarjeta" aria-labelledby="t-calendario">
+          <div class="tarjeta__cabecera">
+            <h2 id="t-calendario">Calendario</h2>
+            <a class="enlace-ver" href="calendario.html">Ver el a&ntilde;o</a>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <div id="calendario-inicio" data-navegacion="no">
+              <p class="comunicado__texto">Active JavaScript para ver el calendario del mes.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="t-proximas">
+          <div class="tarjeta__cabecera">
+            <h3 id="t-proximas">Pr&oacute;ximas actividades</h3>
+            <a class="enlace-ver" href="calendario.html">Detalle</a>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <ul class="lista-simple" id="proximas-actividades">
+              <li><span>Consulte el calendario institucional.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="t-documentos">
+          <div class="tarjeta__cabecera">
+            <h3 id="t-documentos">Documentos</h3>
+            <a class="enlace-ver" href="documentos.html">Ver todos</a>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <ul class="lista-simple">
+              <li>
+                <a href="documentos/manual-tramite-documentario.pdf" download>Manual de tr&aacute;mite</a>
+                <span class="pdf">PDF</span>
+              </li>
+              <li>
+                <a href="documentos/solicitud-de-vacaciones.pdf" download>Solicitud de vacaciones</a>
+                <span class="pdf">PDF</span>
+              </li>
+              <li>
+                <a href="documentos/guia-carpetas-compartidas.pdf" download>Gu&iacute;a de carpetas</a>
+                <span class="pdf">PDF</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/calendario.js"></script>
+</body>
+</html>

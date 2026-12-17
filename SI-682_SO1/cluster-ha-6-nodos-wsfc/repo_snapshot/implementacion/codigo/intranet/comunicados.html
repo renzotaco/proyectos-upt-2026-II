@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunicados | Intranet - Municipalidad X</title>
+<meta name="description" content="Comunicados institucionales de la Municipalidad X, con fecha y area responsable.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="comunicados.html" aria-current="page">Comunicados</a></li>
+      <li><a href="directorio.html">Directorio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="documentos.html">Documentos</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="mesa-ayuda.html">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <nav class="migas" aria-label="Ruta">
+      <a href="index.html">Inicio</a> &rsaquo; Comunicados
+    </nav>
+
+    <div class="titulo-pagina">
+      <h1>Comunicados institucionales</h1>
+      <p>Avisos publicados por las &aacute;reas. Puede buscar por palabra o filtrar por &aacute;rea responsable.</p>
+    </div>
+
+    <form class="filtros" id="formulario-filtros" role="search">
+      <div class="campo campo--ancho">
+        <label class="campo__etiqueta" for="filtro-texto">Buscar en los comunicados</label>
+        <input type="search" id="filtro-texto" placeholder="Ejemplo: expedientes, planillas, horario">
+      </div>
+      <div class="campo campo--medio">
+        <label class="campo__etiqueta" for="filtro-grupo">&Aacute;rea responsable</label>
+        <select id="filtro-grupo">
+          <option value="">Todas las &aacute;reas</option>
+          <option value="Contabilidad">Contabilidad</option>
+          <option value="Desarrollo Urbano">Desarrollo Urbano</option>
+          <option value="Log&iacute;stica">Log&iacute;stica</option>
+          <option value="Recursos Humanos">Recursos Humanos</option>
+          <option value="Registro Civil">Registro Civil</option>
+          <option value="Rentas">Rentas</option>
+          <option value="Tecnolog&iacute;as de la Informaci&oacute;n">Tecnolog&iacute;as de la Informaci&oacute;n</option>
+          <option value="Tr&aacute;mite Documentario">Tr&aacute;mite Documentario</option>
+        </select>
+      </div>
+      <div class="campo">
+        <button class="boton boton--secundario" type="button" id="limpiar-filtros">Limpiar</button>
+      </div>
+    </form>
+
+    <p class="contador-resultados" id="contador" role="status">Mostrando los 8 registros.</p>
+
+    <section class="tarjeta" aria-label="Lista de comunicados">
+      <div class="tarjeta__cuerpo" style="padding-top: 8px;">
+        <div class="comunicados">
+
+          <article class="comunicado" id="c-01" data-fila data-grupo="Tecnolog&iacute;as de la Informaci&oacute;n"
+                   data-buscar="mantenimiento programado de servidores red impresion corte sabado tecnologias de la informacion 10 diciembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">10</span><span class="comunicado__mes">dic</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Mantenimiento programado de servidores</h2>
+              <p class="comunicado__texto">
+                El s&aacute;bado 12 de diciembre, de 14:00 a 16:00, se realizar&aacute; el mantenimiento de los
+                servidores. Durante ese lapso habr&aacute; cortes breves de red, de impresi&oacute;n y del sistema
+                de tr&aacute;mite documentario. Se recomienda guardar los trabajos pendientes antes del viernes.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Tecnolog&iacute;as de la Informaci&oacute;n</span>
+                <span class="etiqueta etiqueta--gris">10 de diciembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-02" data-fila data-grupo="Tr&aacute;mite Documentario"
+                   data-buscar="cierre de recepcion de expedientes 2026 mesa de partes ultima fecha ingreso tramite documentario 07 diciembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">07</span><span class="comunicado__mes">dic</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Cierre de recepci&oacute;n de expedientes 2026</h2>
+              <p class="comunicado__texto">
+                La &uacute;ltima fecha de ingreso de expedientes del ejercicio 2026 es el mi&eacute;rcoles 30 de
+                diciembre, hasta las 16:00. Los documentos presentados despu&eacute;s de esa hora se
+                registrar&aacute;n con fecha del a&ntilde;o siguiente.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Tr&aacute;mite Documentario</span>
+                <span class="etiqueta etiqueta--gris">07 de diciembre de 2026</span>
+                <span class="etiqueta etiqueta--roja">Plazo</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-03" data-fila data-grupo="Recursos Humanos"
+                   data-buscar="actualizacion de datos del personal ficha legajo recursos humanos 03 diciembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">03</span><span class="comunicado__mes">dic</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Actualizaci&oacute;n de datos del personal</h2>
+              <p class="comunicado__texto">
+                Todo el personal debe presentar la ficha de actualizaci&oacute;n de datos antes del 18 de
+                diciembre en la oficina de personal. El formato se descarga de la secci&oacute;n
+                <a href="documentos.html">Documentos</a> de esta intranet.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Recursos Humanos</span>
+                <span class="etiqueta etiqueta--gris">03 de diciembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-04" data-fila data-grupo="Contabilidad"
+                   data-buscar="cronograma de pago de planillas deposito remuneraciones contabilidad 28 noviembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">28</span><span class="comunicado__mes">nov</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Cronograma de pago de planillas</h2>
+              <p class="comunicado__texto">
+                El dep&oacute;sito de la planilla de diciembre se realizar&aacute; el martes 22, a partir de las
+                12:00. Las boletas estar&aacute;n disponibles en la oficina de personal desde el d&iacute;a
+                siguiente.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Contabilidad</span>
+                <span class="etiqueta etiqueta--gris">28 de noviembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-05" data-fila data-grupo="Rentas"
+                   data-buscar="nuevo horario de atencion al contribuyente plataforma arbitrios predial rentas 21 noviembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">21</span><span class="comunicado__mes">nov</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Nuevo horario de atenci&oacute;n al contribuyente</h2>
+              <p class="comunicado__texto">
+                A partir del 1 de diciembre, la plataforma de atenci&oacute;n al contribuyente atiende de
+                08:00 a 16:00 en horario corrido. El personal de ventanilla coordinar&aacute; su refrigerio
+                por turnos con su jefatura.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Rentas</span>
+                <span class="etiqueta etiqueta--gris">21 de noviembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-06" data-fila data-grupo="Log&iacute;stica"
+                   data-buscar="inventario de bienes patrimoniales acta verificacion fisica logistica 17 noviembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">17</span><span class="comunicado__mes">nov</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Inventario de bienes patrimoniales</h2>
+              <p class="comunicado__texto">
+                Del 1 al 23 de diciembre se realizar&aacute; la verificaci&oacute;n f&iacute;sica de bienes por &aacute;rea.
+                Cada responsable debe permanecer en su oficina el d&iacute;a programado y firmar el acta
+                correspondiente.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Log&iacute;stica</span>
+                <span class="etiqueta etiqueta--gris">17 de noviembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-07" data-fila data-grupo="Registro Civil"
+                   data-buscar="campana de registro de actas en linea nacimiento matrimonio defuncion registro civil 11 noviembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">11</span><span class="comunicado__mes">nov</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Campa&ntilde;a de registro de actas en l&iacute;nea</h2>
+              <p class="comunicado__texto">
+                Se inicia la digitalizaci&oacute;n de actas de nacimiento, matrimonio y defunci&oacute;n de los
+                &uacute;ltimos cinco a&ntilde;os. Las &aacute;reas que requieran copias deben solicitarlas con dos d&iacute;as de
+                anticipaci&oacute;n mientras dure la campa&ntilde;a.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Registro Civil</span>
+                <span class="etiqueta etiqueta--gris">11 de noviembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="comunicado" id="c-08" data-fila data-grupo="Desarrollo Urbano"
+                   data-buscar="plazos para licencias de edificacion expediente tecnico desarrollo urbano 05 noviembre">
+            <div class="comunicado__fecha">
+              <span class="comunicado__dia">05</span><span class="comunicado__mes">nov</span>
+            </div>
+            <div>
+              <h2 class="comunicado__titulo">Plazos para licencias de edificaci&oacute;n</h2>
+              <p class="comunicado__texto">
+                Se recuerda a las &aacute;reas que los expedientes de licencia de edificaci&oacute;n tienen un plazo
+                de evaluaci&oacute;n de 15 d&iacute;as h&aacute;biles. Las observaciones deben notificarse al administrado
+                dentro de ese plazo.
+              </p>
+              <p class="comunicado__meta">
+                <span class="etiqueta">Desarrollo Urbano</span>
+                <span class="etiqueta etiqueta--gris">05 de noviembre de 2026</span>
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="sin-resultados oculto" id="sin-resultados">
+          Ning&uacute;n comunicado coincide con la b&uacute;squeda. Pruebe con otra palabra o seleccione
+          &laquo;Todas las &aacute;reas&raquo;.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/filtros.js"></script>
+</body>
+</html>

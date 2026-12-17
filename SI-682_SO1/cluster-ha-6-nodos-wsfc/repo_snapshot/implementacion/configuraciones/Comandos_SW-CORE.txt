@@ -1,0 +1,72 @@
+enable
+configure terminal
+hostname SW-CORE
+vlan 10
+ name SERVIDORES
+vlan 20
+ name USUARIOS
+vlan 30
+ name HEARTBEAT
+vlan 40
+ name ISCSI
+vlan 50
+ name GESTION
+vlan 60
+ name IMPRESORAS
+exit
+interface range fastEthernet0/1 - 7
+ switchport mode access
+ switchport access vlan 10
+exit
+interface fastEthernet0/8
+ switchport mode access
+ switchport access vlan 40
+exit
+interface range fastEthernet0/11 - 12
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fastEthernet0/15
+ switchport mode access
+ switchport access vlan 50
+exit
+interface fastEthernet0/18
+ switchport mode access
+ switchport access vlan 60
+exit
+ip routing
+interface vlan 10
+ ip address 172.30.10.1 255.255.255.0
+ no shutdown
+exit
+interface vlan 20
+ ip address 172.30.20.1 255.255.254.0
+ ip helper-address 172.30.10.15
+ no shutdown
+exit
+interface vlan 50
+ ip address 172.30.50.1 255.255.255.0
+ no shutdown
+exit
+interface vlan 60
+ ip address 172.30.60.1 255.255.255.0
+ no shutdown
+exit
+ip access-list extended USUARIOS-IN
+ permit udp any any eq bootps
+ permit udp 172.30.20.0 0.0.1.255 host 172.30.10.10 eq domain
+ permit tcp 172.30.20.0 0.0.1.255 host 172.30.10.11 eq 445
+ permit tcp 172.30.20.0 0.0.1.255 host 172.30.10.12 eq www
+ permit tcp 172.30.20.0 0.0.1.255 host 172.30.10.14 eq www
+ permit icmp 172.30.20.0 0.0.1.255 172.30.10.0 0.0.0.255 echo
+ deny ip any 172.30.30.0 0.0.0.255
+ deny ip any 172.30.40.0 0.0.0.255
+ deny ip any 172.30.50.0 0.0.0.255
+ deny ip any 172.30.60.0 0.0.0.255
+ deny ip any any
+exit
+interface vlan 20
+ ip access-group USUARIOS-IN in
+exit
+end
+write memory

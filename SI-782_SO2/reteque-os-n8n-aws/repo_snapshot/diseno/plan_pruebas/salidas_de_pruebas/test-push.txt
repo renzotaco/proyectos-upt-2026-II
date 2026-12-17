@@ -1,0 +1,1 @@
+Push a la app Android: altas sin duplicados, permisos, Firebase sin configurar, firma del JWT, envío con tokens vencidos y fallidos, filtros, límites y persistencia: PASS

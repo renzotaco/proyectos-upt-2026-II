@@ -1,0 +1,1 @@
+Despacho a motorizados: aceptado, rechazo de WAHA, timeout, destino sin configurar, doble clic y reintento con la misma clave, en la API y en el panel: PASS

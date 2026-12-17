@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario | Intranet - Municipalidad X</title>
+<meta name="description" content="Calendario institucional con feriados y actividades de las areas.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="comunicados.html">Comunicados</a></li>
+      <li><a href="directorio.html">Directorio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="documentos.html">Documentos</a></li>
+      <li><a href="calendario.html" aria-current="page">Calendario</a></li>
+      <li><a href="mesa-ayuda.html">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <nav class="migas" aria-label="Ruta">
+      <a href="index.html">Inicio</a> &rsaquo; Calendario
+    </nav>
+
+    <div class="titulo-pagina">
+      <h1>Calendario institucional</h1>
+      <p>Feriados y actividades programadas por las &aacute;reas. Use las flechas para cambiar de mes;
+        los d&iacute;as con un punto verde tienen alguna actividad.</p>
+    </div>
+
+    <div class="rejilla rejilla--2" style="margin-bottom: 22px;">
+
+      <section class="tarjeta" aria-labelledby="t-mes">
+        <div class="tarjeta__cabecera">
+          <h2 id="t-mes">Mes en curso</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <div id="calendario" data-navegacion="si">
+            <p class="comunicado__texto">Active JavaScript para ver la cuadr&iacute;cula del mes. El
+              detalle de feriados y actividades tambi&eacute;n aparece en las tablas de esta p&aacute;gina.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-eventos">
+        <div class="tarjeta__cabecera">
+          <h2 id="titulo-eventos">Actividades del mes</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <div id="lista-eventos">
+            <p class="comunicado__texto">El detalle se muestra al cargar la p&aacute;gina.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="tarjeta" style="margin-bottom: 22px;" aria-labelledby="t-feriados">
+      <div class="tarjeta__cabecera">
+        <h2 id="t-feriados">Feriados del a&ntilde;o 2027</h2>
+        <span class="etiqueta etiqueta--ambar">No hay atenci&oacute;n al p&uacute;blico</span>
+      </div>
+      <div class="tarjeta__cuerpo">
+        <div class="tabla-caja">
+          <table class="tabla">
+            <caption class="sr-only">Feriados nacionales y regionales del a&ntilde;o 2027</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Motivo</th>
+                <th scope="col">Alcance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="celda-anexo">1 de enero</td><td>A&ntilde;o Nuevo</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">25 de marzo</td><td>Jueves Santo</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">26 de marzo</td><td>Viernes Santo</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">1 de mayo</td><td>D&iacute;a del Trabajo</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">7 de junio</td><td>Batalla de Arica y D&iacute;a de la Bandera</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">29 de junio</td><td>San Pedro y San Pablo</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">28 y 29 de julio</td><td>Fiestas Patrias</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">6 de agosto</td><td>Batalla de Jun&iacute;n</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">28 de agosto</td><td>Reincorporaci&oacute;n de Tacna al Per&uacute;</td><td>Regional (Tacna)</td></tr>
+              <tr><td class="celda-anexo">30 de agosto</td><td>Santa Rosa de Lima</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">8 de octubre</td><td>Combate de Angamos</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">1 de noviembre</td><td>Todos los Santos</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">8 de diciembre</td><td>Inmaculada Concepci&oacute;n</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">9 de diciembre</td><td>Batalla de Ayacucho</td><td>Nacional</td></tr>
+              <tr><td class="celda-anexo">25 de diciembre</td><td>Navidad</td><td>Nacional</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tarjeta__pie">
+        Las fechas de Jueves y Viernes Santo cambian cada a&ntilde;o porque dependen de la Pascua.
+      </div>
+    </section>
+
+    <div class="rejilla rejilla--2">
+
+      <section class="tarjeta" aria-labelledby="t-horarios">
+        <div class="tarjeta__cabecera">
+          <h2 id="t-horarios">Horarios institucionales</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <dl class="ficha">
+            <dt>Jornada laboral</dt>
+            <dd>Lunes a viernes, de 08:00 a 16:30</dd>
+            <dt>Atenci&oacute;n al p&uacute;blico</dt>
+            <dd>Lunes a viernes, de 08:00 a 16:00</dd>
+            <dt>Mesa de partes</dt>
+            <dd>Lunes a viernes, de 08:00 a 16:00</dd>
+            <dt>Mesa de ayuda de TI</dt>
+            <dd>Lunes a viernes, de 08:00 a 16:30 (anexo 110)</dd>
+            <dt>Ventanilla de Rentas</dt>
+            <dd>Lunes a viernes, de 08:00 a 16:00, horario corrido</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="t-fechas-fijas">
+        <div class="tarjeta__cabecera">
+          <h2 id="t-fechas-fijas">Fechas que se repiten cada mes</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <ul class="lista-simple">
+            <li><span>Pago de planillas</span><span class="celda-anexo">22 de cada mes</span></li>
+            <li><span>Rendici&oacute;n de gastos</span><span class="celda-anexo">28 de cada mes</span></li>
+            <li><span>Reporte de asistencia al &aacute;rea de personal</span><span class="celda-anexo">&uacute;ltimo d&iacute;a h&aacute;bil</span></li>
+            <li><span>Copia de seguridad general de servidores</span><span class="celda-anexo">primer s&aacute;bado</span></li>
+            <li><span>Sesi&oacute;n ordinaria de concejo</span><span class="celda-anexo">&uacute;ltimo mi&eacute;rcoles</span></li>
+          </ul>
+        </div>
+        <div class="tarjeta__pie">
+          Si una de estas fechas cae en feriado, la actividad se traslada al siguiente d&iacute;a h&aacute;bil.
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/calendario.js"></script>
+</body>
+</html>

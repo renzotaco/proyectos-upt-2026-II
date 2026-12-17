@@ -1,0 +1,66 @@
+1:02:05 AM uniendo al dominio
+NODO1 unido
+NODO3 unido
+NODO2 unido
+NODO5 unido
+NODO6 unido
+NODO4 unido
+NODO1 responde como NODO1 a los 8 s
+NODO2 responde como NODO2 a los 16 s
+NODO3 responde como NODO3 a los 24 s
+NODO4 responde como NODO4 a los 31 s
+NODO5 responde como NODO5 a los 41 s
+NODO6 responde como NODO6 a los 49 s
+1:06:10 AM creando CLU-MUNI
+
+PSComputerName RunspaceId                           Value  
+-------------- ----------                           -----  
+NODO1          3e97945a-71b4-4766-88f0-d462ba971215 Stopped
+NODO1
+WARNING: Task may not run because /ST is earlier than current time.
+    + CategoryInfo          : NotSpecified: (WARNING: Task m...n current time.:String) [], RemoteE 
+   xception
+    + FullyQualifiedErrorId : NativeCommandError
+    + PSComputerName        : NODO1
+ 
+
+Name    
+----    
+CLU-MUNI
+
+
+
+Name            State OwnerGroup       
+----            ----- ----------       
+Cluster Disk 1 Online Available Storage
+Cluster Disk 2 Online Available Storage
+Cluster Disk 3 Online Available Storage
+Cluster Disk 4 Online Available Storage
+Cluster Disk 5 Online Available Storage
+Cluster Disk 6 Online Available Storage
+Cluster Disk 7 Online Available Storage
+
+
+
+Name  State NodeWeight
+----  ----- ----------
+NODO1    Up          1
+NODO2    Up          1
+NODO3    Up          1
+NODO4    Up          1
+NODO5    Up          1
+NODO6    Up          1
+
+
+
+Name                   Role Address    
+----                   ---- -------    
+ISCSI                  None 172.30.40.0
+LATIDO              Cluster 172.30.30.0
+PRODUCCION ClusterAndClient 172.30.10.0
+
+
+1:07:59 AM fin
+
+
+FIN

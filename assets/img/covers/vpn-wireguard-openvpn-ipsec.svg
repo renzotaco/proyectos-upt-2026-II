@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Comparación de WireGuard, OpenVPN e IPsec">
+  <title>Comparación de WireGuard, OpenVPN e IPsec</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="582.5" y="48.0" width="435" height="44" rx="22.0" fill="#E0E7FF"/>
+  <text x="800" y="77.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#4338CA" text-anchor="middle" letter-spacing="0">Comparación experimental de VPN</text>
+  <rect x="110.0" y="325.0" width="120" height="150" rx="16" fill="#FFFFFF" stroke="#4338CA" stroke-width="4"/>
+  <rect x="122.0" y="341.0" width="96" height="34.0" rx="7" fill="#EEF2FF" stroke="#E0E7FF" stroke-width="2"/>
+  <circle cx="138.0" cy="358.0" r="5" fill="#818CF8"/>
+  <line x1="154.0" y1="358.0" x2="206.0" y2="358.0" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+  <rect x="122.0" y="383.0" width="96" height="34.0" rx="7" fill="#EEF2FF" stroke="#E0E7FF" stroke-width="2"/>
+  <circle cx="138.0" cy="400.0" r="5" fill="#818CF8"/>
+  <line x1="154.0" y1="400.0" x2="206.0" y2="400.0" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+  <rect x="122.0" y="425.0" width="96" height="34.0" rx="7" fill="#EEF2FF" stroke="#E0E7FF" stroke-width="2"/>
+  <circle cx="138.0" cy="442.0" r="5" fill="#818CF8"/>
+  <line x1="154.0" y1="442.0" x2="206.0" y2="442.0" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+  <text x="170" y="509.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Sitio cliente</text>
+  <rect x="1020.0" y="325.0" width="120" height="150" rx="16" fill="#FFFFFF" stroke="#4338CA" stroke-width="4"/>
+  <rect x="1032.0" y="341.0" width="96" height="34.0" rx="7" fill="#EEF2FF" stroke="#E0E7FF" stroke-width="2"/>
+  <circle cx="1048.0" cy="358.0" r="5" fill="#818CF8"/>
+  <line x1="1064.0" y1="358.0" x2="1116.0" y2="358.0" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1032.0" y="383.0" width="96" height="34.0" rx="7" fill="#EEF2FF" stroke="#E0E7FF" stroke-width="2"/>
+  <circle cx="1048.0" cy="400.0" r="5" fill="#818CF8"/>
+  <line x1="1064.0" y1="400.0" x2="1116.0" y2="400.0" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1032.0" y="425.0" width="96" height="34.0" rx="7" fill="#EEF2FF" stroke="#E0E7FF" stroke-width="2"/>
+  <circle cx="1048.0" cy="442.0" r="5" fill="#818CF8"/>
+  <line x1="1064.0" y1="442.0" x2="1116.0" y2="442.0" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+  <text x="1080" y="509.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Servidor VPN</text>
+  <rect x="280" y="224" width="690" height="72" rx="36" fill="#E0E7FF" stroke="#4338CA" stroke-width="4"/>
+  <line x1="320" y1="260" x2="930" y2="260" stroke="#818CF8" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" opacity="1"/>
+  <rect x="529" y="238" width="192" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="625" y="269" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#4338CA" text-anchor="middle" letter-spacing="0">WireGuard</text>
+  <rect x="280" y="364" width="690" height="72" rx="36" fill="#EEF2FF" stroke="#4338CA" stroke-width="4"/>
+  <line x1="320" y1="400" x2="930" y2="400" stroke="#818CF8" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" opacity="1"/>
+  <rect x="545" y="378" width="160" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="625" y="409" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#4338CA" text-anchor="middle" letter-spacing="0">OpenVPN</text>
+  <rect x="280" y="504" width="690" height="72" rx="36" fill="#F1F5F9" stroke="#334155" stroke-width="4"/>
+  <line x1="320" y1="540" x2="930" y2="540" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" opacity="1"/>
+  <rect x="561" y="518" width="128" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="625" y="549" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0">IPsec</text>
+  <path d="M230,400 C256.0,400 256.0,260 282,260" fill="none" stroke="#4338CA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M968,260 C994.0,260 994.0,400 1020,400" fill="none" stroke="#4338CA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M230,400 C256.0,400 256.0,400 282,400" fill="none" stroke="#4338CA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M968,400 C994.0,400 994.0,400 1020,400" fill="none" stroke="#4338CA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M230,400 C256.0,400 256.0,540 282,540" fill="none" stroke="#4338CA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M968,540 C994.0,540 994.0,400 1020,400" fill="none" stroke="#4338CA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M607.4,683.6 L607.4,666.0 A17.6,17.6 0 0 1 642.6,666.0 L642.6,683.6" fill="none" stroke="#4338CA" stroke-width="5.6"/>
+  <rect x="596.2" y="682.0" width="57.6" height="46.400000000000006" rx="8.0" fill="#4338CA"/>
+  <circle cx="625" cy="702.8" r="6.4" fill="#FFFFFF"/>
+  <text x="625" y="790" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Cifrado y rendimiento · 30 clientes</text>
+  <line x1="1230" y1="600" x2="1550" y2="600" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <line x1="1230" y1="600" x2="1230" y2="250" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="1260" y="305.59999999999997" width="70" height="294.40000000000003" rx="10" fill="#4338CA"/>
+  <rect x="1360" y="414.4" width="70" height="185.6" rx="10" fill="#818CF8"/>
+  <rect x="1460" y="376.0" width="70" height="224.0" rx="10" fill="#334155"/>
+  <text x="1390" y="660" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Rendimiento medido</text>
+</svg>

@@ -1,0 +1,9 @@
+OK    test-whatsapp
+OK    test-whatsapp-links
+OK    test-whatsapp-carta
+OK    test-whatsapp-pausa
+OK    test-ai
+OK    test-ia-respaldo
+OK    test-capturas
+OK    test-despacho
+Integración OK

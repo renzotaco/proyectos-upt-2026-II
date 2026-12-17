@@ -1,0 +1,27 @@
+.manual{margin:0;background:#f4f8fc;color:#162e45;font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+.manual header{background:#091a32;display:flex;justify-content:space-between;padding:18px 5vw}
+.manual header a{color:white;text-decoration:none;font-weight:700}
+.book{max-width:1280px;display:grid;grid-template-columns:210px minmax(0,1fr);margin:auto;gap:3vw;padding:4vw}
+.book nav{position:sticky;top:20px;align-self:start;max-height:90vh;overflow:auto}
+.book nav a{display:block;padding:7px 0;text-decoration:none;border-bottom:1px solid #d5e3ef;font-size:15px}
+.book main{background:white;padding:3vw;min-width:0;border-radius:14px}
+.book h1,.book h2,.book h3{line-height:1.18;color:#08274a}
+.book h1{font-size:clamp(30px,4vw,52px);margin-top:0}
+.book h2{border-top:3px solid #158c99;padding-top:24px;margin-top:56px}
+.book h3{font-size:24px;margin-top:48px}
+.book a,.lablinks a{color:#075b94;text-decoration:underline;text-underline-offset:3px}
+.book img,.proof img{max-width:100%;height:auto;display:block;margin:auto;border:1px solid #d3dfeb;cursor:zoom-in}
+.book img{max-height:75vh;object-fit:contain}
+.book p:has(> em:first-child){color:#405870;font-size:16px}
+.book pre,.scroll{overflow:auto}
+.book pre{background:#0b2139;color:#def4ff;padding:16px}
+.book table{border-collapse:collapse;font-size:15px;min-width:650px;width:100%;overflow-wrap:normal}
+.book th{background:#0b3155;color:white}
+.book th,.book td{padding:10px;text-align:left;vertical-align:top;border:1px solid #dce6ef}
+.book li{margin-bottom:10px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.proof a{padding:12px;border:1px solid #c5d9e8;background:white;border-radius:12px;font-weight:bold}
+.proof img{width:100%;height:155px;object-fit:contain;margin-bottom:10px}
+.lablinks p{margin:1em 0;line-height:1.6}
+@media(max-width:820px){.book{display:block}.book nav{position:static;display:flex;gap:16px;white-space:nowrap;overflow:auto;margin-bottom:15px}.manual{font-size:16px}.book main{padding:5vw}.nav nav{overflow-x:auto;max-width:100%;white-space:nowrap}}
+@media print{.book{display:block;padding:0}.manual header,.book nav{display:none}.book img{max-height:50vh}.book h2,.book h3{break-after:avoid}}

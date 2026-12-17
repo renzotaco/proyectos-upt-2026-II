@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos | Intranet - Municipalidad X</title>
+<meta name="description" content="Formatos y manuales en PDF para descargar desde la intranet de la Municipalidad X.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="comunicados.html">Comunicados</a></li>
+      <li><a href="directorio.html">Directorio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="documentos.html" aria-current="page">Documentos</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="mesa-ayuda.html">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <nav class="migas" aria-label="Ruta">
+      <a href="index.html">Inicio</a> &rsaquo; Documentos
+    </nav>
+
+    <div class="titulo-pagina">
+      <h1>Documentos y formatos</h1>
+      <p>Manuales, formatos y directorios en PDF. Haga clic en <strong>Descargar</strong> para
+        guardar el archivo en su equipo.</p>
+    </div>
+
+    <form class="filtros" id="formulario-filtros" role="search">
+      <div class="campo campo--ancho">
+        <label class="campo__etiqueta" for="filtro-texto">Buscar un documento</label>
+        <input type="search" id="filtro-texto" placeholder="Ejemplo: vacaciones, carpetas, anexos">
+      </div>
+      <div class="campo campo--medio">
+        <label class="campo__etiqueta" for="filtro-grupo">&Aacute;rea que lo publica</label>
+        <select id="filtro-grupo">
+          <option value="">Todas las &aacute;reas</option>
+          <option value="Recursos Humanos">Recursos Humanos</option>
+          <option value="Tecnolog&iacute;as de la Informaci&oacute;n">Tecnolog&iacute;as de la Informaci&oacute;n</option>
+          <option value="Tr&aacute;mite Documentario">Tr&aacute;mite Documentario</option>
+        </select>
+      </div>
+      <div class="campo">
+        <button class="boton boton--secundario" type="button" id="limpiar-filtros">Limpiar</button>
+      </div>
+    </form>
+
+    <p class="contador-resultados" id="contador" role="status">Mostrando los 5 registros.</p>
+
+    <section class="tarjeta" aria-label="Lista de documentos">
+      <div class="tarjeta__cuerpo" style="padding-top: 10px;">
+
+        <div class="documento" id="d-manual-tramite" data-fila data-grupo="Tr&aacute;mite Documentario"
+             data-buscar="manual de tramite documentario expedientes derivacion mesa de partes estados plazos">
+          <span class="documento__icono" aria-hidden="true">PDF</span>
+          <div class="documento__datos">
+            <h2 class="documento__titulo">Manual de tr&aacute;mite documentario</h2>
+            <p class="documento__detalle">
+              Registro, derivaci&oacute;n y estados de un expediente. &middot; Tr&aacute;mite Documentario &middot;
+              c&oacute;digo MTD-01 v1.3 &middot; 1 p&aacute;gina &middot; 3.9 KB
+            </p>
+          </div>
+          <div class="documento__accion">
+            <a class="boton boton--primario" href="documentos/manual-tramite-documentario.pdf" download>Descargar</a>
+          </div>
+        </div>
+
+        <div class="documento" id="d-vacaciones" data-fila data-grupo="Recursos Humanos"
+             data-buscar="solicitud de vacaciones formato descanso fisico personal recursos humanos fr-rh-004">
+          <span class="documento__icono" aria-hidden="true">PDF</span>
+          <div class="documento__datos">
+            <h2 class="documento__titulo">Solicitud de vacaciones</h2>
+            <p class="documento__detalle">
+              Formato para imprimir y firmar. &middot; Recursos Humanos &middot;
+              c&oacute;digo FR-RH-004 v2.0 &middot; 2 p&aacute;ginas &middot; 4.3 KB
+            </p>
+          </div>
+          <div class="documento__accion">
+            <a class="boton boton--primario" href="documentos/solicitud-de-vacaciones.pdf" download>Descargar</a>
+          </div>
+        </div>
+
+        <div class="documento" id="d-carpetas" data-fila data-grupo="Tecnolog&iacute;as de la Informaci&oacute;n"
+             data-buscar="guia de carpetas compartidas red archivos impresion rutas unc tecnologias de la informacion">
+          <span class="documento__icono" aria-hidden="true">PDF</span>
+          <div class="documento__datos">
+            <h2 class="documento__titulo">Gu&iacute;a de carpetas compartidas</h2>
+            <p class="documento__detalle">
+              Rutas de red por &aacute;rea y pasos para conectarse. &middot; Tecnolog&iacute;as de la Informaci&oacute;n &middot;
+              c&oacute;digo GUI-TI-02 v1.1 &middot; 1 p&aacute;gina &middot; 3.9 KB
+            </p>
+          </div>
+          <div class="documento__accion">
+            <a class="boton boton--primario" href="documentos/guia-carpetas-compartidas.pdf" download>Descargar</a>
+          </div>
+        </div>
+
+        <div class="documento" id="d-anexos" data-fila data-grupo="Tecnolog&iacute;as de la Informaci&oacute;n"
+             data-buscar="directorio de anexos telefonicos correos areas responsables central telefonica">
+          <span class="documento__icono" aria-hidden="true">PDF</span>
+          <div class="documento__datos">
+            <h2 class="documento__titulo">Directorio de anexos telef&oacute;nicos</h2>
+            <p class="documento__detalle">
+              Las 10 &aacute;reas con responsable, anexo y correo. &middot; Tecnolog&iacute;as de la Informaci&oacute;n &middot;
+              c&oacute;digo DIR-TI-01 v4.2 &middot; 1 p&aacute;gina &middot; 3.8 KB
+            </p>
+          </div>
+          <div class="documento__accion">
+            <a class="boton boton--primario" href="documentos/directorio-anexos-telefonicos.pdf" download>Descargar</a>
+          </div>
+        </div>
+
+        <div class="documento" id="d-politica" data-fila data-grupo="Tecnolog&iacute;as de la Informaci&oacute;n"
+             data-buscar="politica de uso de equipos de computo contrasenas red internet soporte mantenimiento">
+          <span class="documento__icono" aria-hidden="true">PDF</span>
+          <div class="documento__datos">
+            <h2 class="documento__titulo">Pol&iacute;tica de uso de equipos de c&oacute;mputo</h2>
+            <p class="documento__detalle">
+              Normas de uso de equipos, cuentas y red institucional. &middot; Tecnolog&iacute;as de la Informaci&oacute;n &middot;
+              c&oacute;digo POL-TI-03 v2.1 &middot; 1 p&aacute;gina &middot; 3.5 KB
+            </p>
+          </div>
+          <div class="documento__accion">
+            <a class="boton boton--primario" href="documentos/politica-uso-equipos-computo.pdf" download>Descargar</a>
+          </div>
+        </div>
+
+        <p class="sin-resultados oculto" id="sin-resultados">
+          Ning&uacute;n documento coincide con la b&uacute;squeda. Pulse &laquo;Limpiar&raquo; para ver los cinco.
+        </p>
+      </div>
+
+      <div class="tarjeta__pie">
+        Los archivos est&aacute;n dentro de la carpeta <span class="celda-anexo">documentos\</span> de la
+        intranet, por lo que se descargan sin necesidad de internet.
+      </div>
+    </section>
+
+    <div class="nota nota--info" style="margin-top: 22px;">
+      <span aria-hidden="true">&#9432;</span>
+      <span>
+        &iquest;Necesita publicar un formato de su &aacute;rea? Env&iacute;elo en PDF a la oficina de TI
+        (anexo 110) indicando el nombre del documento y el &aacute;rea responsable.
+      </span>
+    </div>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/filtros.js"></script>
+</body>
+</html>

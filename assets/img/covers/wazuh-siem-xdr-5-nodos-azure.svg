@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Wazuh SIEM/XDR en cinco nodos sobre Azure">
+  <title>Wazuh SIEM/XDR en cinco nodos sobre Azure</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="569.5" y="48.0" width="461" height="44" rx="22.0" fill="#CCFBF1"/>
+  <text x="800" y="77.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">Wazuh SIEM/XDR en Microsoft Azure</text>
+  <path d="M362.5,605.0 C182.5,605.0 182.5,380.0 362.5,380.0 C385.0,200.0 632.5,177.5 700,312.5 C790.0,155.0 1082.5,222.5 1060.0,402.5 C1240.0,425.0 1217.5,605.0 1060.0,605.0 Z" fill="#F0FDFA" stroke="#0F766E" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="126.0" y="177.0" width="248" height="46" rx="23.0" fill="#CCFBF1"/>
+  <text x="250" y="208.64" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">Microsoft Azure</text>
+  <path d="M700,379.5 L766.7,404.8 C766.7,471.5 746.0,517.5 700,545.1 C654.0,517.5 633.3,471.5 633.3,404.8 Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="5.8" stroke-linejoin="round"/>
+  <path d="M665.5,460 Q700,425.5 734.5,460 Q700,494.5 665.5,460 Z" fill="none" stroke="#0F766E" stroke-width="5.8"/>
+  <circle cx="700" cy="460" r="10.35" fill="#0F766E"/>
+  <line x1="700" y1="460" x2="400" y2="450" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9" opacity="1"/>
+  <circle cx="400" cy="450" r="40" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="400" y="457.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">A1</text>
+  <line x1="700" y1="460" x2="500" y2="650" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9" opacity="1"/>
+  <circle cx="500" cy="650" r="40" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="500" y="657.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">A2</text>
+  <line x1="700" y1="460" x2="900" y2="650" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9" opacity="1"/>
+  <circle cx="900" cy="650" r="40" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="900" y="657.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">A3</text>
+  <line x1="700" y1="460" x2="1000" y2="450" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9" opacity="1"/>
+  <circle cx="1000" cy="450" r="40" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="1000" y="457.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">A4</text>
+  <line x1="700" y1="460" x2="700" y2="270" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9" opacity="1"/>
+  <circle cx="700" cy="270" r="40" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="700" y="277.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">A5</text>
+  <rect x="597.5" y="553.0" width="205" height="44" rx="22.0" fill="#FFFFFF"/>
+  <text x="700" y="582.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">Wazuh Manager</text>
+  <rect x="1220.0" y="330.0" width="280" height="180" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M1334,510.0 L1326,536.0 L1394,536.0 L1386,510.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="1245.92" y="427.4" width="29.759999999999998" height="66.60000000000001" rx="4" fill="#0F766E"/>
+  <rect x="1295.52" y="375.6" width="29.759999999999998" height="118.4" rx="4" fill="#2DD4BF"/>
+  <rect x="1345.1200000000001" y="412.6" width="29.759999999999998" height="81.4" rx="4" fill="#0F766E"/>
+  <rect x="1394.72" y="353.40000000000003" width="29.759999999999998" height="140.6" rx="4" fill="#2DD4BF"/>
+  <rect x="1444.3200000000002" y="390.4" width="29.759999999999998" height="103.6" rx="4" fill="#0F766E"/>
+  <text x="1360" y="570.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Dashboard · alertas</text>
+  <path d="M1100,470 C1160.0,470 1160.0,430 1220,430" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="1230.0" y="679.0" width="260" height="42" rx="21.0" fill="#CCFBF1"/>
+  <text x="1360" y="707.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">FIM · SCA · SSH/RDP</text>
+</svg>

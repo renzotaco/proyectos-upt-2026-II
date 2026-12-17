@@ -1,0 +1,24 @@
+wan      pass   udp      any                    -> wanip                  1194         Entrada VPN 1194
+openvpn  pass   tcp      172.30.99.0/24         -> lan                    P_VPNADM     R6 VPN a gestion
+openvpn  block  any      any                    -> any                                 R11 VPN denegar el resto
+opt2     pass   tcp      opt2                   -> 172.30.10.21           445          R1 Usuarios a ARCHIVOS
+opt2     pass   tcp      opt2                   -> WEB_MUNI               P_WEB        R2 Usuarios a tramite e intranet
+opt2     pass   tcp/udp  opt2                   -> 172.30.10.10           P_AD         R3 Usuarios a SRV-DC
+opt2     pass   udp      opt2                   -> 172.30.10.10           123          R3 Hora del dominio
+opt2     pass   udp      opt2                   -> 172.30.10.25           67-68        R4 DHCP usuarios
+opt2     pass   tcp      opt2                   -> 172.30.10.26           P_SMBRPC     R5a Usuarios a cola IMPRESION
+opt2     block  any      opt2                   -> REDES_RESTRINGIDAS                  R9 Usuarios a VLAN 30 40 50 60
+opt2     pass   tcp      opt2                   -> !REDES_INTERNAS        P_WEB        R8 Usuarios a Internet
+opt2     block  any      any                    -> any                                 R11 Denegar el resto
+opt3     pass   udp      opt3                   -> 172.30.10.25           67-68        R4 DHCP impresoras
+opt3     block  any      any                    -> any                                 R11 Denegar el resto
+opt1     pass   tcp      SRC_IMPRESION          -> opt3                   P_IMPR       R5 IMPRESION a impresoras
+opt1     pass   tcp/udp  172.30.10.10           -> !REDES_INTERNAS        53           R10 SRV-DC DNS externo
+opt1     pass   udp      172.30.10.10           -> !REDES_INTERNAS        123          R10 SRV-DC hora NTP
+opt1     pass   tcp      172.30.10.10           -> !REDES_INTERNAS        587          R10 SRV-DC correo de alertas
+opt1     pass   tcp      opt1                   -> !REDES_INTERNAS        P_WEB        R10 Servidores a Internet
+opt1     block  any      any                    -> any                                 R11 Denegar el resto
+lan      pass   any      lan                    -> opt1                                R7 Gestion a servidores
+lan      pass   any      lan                    -> opt3                                R7 Gestion a impresoras
+lan      pass   tcp      lan                    -> lanip                  443          Gestion a consola pfSense
+lan      block  any      any                    -> any                                 R11 Denegar el resto

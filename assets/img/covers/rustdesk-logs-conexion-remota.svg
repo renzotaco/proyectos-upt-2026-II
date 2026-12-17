@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="RustDesk: rastreo y análisis de logs de conexión remota">
+  <title>RustDesk: rastreo y análisis de logs de conexión remota</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="480.5" y="48.0" width="639" height="44" rx="22.0" fill="#CCFBF1"/>
+  <text x="800" y="77.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">RustDesk autoalojado · trazabilidad de sesiones</text>
+  <rect x="80.0" y="115.0" width="140" height="86" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M124,201.0 L116,227.0 L184,227.0 L176,201.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="96.0" y="131.0" width="108" height="54" rx="6" fill="#F0FDFA"/>
+  <rect x="106.0" y="141.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="136.0" y="141.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="166.0" y="141.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <path d="M225,158 C347.5,158 347.5,450 470,450" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="80.0" y="255.0" width="140" height="86" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M124,341.0 L116,367.0 L184,367.0 L176,341.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="96.0" y="271.0" width="108" height="54" rx="6" fill="#F0FDFA"/>
+  <rect x="106.0" y="281.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="136.0" y="281.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="166.0" y="281.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <path d="M225,298 C347.5,298 347.5,450 470,450" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="80.0" y="395.0" width="140" height="86" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M124,481.0 L116,507.0 L184,507.0 L176,481.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="96.0" y="411.0" width="108" height="54" rx="6" fill="#F0FDFA"/>
+  <rect x="106.0" y="421.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="136.0" y="421.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="166.0" y="421.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <path d="M225,438 C347.5,438 347.5,450 470,450" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="80.0" y="535.0" width="140" height="86" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M124,621.0 L116,647.0 L184,647.0 L176,621.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="96.0" y="551.0" width="108" height="54" rx="6" fill="#F0FDFA"/>
+  <rect x="106.0" y="561.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="136.0" y="561.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="166.0" y="561.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <path d="M225,578 C347.5,578 347.5,450 470,450" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="80.0" y="675.0" width="140" height="86" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M124,761.0 L116,787.0 L184,787.0 L176,761.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="96.0" y="691.0" width="108" height="54" rx="6" fill="#F0FDFA"/>
+  <rect x="106.0" y="701.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="136.0" y="701.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <rect x="166.0" y="701.0" width="20" height="20" rx="4" fill="#2DD4BF"/>
+  <path d="M225,718 C347.5,718 347.5,450 470,450" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="470" y="400" width="250" height="100" rx="50" fill="#F0FDFA" stroke="#0F766E" stroke-width="4"/>
+  <line x1="500" y1="432" x2="690" y2="432" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 10" opacity="1"/>
+  <line x1="500" y1="468" x2="690" y2="468" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 10" opacity="1"/>
+  <text x="595" y="540" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Túnel WireGuard</text>
+  <path d="M720,450 C770.0,450 770.0,450 820,450" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="825.0" y="350.0" width="150" height="200" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="837.0" y="366.0" width="126" height="50.666666666666664" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="853.0" cy="391.3333333333333" r="5" fill="#2DD4BF"/>
+  <line x1="869.0" y1="391.3333333333333" x2="951.0" y2="391.3333333333333" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="837.0" y="424.6666666666667" width="126" height="50.666666666666664" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="853.0" cy="450.0" r="5" fill="#2DD4BF"/>
+  <line x1="869.0" y1="450.0" x2="951.0" y2="450.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="837.0" y="483.3333333333333" width="126" height="50.666666666666664" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="853.0" cy="508.66666666666663" r="5" fill="#2DD4BF"/>
+  <line x1="869.0" y1="508.66666666666663" x2="951.0" y2="508.66666666666663" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="900" y="584.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">hbbs / hbbr</text>
+  <path d="M1081.3,443.2 L1081.3,424.5 A18.7,18.7 0 0 1 1118.7,424.5 L1118.7,443.2" fill="none" stroke="#0F766E" stroke-width="6.0"/>
+  <rect x="1069.4" y="441.5" width="61.199999999999996" height="49.3" rx="8.5" fill="#0F766E"/>
+  <circle cx="1100" cy="463.6" r="6.8" fill="#FFFFFF"/>
+  <text x="1100" y="550" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Caddy · TLS</text>
+  <line x1="975" y1="450" x2="1065" y2="450" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" opacity="1"/>
+  <rect x="1215.0" y="335.0" width="290" height="190" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <path d="M1334,525.0 L1326,551.0 L1394,551.0 L1386,525.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <rect x="1231.0" y="355.0" width="232.20000000000002" height="29.5" rx="4" fill="#2DD4BF"/>
+  <rect x="1231.0" y="394.5" width="154.79999999999998" height="29.5" rx="4" fill="#CCFBF1"/>
+  <rect x="1231.0" y="434.0" width="206.4" height="29.5" rx="4" fill="#2DD4BF"/>
+  <rect x="1231.0" y="473.5" width="129.0" height="29.5" rx="4" fill="#CCFBF1"/>
+  <text x="1360" y="585.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Dashboard de logs</text>
+  <line x1="1135" y1="450" x2="1215" y2="440" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" opacity="1"/>
+  <rect x="1218.5" y="679.0" width="283" height="42" rx="21.0" fill="#CCFBF1"/>
+  <text x="1360" y="707.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">RBAC · Docker Compose</text>
+</svg>

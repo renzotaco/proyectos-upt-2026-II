@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Clúster Kubernetes k0s en seis VPS">
+  <title>Clúster Kubernetes k0s en seis VPS</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="525.0" y="48.0" width="550" height="44" rx="22.0" fill="#CCFBF1"/>
+  <text x="800" y="77.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0">Kubernetes k0s · 6 VPS · malla WireGuard</text>
+  <line x1="800.0" y1="220.0" x2="1070.6329386826371" y2="345.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="800.0" y1="220.0" x2="1070.6329386826371" y2="595.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="800.0" y1="220.0" x2="800.0" y2="720.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="800.0" y1="220.0" x2="529.367061317363" y2="595.0000000000001" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="800.0" y1="220.0" x2="529.3670613173629" y2="345.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="345.0" x2="1070.6329386826371" y2="595.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="345.0" x2="800.0" y2="720.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="345.0" x2="529.367061317363" y2="595.0000000000001" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="345.0" x2="529.3670613173629" y2="345.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="595.0" x2="800.0" y2="720.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="595.0" x2="529.367061317363" y2="595.0000000000001" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="1070.6329386826371" y1="595.0" x2="529.3670613173629" y2="345.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="800.0" y1="720.0" x2="529.367061317363" y2="595.0000000000001" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="800.0" y1="720.0" x2="529.3670613173629" y2="345.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <line x1="529.367061317363" y1="595.0000000000001" x2="529.3670613173629" y2="345.0" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.75"/>
+  <polygon points="800.0,375.0 874.3,410.8 892.6,491.1 841.2,555.6 758.8,555.6 707.4,491.1 725.7,410.8" fill="#0F766E" stroke="#0F766E" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="800" cy="470" r="49.4" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+  <line x1="800.0" y1="454.8" x2="800.0" y2="401.6" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <line x1="811.9" y1="460.5" x2="853.5" y2="427.4" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <line x1="814.8" y1="473.4" x2="866.7" y2="485.2" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <line x1="806.6" y1="483.7" x2="829.7" y2="531.6" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <line x1="793.4" y1="483.7" x2="770.3" y2="531.6" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <line x1="785.2" y1="473.4" x2="733.3" y2="485.2" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <line x1="788.1" y1="460.5" x2="746.5" y2="427.4" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="800" cy="470" r="15.200000000000001" fill="#FFFFFF"/>
+  <rect x="750.0" y="160.0" width="100" height="120" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="762.0" y="176.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="778.0" cy="196.0" r="5" fill="#2DD4BF"/>
+  <line x1="794.0" y1="196.0" x2="826.0" y2="196.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="762.0" y="224.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="778.0" cy="244.0" r="5" fill="#2DD4BF"/>
+  <line x1="794.0" y1="244.0" x2="826.0" y2="244.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="800.0" y="312.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">VPS 1</text>
+  <rect x="1020.6329386826371" y="285.0" width="100" height="120" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="1032.6329386826371" y="301.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="1048.6329386826371" cy="321.0" r="5" fill="#2DD4BF"/>
+  <line x1="1064.6329386826371" y1="321.0" x2="1096.6329386826371" y2="321.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1032.6329386826371" y="349.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="1048.6329386826371" cy="369.0" r="5" fill="#2DD4BF"/>
+  <line x1="1064.6329386826371" y1="369.0" x2="1096.6329386826371" y2="369.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="1070.6329386826371" y="437.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">VPS 2</text>
+  <rect x="1020.6329386826371" y="535.0" width="100" height="120" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="1032.6329386826371" y="551.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="1048.6329386826371" cy="571.0" r="5" fill="#2DD4BF"/>
+  <line x1="1064.6329386826371" y1="571.0" x2="1096.6329386826371" y2="571.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1032.6329386826371" y="599.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="1048.6329386826371" cy="619.0" r="5" fill="#2DD4BF"/>
+  <line x1="1064.6329386826371" y1="619.0" x2="1096.6329386826371" y2="619.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="1070.6329386826371" y="687.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">VPS 3</text>
+  <rect x="750.0" y="660.0" width="100" height="120" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="762.0" y="676.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="778.0" cy="696.0" r="5" fill="#2DD4BF"/>
+  <line x1="794.0" y1="696.0" x2="826.0" y2="696.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="762.0" y="724.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="778.0" cy="744.0" r="5" fill="#2DD4BF"/>
+  <line x1="794.0" y1="744.0" x2="826.0" y2="744.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="800.0" y="812.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">VPS 4</text>
+  <rect x="479.367061317363" y="535.0000000000001" width="100" height="120" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="491.367061317363" y="551.0000000000001" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="507.367061317363" cy="571.0000000000001" r="5" fill="#2DD4BF"/>
+  <line x1="523.367061317363" y1="571.0000000000001" x2="555.367061317363" y2="571.0000000000001" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="491.367061317363" y="599.0000000000001" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="507.367061317363" cy="619.0000000000001" r="5" fill="#2DD4BF"/>
+  <line x1="523.367061317363" y1="619.0000000000001" x2="555.367061317363" y2="619.0000000000001" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="529.367061317363" y="687.0000000000001" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">VPS 5</text>
+  <rect x="479.36706131736287" y="285.0" width="100" height="120" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <rect x="491.36706131736287" y="301.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="507.36706131736287" cy="321.0" r="5" fill="#2DD4BF"/>
+  <line x1="523.3670613173629" y1="321.0" x2="555.3670613173629" y2="321.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="491.36706131736287" y="349.0" width="76" height="40.0" rx="7" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <circle cx="507.36706131736287" cy="369.0" r="5" fill="#2DD4BF"/>
+  <line x1="523.3670613173629" y1="369.0" x2="555.3670613173629" y2="369.0" stroke="#CCFBF1" stroke-width="4" stroke-linecap="round"/>
+  <text x="529.3670613173629" y="437.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0">VPS 6</text>
+  <circle cx="1250" cy="780" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="1250" y="788.64" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">W</text>
+  <circle cx="1312" cy="780" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="1312" y="788.64" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">W</text>
+  <circle cx="1374" cy="780" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="1374" y="788.64" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">W</text>
+  <circle cx="1436" cy="780" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="1436" y="788.64" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">W</text>
+  <circle cx="1498" cy="780" r="24" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/>
+  <text x="1498" y="788.64" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F766E" text-anchor="middle" letter-spacing="0">W</text>
+  <text x="1374" y="840" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">WordPress · 5 réplicas</text>
+  <rect x="1230" y="120" width="300" height="80" rx="18" fill="#0F766E"/>
+  <text x="1380" y="170" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">HAProxy + Keepalived</text>
+  <path d="M1380,200 C1380,282.5 1137,282.5 1137,365" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M170,131.0 L210.6,146.4 C210.6,187.0 198.0,215.0 170,231.8 C142.0,215.0 129.4,187.0 129.4,146.4 Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M161.53,181.11999999999998 L161.53,172.64999999999998 A8.47,8.47 0 0 1 178.47,172.64999999999998 L178.47,181.11999999999998" fill="none" stroke="#0F766E" stroke-width="2.7"/>
+  <rect x="156.14" y="180.35" width="27.72" height="22.330000000000002" rx="3.85" fill="#0F766E"/>
+  <circle cx="170" cy="190.35999999999999" r="3.08" fill="#FFFFFF"/>
+  <text x="170" y="270" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">NetworkPolicies</text>
+</svg>

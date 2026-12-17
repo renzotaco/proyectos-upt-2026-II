@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-10",
+  "cantidad_pdfs": 11,
+  "paginas_por_documento": {
+    "00_Caratula_Institucional_UPT.pdf": 1,
+    "01_Proyecto_Wazuh_SIEM_XDR.pdf": 6,
+    "02_Articulo_Cientifico_IMRD.pdf": 4,
+    "03_Manual_Despliegue_Azure_Wazuh.pdf": 5,
+    "04_Manual_Usuario_Dashboard_Wazuh.pdf": 4,
+    "05_Matriz_Pruebas_y_Evidencias.pdf": 4,
+    "06_Factibilidad_Flujo_Caja.pdf": 3,
+    "07_Presentacion_Wazuh_18_Diapositivas.pdf": 18,
+    "08_Guion_Exposicion_Wazuh.pdf": 7,
+    "09_Informe_Avance_Anterior.pdf": 3,
+    "10_Expediente_Documental_Consolidado.pdf": 54
+  },
+  "paginas_consolidadas": 54,
+  "nota": "El consolidado replica material de PDFs individuales. La exigencia de 80 páginas o 80 archivos no se presupone cumplida."
+}

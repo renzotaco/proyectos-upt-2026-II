@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Portal académico con IIS, NLB y AD DS redundante">
+  <title>Portal académico con IIS, NLB y AD DS redundante</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="557.0" y="48.0" width="486" height="44" rx="22.0" fill="#DBEAFE"/>
+  <text x="800" y="77.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Portal académico siempre disponible</text>
+  <circle cx="800" cy="190" r="62" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4"/>
+  <ellipse cx="800" cy="190" rx="27.900000000000002" ry="62" fill="none" stroke="#60A5FA" stroke-width="3"/>
+  <line x1="746.3064249653648" y1="159.0" x2="853.6935750346352" y2="159.0" stroke="#60A5FA" stroke-width="3"/>
+  <line x1="738.0" y1="190" x2="862.0" y2="190" stroke="#60A5FA" stroke-width="3"/>
+  <line x1="746.3064249653648" y1="221.0" x2="853.6935750346352" y2="221.0" stroke="#60A5FA" stroke-width="3"/>
+  <path d="M800,252 C800,291.0 800,291.0 800,330" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <circle cx="800" cy="380" r="52" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="4"/>
+  <text x="800" y="390.08" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">NLB</text>
+  <path d="M752,400 C752,435.0 540,435.0 540,470" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M848,400 C848,435.0 1060,435.0 1060,470" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <rect x="480.0" y="470.0" width="120" height="140" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="492.0" y="486.0" width="96" height="30.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="508.0" cy="501.3333333333333" r="5" fill="#60A5FA"/>
+  <line x1="524.0" y1="501.3333333333333" x2="576.0" y2="501.3333333333333" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="492.0" y="524.6666666666666" width="96" height="30.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="508.0" cy="540.0" r="5" fill="#60A5FA"/>
+  <line x1="524.0" y1="540.0" x2="576.0" y2="540.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="492.0" y="563.3333333333334" width="96" height="30.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="508.0" cy="578.6666666666667" r="5" fill="#60A5FA"/>
+  <line x1="524.0" y1="578.6666666666667" x2="576.0" y2="578.6666666666667" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="540" y="644.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">IIS 01</text>
+  <rect x="1000.0" y="470.0" width="120" height="140" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="1012.0" y="486.0" width="96" height="30.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1028.0" cy="501.3333333333333" r="5" fill="#60A5FA"/>
+  <line x1="1044.0" y1="501.3333333333333" x2="1096.0" y2="501.3333333333333" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1012.0" y="524.6666666666666" width="96" height="30.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1028.0" cy="540.0" r="5" fill="#60A5FA"/>
+  <line x1="1044.0" y1="540.0" x2="1096.0" y2="540.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1012.0" y="563.3333333333334" width="96" height="30.666666666666664" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1028.0" cy="578.6666666666667" r="5" fill="#60A5FA"/>
+  <line x1="1044.0" y1="578.6666666666667" x2="1096.0" y2="578.6666666666667" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="1060" y="644.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">IIS 02</text>
+  <rect x="165.0" y="405.0" width="110" height="130" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="177.0" y="421.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="193.0" cy="443.5" r="5" fill="#60A5FA"/>
+  <line x1="209.0" y1="443.5" x2="251.0" y2="443.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="177.0" y="474.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="193.0" cy="496.5" r="5" fill="#60A5FA"/>
+  <line x1="209.0" y1="496.5" x2="251.0" y2="496.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="220" y="569.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">DC 01 · AD DS</text>
+  <rect x="165.0" y="655.0" width="110" height="130" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="177.0" y="671.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="193.0" cy="693.5" r="5" fill="#60A5FA"/>
+  <line x1="209.0" y1="693.5" x2="251.0" y2="693.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="177.0" y="724.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="193.0" cy="746.5" r="5" fill="#60A5FA"/>
+  <line x1="209.0" y1="746.5" x2="251.0" y2="746.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="220" y="819.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">DC 02 · AD DS</text>
+  <line x1="220" y1="588" x2="220" y2="650" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" opacity="1"/>
+  <rect x="1325.0" y="405.0" width="110" height="130" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="1337.0" y="421.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1353.0" cy="443.5" r="5" fill="#60A5FA"/>
+  <line x1="1369.0" y1="443.5" x2="1411.0" y2="443.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1337.0" y="474.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1353.0" cy="496.5" r="5" fill="#60A5FA"/>
+  <line x1="1369.0" y1="496.5" x2="1411.0" y2="496.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="1380" y="569.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">DHCP 01</text>
+  <rect x="1325.0" y="655.0" width="110" height="130" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="1337.0" y="671.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1353.0" cy="693.5" r="5" fill="#60A5FA"/>
+  <line x1="1369.0" y1="693.5" x2="1411.0" y2="693.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1337.0" y="724.0" width="86" height="45.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="1353.0" cy="746.5" r="5" fill="#60A5FA"/>
+  <line x1="1369.0" y1="746.5" x2="1411.0" y2="746.5" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="1380" y="819.0" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">DHCP 02</text>
+  <line x1="1380" y1="588" x2="1380" y2="650" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" opacity="1"/>
+  <rect x="1408.5" y="600.0" width="123" height="40" rx="20.0" fill="#DBEAFE"/>
+  <text x="1470" y="626.48" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">failover</text>
+  <path d="M640,760 C720,700 880,700 960,760" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M960,800 C880,860 720,860 640,800" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+  <line x1="930" y1="735" x2="960" y2="760" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" opacity="1"/>
+  <path d="M944.5,756.1 L960,760 L953.4,745.4" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="670" y1="825" x2="640" y2="800" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" opacity="1"/>
+  <path d="M655.5,803.9 L640,800 L646.6,814.6" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="800" y="790" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">DFS-R</text>
+  <path d="M480,500 C377.5,500 377.5,440 275,440" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.7"/>
+</svg>

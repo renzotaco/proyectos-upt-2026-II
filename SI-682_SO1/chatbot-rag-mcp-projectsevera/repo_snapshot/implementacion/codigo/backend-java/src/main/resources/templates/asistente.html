@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente Virtual — Universidad Privada de Tacna</title>
+  <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+  <link th:href="@{/css/figma-theme.css}" rel="stylesheet" />
+</head>
+<body class="figma-body">
+
+<header class="main-navbar py-2 px-3 bg-white">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <a href="/" class="logo-box text-decoration-none">UPT</a>
+      <span class="fw-bold">Asistente virtual</span>
+      <span class="pill-online">En línea</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="small text-secondary" th:text="${username}">Invitado</span>
+      <button id="btnToggleDetails" type="button" class="btn btn-figma-outline btn-sm">Ver detalle</button>
+      <a th:if="${isAuthenticated}" href="/portal" class="btn btn-figma-outline btn-sm">Mi Portal</a>
+      <a th:if="${isAdmin}" href="/admin" class="btn btn-figma-outline btn-sm">Administración</a>
+      <a th:if="${!isAuthenticated}" href="/login" class="btn btn-figma-dark btn-sm">Ingresar</a>
+      <form th:if="${isAuthenticated}" th:action="@{/logout}" method="post" class="d-inline">
+        <button type="submit" class="btn btn-figma-outline btn-sm">Salir</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div class="container-fluid py-3 px-3">
+  <div class="row g-3">
+    <!-- Left Sidebar -->
+    <aside class="col-lg-3 d-flex flex-column justify-content-between" style="min-height: 82vh;">
+      <div>
+        <button id="btnNewChat" type="button" class="btn btn-figma-dark w-100 mb-3">+ Nueva conversación</button>
+        <div class="mb-3">
+          <label for="folderSelect" class="small text-muted fw-bold d-block mb-1">CARPETA DE DOCUMENTOS</label>
+          <select id="folderSelect" class="form-select form-select-sm">
+            <option value="">Todas las carpetas</option>
+            <option th:each="f : ${folders}" th:value="${f}" th:text="${f}">Manuales Técnicos</option>
+          </select>
+        </div>
+        <div class="small text-muted fw-bold mb-2">CONSULTAS SUGERIDAS</div>
+        <button type="button" class="sidebar-nav-btn quick-q">¿Qué propiedad de Spring Boot cambia el puerto HTTP del servidor embebido?</button>
+        <button type="button" class="sidebar-nav-btn quick-q">¿Sobre qué protocolo de transporte encapsula WireGuard los paquetes cifrados?</button>
+        <button type="button" class="sidebar-nav-btn quick-q">¿Qué manuales técnicos están disponibles?</button>
+        <button type="button" class="sidebar-nav-btn quick-q">¿Cuál es el calendario académico vigente?</button>
+        <button type="button" class="sidebar-nav-btn quick-q">¿Qué clases tengo mañana?</button>
+        <button type="button" class="sidebar-nav-btn quick-q">Quiero hablar con una persona sobre un trámite nuevo.</button>
+      </div>
+      <div class="small text-muted border-top pt-2">
+        Respuestas basadas únicamente en documentos oficiales vigentes y tu sesión institucional.
+      </div>
+    </aside>
+
+    <!-- Center Chat Area (expanded cleanly by default) -->
+    <section id="chatMainCol" class="col-lg-9">
+      <div class="figma-card p-3 d-flex flex-column" style="height: 82vh;">
+        <div id="demoMessages" class="flex-grow-1 overflow-auto d-flex flex-column gap-3 pe-1">
+          <div class="chat-bubble-bot">
+            Hola, soy el <strong>Asistente Virtual de la UPT</strong>. Puedes consultarme sobre los manuales técnicos oficiales,
+            el calendario académico o tus trámites y te responderé citando siempre la fuente.
+          </div>
+        </div>
+
+        <form id="demoForm" class="d-flex gap-2 pt-3 border-top mt-2">
+          <input id="demoInput" type="text" class="form-control" placeholder="Escribe tu consulta..." required />
+          <button type="submit" class="btn btn-figma-dark px-4">Enviar</button>
+        </form>
+        <div class="text-center text-muted mt-1" style="font-size: 0.74rem;">
+          El asistente puede equivocarse: verifica siempre la página oficial citada.
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Details Drawer (collapsed by default, toggled with "Ver detalle") -->
+    <aside id="detailsPanel" class="col-lg-3 d-none">
+      <div class="figma-card p-3" style="min-height: 82vh;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0">Detalle de la respuesta</h2>
+          <button id="btnCloseDetails" type="button" class="btn-close btn-sm" aria-label="Cerrar"></button>
+        </div>
+
+        <div id="traceList">
+          <div class="trace-step-card">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge rounded-pill text-bg-dark">1</span>
+              <strong class="small">Validación</strong>
+            </div>
+            <div class="small text-secondary">Comprueba la consulta y permisos de sesión.</div>
+          </div>
+          <div class="trace-step-card">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge rounded-pill text-bg-dark">2</span>
+              <span class="pill-blue">Documentos</span>
+              <strong class="small">Búsqueda oficial</strong>
+            </div>
+            <div class="small text-secondary">Consulta manuales vigentes; si no hay evidencia, se abstiene.</div>
+          </div>
+          <div class="trace-step-card">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge rounded-pill text-bg-dark">3</span>
+              <span class="pill-orange">Cuenta</span>
+              <strong class="small">Datos académicos</strong>
+            </div>
+            <div class="small text-secondary">Solo consulta tu propia información bajo sesión iniciada.</div>
+          </div>
+          <div class="trace-step-card">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge rounded-pill text-bg-dark">4</span>
+              <strong class="small">Verificación</strong>
+            </div>
+            <div class="small text-secondary">Comprueba que cada fuente citada corresponda a documentos activos.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script th:src="@{/js/chat-ui.js}"></script>
+<script th:inline="javascript">
+  const isAuth = /*[[${isAuthenticated}]]*/ false;
+  const demoMessages = document.getElementById('demoMessages');
+  const demoForm = document.getElementById('demoForm');
+  const demoSubmitBtn = demoForm.querySelector('button[type="submit"]');
+  const demoInput = document.getElementById('demoInput');
+  const traceList = document.getElementById('traceList');
+  const chatMainCol = document.getElementById('chatMainCol');
+  const detailsPanel = document.getElementById('detailsPanel');
+  const btnToggleDetails = document.getElementById('btnToggleDetails');
+
+  function toggleDetails(forceShow) {
+    const show = typeof forceShow === 'boolean' ? forceShow : detailsPanel.classList.contains('d-none');
+    detailsPanel.classList.toggle('d-none', !show);
+    chatMainCol.classList.toggle('col-lg-9', !show);
+    chatMainCol.classList.toggle('col-lg-6', show);
+    btnToggleDetails.textContent = show ? 'Ocultar detalle' : 'Ver detalle';
+  }
+
+  btnToggleDetails.addEventListener('click', () => toggleDetails());
+  document.getElementById('btnCloseDetails').addEventListener('click', () => toggleDetails(false));
+
+  document.getElementById('btnNewChat').addEventListener('click', () => {
+    demoMessages.innerHTML = `<div class="chat-bubble-bot">Nueva conversación iniciada. Escribe tu consulta.</div>`;
+  });
+
+  function renderTrace(steps) {
+    if (!Array.isArray(steps) || steps.length === 0) return;
+    traceList.innerHTML = steps.map(s => {
+      const tagClass = s.tag === 'Documentos' ? 'pill-blue' : (s.tag === 'Tus datos' ? 'pill-orange' : 'pill-gray');
+      return `
+        <div class="trace-step-card">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge rounded-pill text-bg-dark">${s.step}</span>
+            <span class="${tagClass}">${SeveraChatUi.escapeHtml(s.tag)}</span>
+            <strong class="small">${SeveraChatUi.escapeHtml(s.title)}</strong>
+          </div>
+          <div class="small text-secondary">${SeveraChatUi.escapeHtml(s.detail)}</div>
+        </div>`;
+    }).join('');
+  }
+
+  async function runDemoQuery(question) {
+    const q = (question || '').trim();
+    if (!q) return;
+
+    const uDiv = document.createElement('div');
+    uDiv.className = 'chat-bubble-user';
+    uDiv.textContent = q;
+    demoMessages.appendChild(uDiv);
+
+    const bDiv = document.createElement('div');
+    bDiv.className = 'chat-bubble-bot';
+    bDiv.textContent = 'Consultando fuentes oficiales...';
+    demoMessages.appendChild(bDiv);
+    demoMessages.scrollTop = demoMessages.scrollHeight;
+    if (demoSubmitBtn) demoSubmitBtn.disabled = true;
+
+    try {
+      const folderSelect = document.getElementById('folderSelect');
+      const selectedFolder = folderSelect ? (folderSelect.value || null) : null;
+      const resp = await fetch('/api/chat/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, topK: 5, folder: selectedFolder })
+      });
+      const data = await resp.json();
+
+      let badges = '';
+      if (data.mcpData) badges += `<span class="pill-orange me-1">${SeveraChatUi.escapeHtml(SeveraChatUi.formatSourceTag(data.mcpData.toolName))}</span>`;
+      if (Array.isArray(data.citations) && data.citations.length > 0) badges += `<span class="pill-blue me-1">Manuales oficiales</span>`;
+      if (data.insufficientEvidence) badges += `<span class="pill-amber">Sin evidencia disponible</span>`;
+
+      let citations = '';
+      if (Array.isArray(data.citations)) {
+        citations = data.citations.map((c, idx) => {
+          const pageNum = Math.max(1, Number(c.page) || 1);
+          const label = `[${idx + 1}] ${SeveraChatUi.escapeHtml(c.title)} &middot; Pág. ${pageNum}`;
+          if (!c.documentId) {
+            return `<div class="citation-box">${label}</div>`;
+          }
+          const href = `/api/public/documents/${encodeURIComponent(c.documentId)}/file#page=${pageNum}`;
+          return `<a class="citation-box d-block text-decoration-none text-dark" href="${href}" target="_blank" rel="noopener noreferrer">${label} &mdash; Abrir PDF &#8599;</a>`;
+        }).join('');
+      }
+
+      let handoff = '';
+      if (data.suggestHumanHandoff) {
+        handoff = isAuth
+          ? `<div class="handoff-box">
+               <span class="pill-orange mb-1 d-inline-block">Solicitud de atención &middot; requiere tu confirmación</span>
+               <div class="small"><strong>Asunto:</strong> ${SeveraChatUi.escapeHtml(q.slice(0, 80))}</div>
+               <div class="d-flex gap-2 mt-2">
+                 <button type="button" class="btn btn-figma-dark btn-sm btn-confirm">Confirmar solicitud</button>
+                 <button type="button" class="btn btn-figma-outline btn-sm btn-cancel">Cancelar</button>
+               </div>
+             </div>`
+          : `<div class="handoff-box small">Para registrar una solicitud de atención humana, <a href="/login">inicia sesión con tu cuenta institucional</a>.</div>`;
+      }
+
+      bDiv.innerHTML = `
+        <div class="mb-1">${badges}</div>
+        <div>${SeveraChatUi.renderSafeMarkdown(data.answer || data.message || 'Sin respuesta')}</div>
+        ${citations}
+        ${handoff}
+        <div class="d-flex gap-2 mt-2">
+          <button type="button" class="btn btn-figma-outline btn-sm py-0 px-2 btn-fb" data-helpful="true">Útil</button>
+          <button type="button" class="btn btn-figma-outline btn-sm py-0 px-2 btn-fb" data-helpful="false">No útil</button>
+        </div>`;
+      demoMessages.scrollTop = demoMessages.scrollHeight;
+
+      SeveraChatUi.wireExclusiveFeedback(bDiv, q);
+      renderTrace(data.traceSteps);
+
+      const cBtn = bDiv.querySelector('.btn-confirm');
+      if (cBtn) {
+        cBtn.addEventListener('click', async () => {
+          const r = await fetch('/api/tickets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject: q.slice(0, 80), category: 'Trámites', summary: data.answer || q })
+          });
+          if (r.ok) {
+            const tk = await r.json();
+            cBtn.closest('.handoff-box').innerHTML = `<span class="pill-online">Solicitud registrada: ${tk.ticketId}</span>`;
+          }
+        });
+        bDiv.querySelector('.btn-cancel').addEventListener('click', () => cBtn.closest('.handoff-box').remove());
+      }
+    } catch (err) {
+      bDiv.classList.add('text-danger');
+      bDiv.textContent = 'Error de comunicación con el servicio.';
+    } finally {
+      if (demoSubmitBtn) demoSubmitBtn.disabled = false;
+    }
+  }
+
+  document.querySelectorAll('.quick-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      runDemoQuery(btn.textContent);
+    });
+  });
+
+  demoForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = demoInput.value.trim();
+    if (!q) return;
+    demoInput.value = '';
+    await runDemoQuery(q);
+  });
+</script>
+</body>
+</html>

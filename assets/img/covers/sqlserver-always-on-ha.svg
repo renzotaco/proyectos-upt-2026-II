@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Alta disponibilidad de SQL Server con Always On">
+  <title>Alta disponibilidad de SQL Server con Always On</title>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect x="563.5" y="48.0" width="473" height="44" rx="22.0" fill="#DBEAFE"/>
+  <text x="800" y="77.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">SQL Server 2022 · Always On · WSFC</text>
+  <rect x="330" y="300" width="940" height="400" rx="34" fill="none" stroke="#60A5FA" stroke-width="4" stroke-dasharray="14 12"/>
+  <rect x="320.5" y="278.0" width="359" height="44" rx="22.0" fill="#FFFFFF"/>
+  <text x="500" y="307.92" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Clúster de Windows (WSFC)</text>
+  <circle cx="140" cy="182.4" r="16.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M111.2,232.0 C111.2,204.8 168.8,204.8 168.8,232.0 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="220" cy="182.4" r="16.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M191.2,232.0 C191.2,204.8 248.8,204.8 248.8,232.0 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="300" cy="182.4" r="16.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M271.2,232.0 C271.2,204.8 328.8,204.8 328.8,232.0 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+  <text x="220" y="290" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0">Aplicaciones</text>
+  <rect x="680" y="140" width="240" height="70" rx="35" fill="#1D4ED8"/>
+  <text x="800" y="184" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Listener</text>
+  <line x1="300" y1="180" x2="670" y2="175" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M655.7,182.2 L670,175 L655.5,168.2" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M760,210 C760,295.0 560,295.0 560,380" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="1"/>
+  <path d="M840,210 C840,295.0 1040,295.0 1040,380" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" opacity="1"/>
+  <rect x="395.0" y="420.0" width="110" height="160" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="407.0" y="436.0" width="86" height="37.333333333333336" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="423.0" cy="454.6666666666667" r="5" fill="#60A5FA"/>
+  <line x1="439.0" y1="454.6666666666667" x2="481.0" y2="454.6666666666667" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="407.0" y="481.3333333333333" width="86" height="37.333333333333336" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="423.0" cy="500.0" r="5" fill="#60A5FA"/>
+  <line x1="439.0" y1="500.0" x2="481.0" y2="500.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="407.0" y="526.6666666666666" width="86" height="37.333333333333336" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="423.0" cy="545.3333333333333" r="5" fill="#60A5FA"/>
+  <line x1="439.0" y1="545.3333333333333" x2="481.0" y2="545.3333333333333" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M530.0,460.0 L530.0,540.0 A65.0,20 0 0 0 660.0,540.0 L660.0,460.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4"/>
+  <ellipse cx="595" cy="460.0" rx="65.0" ry="20" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M530.0,500 A65.0,20 0 0 0 660.0,500" fill="none" stroke="#60A5FA" stroke-width="3"/>
+  <rect x="401.5" y="619.0" width="237" height="42" rx="21.0" fill="#1D4ED8"/>
+  <text x="520" y="647.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">Réplica principal</text>
+  <rect x="955.0" y="420.0" width="110" height="160" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="967.0" y="436.0" width="86" height="37.333333333333336" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="983.0" cy="454.6666666666667" r="5" fill="#60A5FA"/>
+  <line x1="999.0" y1="454.6666666666667" x2="1041.0" y2="454.6666666666667" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="967.0" y="481.3333333333333" width="86" height="37.333333333333336" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="983.0" cy="500.0" r="5" fill="#60A5FA"/>
+  <line x1="999.0" y1="500.0" x2="1041.0" y2="500.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="967.0" y="526.6666666666666" width="86" height="37.333333333333336" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="983.0" cy="545.3333333333333" r="5" fill="#60A5FA"/>
+  <line x1="999.0" y1="545.3333333333333" x2="1041.0" y2="545.3333333333333" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1090.0,460.0 L1090.0,540.0 A65.0,20 0 0 0 1220.0,540.0 L1220.0,460.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4"/>
+  <ellipse cx="1155" cy="460.0" rx="65.0" ry="20" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M1090.0,500 A65.0,20 0 0 0 1220.0,500" fill="none" stroke="#60A5FA" stroke-width="3"/>
+  <rect x="956.0" y="619.0" width="248" height="42" rx="21.0" fill="#DBEAFE"/>
+  <text x="1080" y="647.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Réplica secundaria</text>
+  <line x1="660" y1="470" x2="940" y2="470" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" opacity="1"/>
+  <path d="M925.6,477.0 L940,470 L925.6,463.0" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="940" y1="520" x2="660" y2="520" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8" opacity="1"/>
+  <path d="M674.4,513.0 L660,520 L674.4,527.0" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="800" y="450" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Síncrona</text>
+  <rect x="750.0" y="750.0" width="100" height="100" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>
+  <rect x="762.0" y="766.0" width="76" height="30.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="778.0" cy="781.0" r="5" fill="#60A5FA"/>
+  <line x1="794.0" y1="781.0" x2="826.0" y2="781.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="762.0" y="804.0" width="76" height="30.0" rx="7" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <circle cx="778.0" cy="819.0" r="5" fill="#60A5FA"/>
+  <line x1="794.0" y1="819.0" x2="826.0" y2="819.0" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+  <text x="930" y="795" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0">Dominio · DNS · testigo de quórum</text>
+  <line x1="800" y1="700" x2="800" y2="750" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8" opacity="1"/>
+  <rect x="1272.5" y="159.0" width="295" height="42" rx="21.0" fill="#DBEAFE"/>
+  <text x="1420" y="187.2" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0">Conmutación automática</text>
+</svg>

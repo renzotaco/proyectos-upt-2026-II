@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directorio | Intranet - Municipalidad X</title>
+<meta name="description" content="Directorio institucional: responsable, anexo y correo de las 10 areas de la Municipalidad X.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="salto-contenido" href="#contenido">Ir al contenido principal</a>
+
+<!-- ENCABEZADO (igual en todas las paginas) -->
+<header class="encabezado">
+  <a class="marca" href="index.html">
+    <img class="marca__escudo" src="img/escudo.svg" alt="Escudo institucional de la Municipalidad X">
+    <span class="marca__texto">
+      <span class="marca__nombre">Municipalidad X</span>
+      <span class="marca__bajada">Distrito de Tacna, Per&uacute; &middot; Intranet institucional</span>
+    </span>
+  </a>
+
+  <form class="buscador" id="formulario-busqueda" role="search" autocomplete="off">
+    <label class="sr-only" for="campo-busqueda">Buscar en la intranet</label>
+    <input class="buscador__campo" id="campo-busqueda" type="search"
+           placeholder="Buscar en la intranet" role="combobox"
+           aria-expanded="false" aria-controls="resultados-busqueda" aria-autocomplete="list">
+    <button class="buscador__limpiar" type="button" id="limpiar-busqueda" aria-label="Limpiar la b&uacute;squeda">&times;</button>
+    <div class="buscador__resultados oculto" id="resultados-busqueda" role="listbox" aria-label="Resultados de la b&uacute;squeda"></div>
+  </form>
+
+  <span class="fecha-hoy" id="fecha-hoy"></span>
+
+  <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu-lateral" aria-expanded="false">
+    <span aria-hidden="true">&#9776;</span><span class="sr-only">Mostrar u ocultar el men&uacute;</span>
+  </button>
+</header>
+
+<div class="disposicion">
+
+  <!-- MENU LATERAL (igual en todas las paginas) -->
+  <nav class="menu-lateral" id="menu-lateral" aria-label="Secciones de la intranet">
+    <p class="menu-lateral__titulo">Secciones</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="comunicados.html">Comunicados</a></li>
+      <li><a href="directorio.html" aria-current="page">Directorio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="documentos.html">Documentos</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="mesa-ayuda.html">Mesa de ayuda</a></li>
+    </ul>
+    <p class="menu-lateral__ayuda">
+      <strong>&iquest;Problemas con un equipo?</strong>
+      Mesa de ayuda de TI, anexo 110, de 08:00 a 16:30.
+    </p>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido" id="contenido">
+
+    <nav class="migas" aria-label="Ruta">
+      <a href="index.html">Inicio</a> &rsaquo; Directorio
+    </nav>
+
+    <div class="titulo-pagina">
+      <h1>Directorio institucional</h1>
+      <p>Responsable, anexo y correo interno de las 10 &aacute;reas. Escriba el &aacute;rea, el nombre o el
+        n&uacute;mero de anexo para encontrarlo m&aacute;s r&aacute;pido.</p>
+    </div>
+
+    <form class="filtros" id="formulario-filtros" role="search">
+      <div class="campo campo--ancho">
+        <label class="campo__etiqueta" for="filtro-texto">Buscar por &aacute;rea, responsable o anexo</label>
+        <input type="search" id="filtro-texto" placeholder="Ejemplo: rentas, Quispe, 104">
+      </div>
+      <div class="campo campo--medio">
+        <label class="campo__etiqueta" for="filtro-grupo">Ubicaci&oacute;n</label>
+        <select id="filtro-grupo">
+          <option value="">Todo el edificio</option>
+          <option value="Primer piso">Primer piso</option>
+          <option value="Segundo piso">Segundo piso</option>
+          <option value="Tercer piso">Tercer piso</option>
+        </select>
+      </div>
+      <div class="campo">
+        <button class="boton boton--secundario" type="button" id="limpiar-filtros">Limpiar</button>
+      </div>
+    </form>
+
+    <p class="contador-resultados" id="contador" role="status">Mostrando los 10 registros.</p>
+
+    <section class="tarjeta" aria-label="Directorio de &aacute;reas">
+      <div class="tarjeta__cuerpo" style="padding: 6px 0 0;">
+        <div class="tabla-caja">
+          <table class="tabla">
+            <caption class="sr-only">&Aacute;rea, responsable, cargo, anexo, correo interno y ubicaci&oacute;n</caption>
+            <thead>
+              <tr>
+                <th scope="col">&Aacute;rea</th>
+                <th scope="col">Responsable</th>
+                <th scope="col">Anexo</th>
+                <th scope="col">Correo interno</th>
+                <th scope="col">Ubicaci&oacute;n</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr id="area-alcaldia" data-fila data-grupo="Segundo piso"
+                  data-buscar="alcaldia rosa mamani flores alcaldesa 101 alcaldia@munix.gob.pe segundo piso">
+                <td class="celda-area">Alcald&iacute;a</td>
+                <td>Rosa Mamani Flores<br><span class="contacto__rol">Alcaldesa</span></td>
+                <td class="celda-anexo">101</td>
+                <td><a href="mailto:alcaldia@munix.gob.pe">alcaldia@munix.gob.pe</a></td>
+                <td>Segundo piso</td>
+              </tr>
+
+              <tr id="area-gerencia" data-fila data-grupo="Segundo piso"
+                  data-buscar="gerencia municipal victor choque ticona gerente 102 gerencia@munix.gob.pe segundo piso">
+                <td class="celda-area">Gerencia Municipal</td>
+                <td>V&iacute;ctor Choque Ticona<br><span class="contacto__rol">Gerente municipal</span></td>
+                <td class="celda-anexo">102</td>
+                <td><a href="mailto:gerencia@munix.gob.pe">gerencia@munix.gob.pe</a></td>
+                <td>Segundo piso</td>
+              </tr>
+
+              <tr id="area-rentas" data-fila data-grupo="Primer piso"
+                  data-buscar="rentas lucia paredes soto jefa tributos arbitrios predial 103 rentas@munix.gob.pe primer piso">
+                <td class="celda-area">Rentas</td>
+                <td>Luc&iacute;a Paredes Soto<br><span class="contacto__rol">Jefa de Rentas</span></td>
+                <td class="celda-anexo">103</td>
+                <td><a href="mailto:rentas@munix.gob.pe">rentas@munix.gob.pe</a></td>
+                <td>Primer piso</td>
+              </tr>
+
+              <tr id="area-tramite" data-fila data-grupo="Primer piso"
+                  data-buscar="tramite documentario mesa de partes marcos villa rios expedientes 104 tramite@munix.gob.pe primer piso">
+                <td class="celda-area">Tr&aacute;mite Documentario</td>
+                <td>Marcos Villa R&iacute;os<br><span class="contacto__rol">Jefe de Tr&aacute;mite Documentario</span></td>
+                <td class="celda-anexo">104</td>
+                <td><a href="mailto:tramite@munix.gob.pe">tramite@munix.gob.pe</a></td>
+                <td>Primer piso, mesa de partes</td>
+              </tr>
+
+              <tr id="area-logistica" data-fila data-grupo="Primer piso"
+                  data-buscar="logistica diana cahuana mamani almacen compras 105 logistica@munix.gob.pe primer piso">
+                <td class="celda-area">Log&iacute;stica</td>
+                <td>Diana Cahuana Mamani<br><span class="contacto__rol">Jefa de Log&iacute;stica</span></td>
+                <td class="celda-anexo">105</td>
+                <td><a href="mailto:logistica@munix.gob.pe">logistica@munix.gob.pe</a></td>
+                <td>Primer piso, almac&eacute;n</td>
+              </tr>
+
+              <tr id="area-contabilidad" data-fila data-grupo="Segundo piso"
+                  data-buscar="contabilidad jorge ancco ramos contador planillas pagos 106 contabilidad@munix.gob.pe segundo piso">
+                <td class="celda-area">Contabilidad</td>
+                <td>Jorge Ancco Ramos<br><span class="contacto__rol">Contador general</span></td>
+                <td class="celda-anexo">106</td>
+                <td><a href="mailto:contabilidad@munix.gob.pe">contabilidad@munix.gob.pe</a></td>
+                <td>Segundo piso</td>
+              </tr>
+
+              <tr id="area-rrhh" data-fila data-grupo="Tercer piso"
+                  data-buscar="recursos humanos rrhh personal patricia nina condori vacaciones legajo 107 rrhh@munix.gob.pe tercer piso">
+                <td class="celda-area">Recursos Humanos</td>
+                <td>Patricia Nina Condori<br><span class="contacto__rol">Jefa de Recursos Humanos</span></td>
+                <td class="celda-anexo">107</td>
+                <td><a href="mailto:rrhh@munix.gob.pe">rrhh@munix.gob.pe</a></td>
+                <td>Tercer piso</td>
+              </tr>
+
+              <tr id="area-urbano" data-fila data-grupo="Tercer piso"
+                  data-buscar="desarrollo urbano elena quispe luna licencias edificacion obras 108 urbano@munix.gob.pe tercer piso">
+                <td class="celda-area">Desarrollo Urbano</td>
+                <td>Elena Quispe Luna<br><span class="contacto__rol">Jefa de Desarrollo Urbano</span></td>
+                <td class="celda-anexo">108</td>
+                <td><a href="mailto:urbano@munix.gob.pe">urbano@munix.gob.pe</a></td>
+                <td>Tercer piso</td>
+              </tr>
+
+              <tr id="area-registro" data-fila data-grupo="Primer piso"
+                  data-buscar="registro civil hugo larico apaza actas nacimiento matrimonio defuncion 109 registrocivil@munix.gob.pe primer piso">
+                <td class="celda-area">Registro Civil</td>
+                <td>Hugo Larico Apaza<br><span class="contacto__rol">Jefe de Registro Civil</span></td>
+                <td class="celda-anexo">109</td>
+                <td><a href="mailto:registrocivil@munix.gob.pe">registrocivil@munix.gob.pe</a></td>
+                <td>Primer piso</td>
+              </tr>
+
+              <tr id="area-ti" data-fila data-grupo="Tercer piso"
+                  data-buscar="tecnologias de la informacion ti soporte sistemas sergio flores huanca mesa de ayuda 110 ti@munix.gob.pe tercer piso">
+                <td class="celda-area">Tecnolog&iacute;as de la Informaci&oacute;n</td>
+                <td>Sergio Flores Huanca<br><span class="contacto__rol">Jefe de TI</span></td>
+                <td class="celda-anexo">110</td>
+                <td><a href="mailto:ti@munix.gob.pe">ti@munix.gob.pe</a></td>
+                <td>Tercer piso</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sin-resultados oculto" id="sin-resultados">
+          Ning&uacute;n &aacute;rea coincide con la b&uacute;squeda. Revise la escritura o pulse &laquo;Limpiar&raquo;.
+        </p>
+      </div>
+
+      <div class="tarjeta__pie">
+        Para llamar desde un anexo interno marque el n&uacute;mero directamente. Desde un tel&eacute;fono
+        externo, solicite el anexo a la central. Los correos son de uso institucional.
+      </div>
+    </section>
+
+    <div class="nota nota--info" style="margin-top: 22px;">
+      <span aria-hidden="true">&#9432;</span>
+      <span>
+        &iquest;Encontr&oacute; un dato desactualizado? Comun&iacute;quelo a la oficina de TI (anexo 110) o a
+        Recursos Humanos (anexo 107) para corregir el directorio.
+      </span>
+    </div>
+
+  </main>
+</div>
+
+<!-- PIE (igual en todas las paginas) -->
+<footer class="pie">
+  <span>Municipalidad X. Oficina de Tecnolog&iacute;as de la Informaci&oacute;n.</span>
+  <span>Caso de estudio acad&eacute;mico. El nombre de la entidad se reserva.</span>
+</footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/filtros.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+Configuracion HTTPS de las webs. Consulta de solo lectura del 12/12/2026, hacia las 02:57.
+HTTPS se activo el 11/12/2026 (guion 15b_https.ps1), despues de las 14 pruebas formales, que se registraron con HTTP.
+
+== certificado y enlaces
+NODO2 CN=tramite.muni.local, O=Municipalidad X, C=PE emisor=CN=CA Municipalidad X, O=Municipalidad X, C=PE vence=12/01/2028
+NODO2 Tramite Started 172.30.10.22:443:
+NODO2 Tramite-redireccion Started 172.30.10.22:80:
+NODO4 CN=tramite.muni.local, O=Municipalidad X, C=PE emisor=CN=CA Municipalidad X, O=Municipalidad X, C=PE vence=12/01/2028
+NODO4 Tramite Stopped 172.30.10.22:443:
+NODO4 Intranet Started 172.30.10.24:443:
+NODO4 Tramite-redireccion Started 172.30.10.22:80:
+NODO4 Intranet-redireccion Started 172.30.10.24:80:
+
+Nota: el sitio Tramite figura detenido en NODO4 porque en ese momento lo atendia NODO2.
